@@ -265,10 +265,13 @@
 
   <!-- ================= MODAL CHI TIẾT SẢN PHẨM ================= -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
-    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
-      <div class="relative aspect-[4/3] bg-strawberry-soft/50 flex items-center justify-center overflow-hidden shrink-0">
-        <img id="modal-product-img" alt="Product" class="w-full h-full object-cover hidden" />
-        <span id="modal-product-placeholder" class="text-7xl select-none">🐰</span>
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="relative bg-cream flex items-center justify-center overflow-hidden shrink-0 border-b border-strawberry-soft">
+        <img id="modal-product-img" alt="Product" class="w-full max-h-[46vh] object-contain hidden cursor-zoom-in" title="Chạm để xem full & phóng to" />
+        <span id="modal-product-placeholder" class="text-7xl py-10 select-none">🐰</span>
+        <button id="modal-zoom-open-btn" type="button" class="absolute bottom-3 left-3 bg-white/95 hover:bg-strawberry hover:text-white text-cocoa text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition-colors cursor-pointer">
+          🔍 Xem full / Zoom
+        </button>
         <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-strawberry hover:text-white text-cocoa font-bold shadow-sm transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
 
@@ -316,6 +319,28 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ================= LIGHTBOX XEM ẢNH FULL / LƯỚT / ZOOM ================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-black/92 backdrop-blur-sm select-none">
+    <div class="flex items-center justify-between px-4 py-3 text-white shrink-0">
+      <div class="min-w-0">
+        <p id="lightbox-title" class="text-sm font-bold truncate"></p>
+        <p id="lightbox-counter" class="text-xs text-white/75"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lightbox-zoom-btn" type="button" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">1x</button>
+        <button id="close-lightbox-btn" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-strawberry text-white font-bold cursor-pointer" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden touch-none px-4">
+      <img id="lightbox-img" alt="" class="max-w-full max-h-full object-contain transition-transform duration-150 will-change-transform cursor-grab active:cursor-grabbing" />
+      <button id="lightbox-prev-btn" type="button" class="hidden sm:flex absolute left-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center text-xl font-bold cursor-pointer" aria-label="Previous">‹</button>
+      <button id="lightbox-next-btn" type="button" class="hidden sm:flex absolute right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center text-xl font-bold cursor-pointer" aria-label="Next">›</button>
+    </div>
+
+    <div id="lightbox-dots" class="flex items-center justify-center gap-2 py-3 px-4 shrink-0"></div>
   </div>
 
   <!-- ================= MODAL ĐẶT LÀM THEO YÊU CẦU ================= -->
@@ -384,7 +409,7 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-cocoa text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-cocoa text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
 
   <script>
     const FB_USER = "hope.flower.800803";
@@ -572,6 +597,7 @@
     };
 
     let currentLang = "vi", activeCategory = "all", cart = [], currentProduct = null, modalQty = 1, pendingUploadProductId = null, toastTimer = null;
+    let lbImages = [], lbIndex = 0, lbTitle = "", lbZoom = 1, lbPanX = 0, lbPanY = 0, lbDragStart = null, lbLastTap = 0;
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
 
     function showToast(message) {
@@ -649,6 +675,63 @@
       const repoImgs = Array.isArray(p.images) ? p.images : [];
       const localImg = getSavedProductImg(p.id);
       return localImg ? [localImg, ...repoImgs] : repoImgs;
+    }
+
+    function applyLightboxTransform() {
+      const img = document.getElementById("lightbox-img");
+      img.style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbZoom})`;
+      document.getElementById("lightbox-zoom-btn").textContent = `${lbZoom}x`;
+    }
+
+    function renderLightboxDots() {
+      const dots = document.getElementById("lightbox-dots");
+      if (lbImages.length <= 1) { dots.innerHTML = ""; return; }
+      dots.innerHTML = lbImages.map((_, i) => `<button type="button" data-lb-dot="${i}" class="h-2 rounded-full transition-all cursor-pointer ${i === lbIndex ? "w-6 bg-strawberry" : "w-2 bg-white/45"}" aria-label="Image ${i + 1}"></button>`).join("");
+      dots.querySelectorAll("[data-lb-dot]").forEach((btn) => btn.addEventListener("click", () => {
+        lbIndex = Number(btn.dataset.lbDot);
+        lbZoom = 1; lbPanX = 0; lbPanY = 0;
+        updateLightboxView();
+      }));
+    }
+
+    function updateLightboxView() {
+      const img = document.getElementById("lightbox-img");
+      img.src = lbImages[lbIndex] || "";
+      img.alt = lbTitle;
+      document.getElementById("lightbox-title").textContent = lbTitle;
+      document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbImages.length}`;
+      applyLightboxTransform();
+      renderLightboxDots();
+    }
+
+    function openLightbox(images, startIndex = 0, title = "") {
+      if (!Array.isArray(images) || !images.length) return;
+      lbImages = images;
+      lbIndex = Math.max(0, Math.min(images.length - 1, startIndex));
+      lbTitle = title;
+      lbZoom = 1; lbPanX = 0; lbPanY = 0;
+      updateLightboxView();
+      const m = document.getElementById("lightbox-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const m = document.getElementById("lightbox-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+      lbZoom = 1; lbPanX = 0; lbPanY = 0;
+    }
+
+    function stepLightbox(delta) {
+      if (!lbImages.length) return;
+      lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length;
+      lbZoom = 1; lbPanX = 0; lbPanY = 0;
+      updateLightboxView();
+    }
+
+    function toggleLightboxZoom() {
+      lbZoom = lbZoom > 1 ? 1 : 2.2;
+      lbPanX = 0; lbPanY = 0;
+      applyLightboxTransform();
     }
 
     function renderStaticUI() {
@@ -762,13 +845,15 @@
       }
 
       grid.innerHTML = items.map((p) => {
-        const cover = getProductGallery(p)[0] || "";
+        const gallery = getProductGallery(p);
+        const cover = gallery[0] || "";
         return `
           <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
-            <div class="relative aspect-square bg-strawberry-soft/45 flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
+            <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
               ${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}
-              <img src="${cover}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <img src="${cover}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden text-5xl select-none">${p.emoji}</span>
+              <button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 left-2.5 z-10 bg-white/95 hover:bg-strawberry hover:text-white text-cocoa text-[11px] font-bold px-2 py-1 rounded-full shadow-sm cursor-pointer" title="Xem full">🔍</button>
               <button type="button" data-upload-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-white/95 hover:bg-watermelon hover:text-white text-cocoa text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm cursor-pointer">${t.changePhoto}</button>
             </div>
             <div class="p-3.5 flex-1 flex flex-col gap-1.5">
@@ -783,6 +868,11 @@
       }).join("");
 
       grid.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
+      grid.querySelectorAll("[data-zoom-product]").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const p = PRODUCTS.find((x) => x.id === btn.dataset.zoomProduct);
+        if (p) openLightbox(getProductGallery(p), 0, p.name[currentLang]);
+      }));
       grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => {
         e.stopPropagation();
         shareProduct(btn.dataset.shareProduct);
@@ -818,16 +908,20 @@
       const gallery = getProductGallery(p);
 
       if (gallery.length) {
+        let activeIdx = 0;
         mainImg.src = gallery[0];
         mainImg.classList.remove("hidden");
         ph.classList.add("hidden");
-        thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb="${src}" alt="" />`).join("");
+        thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb-idx="${i}" alt="" />`).join("");
         thumbs.classList.remove("hidden");
         thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => {
-          mainImg.src = img.dataset.thumb;
+          activeIdx = Number(img.dataset.thumbIdx);
+          mainImg.src = gallery[activeIdx];
           thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("border-strawberry", "opacity-100"));
           img.classList.add("border-strawberry", "opacity-100");
         }));
+        mainImg.onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
+        document.getElementById("modal-zoom-open-btn").onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
       } else {
         mainImg.classList.add("hidden");
         ph.textContent = p.emoji;
@@ -980,6 +1074,50 @@
     document.getElementById("modal-share-btn").addEventListener("click", () => { if (currentProduct) shareProduct(currentProduct.id); });
     document.getElementById("modal-qty-minus").addEventListener("click", () => { modalQty = Math.max(1, modalQty - 1); document.getElementById("modal-qty").textContent = String(modalQty); });
     document.getElementById("modal-qty-plus").addEventListener("click", () => { modalQty += 1; document.getElementById("modal-qty").textContent = String(modalQty); });
+
+    document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-zoom-btn").addEventListener("click", toggleLightboxZoom);
+    document.getElementById("lightbox-prev-btn").addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(-1); });
+    document.getElementById("lightbox-next-btn").addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
+
+    const lbStage = document.getElementById("lightbox-stage");
+    lbStage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const now = Date.now();
+      if (now - lbLastTap < 280) {
+        toggleLightboxZoom();
+        lbLastTap = 0;
+        return;
+      }
+      lbLastTap = now;
+      lbDragStart = { x: e.clientX, y: e.clientY, panX: lbPanX, panY: lbPanY };
+      lbStage.setPointerCapture(e.pointerId);
+    });
+    lbStage.addEventListener("pointermove", (e) => {
+      if (!lbDragStart) return;
+      const dx = e.clientX - lbDragStart.x;
+      const dy = e.clientY - lbDragStart.y;
+      if (lbZoom > 1) {
+        lbPanX = lbDragStart.panX + dx;
+        lbPanY = lbDragStart.panY + dy;
+        applyLightboxTransform();
+      }
+    });
+    lbStage.addEventListener("pointerup", (e) => {
+      if (!lbDragStart) return;
+      const dx = e.clientX - lbDragStart.x;
+      const dy = e.clientY - lbDragStart.y;
+      lbDragStart = null;
+      if (lbZoom === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("lightbox-modal").classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
 
     document.getElementById("modal-add-cart-btn").addEventListener("click", () => {
       if (!currentProduct) return;
