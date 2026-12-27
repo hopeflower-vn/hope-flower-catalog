@@ -66,8 +66,14 @@
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-watermelon/60 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-          <img id="header-logo-img" alt="Logo Tiệm Len Dưa Hấu" class="w-full h-full object-cover hidden" />
-          <svg id="header-logo-fallback" viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <img
+            id="header-logo-img"
+            src="images/logo.png"
+            alt="Logo Tiệm Len Dưa Hấu"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); document.getElementById('header-logo-fallback')?.classList.remove('hidden');"
+          />
+          <svg id="header-logo-fallback" viewBox="0 0 64 64" class="w-9 h-9 hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="32" cy="32" r="30" fill="#eef6f0" />
             <path d="M12 28 A20 20 0 0 0 52 28 Z" fill="#6b9e78" />
             <path d="M16 28 A16 16 0 0 0 48 28 Z" fill="#fffaf7" />
@@ -168,6 +174,22 @@
       </div>
 
       <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+
+      <!-- Khối Đặt làm theo yêu cầu -->
+      <div id="custom-order-box" class="mt-8 bg-white rounded-3xl p-5 sm:p-7 border border-strawberry-soft shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <span id="custom-badge" class="inline-flex items-center gap-1.5 bg-strawberry-soft text-strawberry text-xs font-bold px-3 py-1 rounded-full">
+            ✨ Đặt làm theo yêu cầu
+          </span>
+          <h4 id="custom-heading" class="text-lg sm:text-xl font-bold text-cocoa">Muốn đặt mẫu chưa có trên web?</h4>
+          <p id="custom-desc" class="text-sm text-cocoa-light leading-relaxed">
+            Giá và thời gian hoàn thiện sẽ tùy theo độ chi tiết của từng mẫu. Bạn nhắn tin gửi ảnh/ý tưởng để tiệm báo giá và trao đổi thêm nhé.
+          </p>
+        </div>
+        <button id="open-custom-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer">
+          <span>🎨</span> <span id="open-custom-label">Gửi yêu cầu đặt mẫu</span>
+        </button>
+      </div>
     </section>
   </main>
 
@@ -177,8 +199,14 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-start">
         <div class="flex items-start gap-3.5">
           <div class="w-14 h-14 rounded-full bg-white border-2 border-watermelon/60 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-            <img id="footer-logo-img" alt="Logo Tiệm Len Dưa Hấu" class="w-full h-full object-cover hidden" />
-            <svg id="footer-logo-fallback" viewBox="0 0 64 64" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <img
+              id="footer-logo-img"
+              src="images/logo.png"
+              alt="Logo Tiệm Len Dưa Hấu"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); document.getElementById('footer-logo-fallback')?.classList.remove('hidden');"
+            />
+            <svg id="footer-logo-fallback" viewBox="0 0 64 64" class="w-11 h-11 hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="32" cy="32" r="30" fill="#eef6f0" />
               <path d="M12 28 A20 20 0 0 0 52 28 Z" fill="#6b9e78" />
               <path d="M16 28 A16 16 0 0 0 48 28 Z" fill="#fffaf7" />
@@ -247,10 +275,15 @@
       <div class="p-5 overflow-y-auto space-y-4">
         <div id="modal-thumbs" class="flex gap-2 overflow-x-auto no-scrollbar hidden"></div>
 
-        <div>
-          <span id="modal-product-category" class="inline-block text-[11px] font-bold text-watermelon bg-watermelon-soft px-2.5 py-1 rounded-full mb-2"></span>
-          <h3 id="modal-product-name" class="text-xl font-bold text-cocoa"></h3>
-          <p id="modal-product-price" class="text-xl font-bold text-strawberry mt-1"></p>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="modal-product-category" class="inline-block text-[11px] font-bold text-watermelon bg-watermelon-soft px-2.5 py-1 rounded-full mb-2"></span>
+            <h3 id="modal-product-name" class="text-xl font-bold text-cocoa"></h3>
+            <p id="modal-product-price" class="text-xl font-bold text-strawberry mt-1"></p>
+          </div>
+          <button id="modal-share-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-white hover:bg-watermelon-soft text-cocoa border border-strawberry-soft text-xs font-bold px-3 py-2 rounded-full transition-colors cursor-pointer">
+            <span>🔗</span> <span id="modal-share-label">Chia sẻ</span>
+          </button>
         </div>
 
         <p id="modal-product-desc" class="text-sm text-cocoa-light leading-relaxed"></p>
@@ -285,6 +318,48 @@
     </div>
   </div>
 
+  <!-- ================= MODAL ĐẶT LÀM THEO YÊU CẦU ================= -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between">
+        <div>
+          <h3 id="custom-modal-title" class="font-bold text-lg text-strawberry">Đặt làm theo yêu cầu</h3>
+          <p id="custom-modal-sub" class="text-xs text-cocoa-light">Giá &amp; thời gian hoàn thiện tùy mẫu — liên hệ trao đổi thêm</p>
+        </div>
+        <button id="close-custom-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div class="bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3.5 text-xs text-cocoa leading-relaxed space-y-1">
+          <p id="custom-note-price">• <strong>Giá:</strong> Tùy mẫu (kích thước, độ chi tiết, loại len).</p>
+          <p id="custom-note-time">• <strong>Thời gian làm:</strong> Tùy mẫu (tiệm báo lịch cụ thể khi trao đổi).</p>
+        </div>
+
+        <div>
+          <label id="custom-idea-label" for="custom-idea-input" class="block font-bold text-cocoa mb-1.5">Mô tả mẫu / ý tưởng của bạn</label>
+          <textarea id="custom-idea-input" rows="3" class="w-full rounded-2xl border border-strawberry-soft bg-white p-3 text-cocoa focus:outline-none focus:border-strawberry" placeholder="VD: Móc khóa mèo đen đội nón len, size ~8cm, tặng sinh nhật..."></textarea>
+        </div>
+
+        <div>
+          <label id="custom-color-label" for="custom-color-input" class="block font-bold text-cocoa mb-1.5">Màu sắc / chất liệu mong muốn</label>
+          <input id="custom-color-input" type="text" class="w-full rounded-2xl border border-strawberry-soft bg-white px-3.5 py-2.5 text-cocoa focus:outline-none focus:border-strawberry" placeholder="VD: Milk cotton / len nhung, tông pastel..." />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button id="custom-add-cart-btn" type="button" class="flex-1 bg-white hover:bg-strawberry-soft text-strawberry border border-strawberry font-bold py-3 rounded-full transition-colors cursor-pointer">
+            Thêm vào giỏ (báo giá sau)
+          </button>
+          <a id="custom-fb-btn" href="https://m.me/hope.flower.800803" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-strawberry hover:bg-[#ea716f] text-white font-bold py-3 rounded-full shadow-strawberry transition-all">
+            Nhắn Messenger
+          </a>
+        </div>
+        <button id="custom-copy-zalo-btn" type="button" class="w-full bg-watermelon hover:bg-[#5b8a67] text-white font-bold py-3 rounded-full transition-colors cursor-pointer">
+          Copy nội dung &amp; mở Zalo (0352029682)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL GIỎ HÀNG ================= -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
@@ -314,10 +389,11 @@
   <script>
     const FB_USER = "hope.flower.800803";
     const ZALO_PHONE = "0352029682";
+    const DEFAULT_LOGO_SRC = "images/logo.png";
     const LOGO_STORAGE_KEY = "tldh_logo_data";
     const PRODUCT_IMG_PREFIX = "tldh_product_img_";
 
-    const CATEGORIES = ["all", "keychain", "doll", "plush", "set"];
+    const CATEGORIES = ["all", "keychain", "doll", "plush", "set", "custom"];
 
     const ADDONS = [
       { id: "normal", label: { vi: "Gói quà kraft dịp thường", en: "Everyday kraft gift wrap" }, price: 20000 },
@@ -365,9 +441,24 @@
         ],
         catalogTitle: "Danh mục sản phẩm",
         catalogSub: "Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.",
-        cats: { all: "Tất cả (17)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà" },
+        cats: { all: "Tất cả (17)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
         changePhoto: "Đổi ảnh",
+        shareLabel: "Chia sẻ",
         freeWrapTag: "Miễn phí gói quà",
+        customBadge: "✨ Đặt làm theo yêu cầu",
+        customHeading: "Muốn đặt mẫu chưa có trên web?",
+        customDesc: "Giá và thời gian hoàn thiện sẽ tùy theo độ chi tiết của từng mẫu. Bạn nhắn tin gửi ảnh/ý tưởng để tiệm báo giá và trao đổi thêm nhé.",
+        openCustom: "Gửi yêu cầu đặt mẫu",
+        customModalTitle: "Đặt làm theo yêu cầu",
+        customModalSub: "Giá & thời gian hoàn thiện tùy mẫu — liên hệ trao đổi thêm",
+        customNotePrice: "• <strong>Giá:</strong> Tùy mẫu (kích thước, độ chi tiết, loại len).",
+        customNoteTime: "• <strong>Thời gian làm:</strong> Tùy mẫu (tiệm báo lịch cụ thể khi trao đổi).",
+        customIdeaLabel: "Mô tả mẫu / ý tưởng của bạn",
+        customColorLabel: "Màu sắc / chất liệu mong muốn",
+        customAddCart: "Thêm vào giỏ (báo giá sau)",
+        customFb: "Nhắn Messenger",
+        customZalo: "Copy nội dung & mở Zalo (0352029682)",
+        customPriceQuote: "Báo giá sau",
         footerTitle: "Tiệm Len Dưa Hấu (Hope Flower)",
         footerTag: "Gửi một phần bình yên vào từng sợi len",
         footerDesc: "Mong những món đồ nhỏ của tiệm sẽ mang đến những niềm vui và niềm hạnh phúc bình yên cho tất cả mọi người — để rồi thay tiệm ở lại bên cạnh bạn, làm một chỗ dựa tinh thần dịu dàng cho bạn giữa những ngày mà bạn đang cần sạc lại pin cho tâm hồn mình.",
@@ -378,10 +469,9 @@
         storyTitle: "Câu chuyện & Phương châm của tiệm",
         storySub: "Lá thư nhỏ gửi những tâm hồn yêu điều dịu dàng",
         storyParas: [
-          "Giữa dòng đời hối hả, người ta thường ngước nhìn những điều vĩ đại mà vô tình lướt qua những niềm vui nhỏ xíu nằm ngay bên cạnh. Có những điều bình dị đến mức ta ngỡ là hiển nhiên, thậm chí coi là vô nghĩa — để rồi đến một lúc đánh mất hoặc ngoảnh lại sau những tháng ngày đi qua, ta mới thấy chính những mảnh ghép nhỏ nhoi tích góp qua năm tháng ấy mới là thứ giữ cho tâm hồn mình sống động nhất. Thứ ta từng xem nhẹ, đôi khi lại là giấc mơ bình yên cả đời của biết bao nhiêu người.",
-          "Hạnh phúc đôi khi chỉ bắt đầu từ một cái rung động rất khẽ: là khi xem một bộ phim và khóc cười cùng số phận nhân vật, khi nghe một giai điệu chạm đúng tâm can, khi đọc một dòng chữ sâu sắc hay thấy một hoàn cảnh làm lòng mình chùng xuống. Là khi thưởng thức một bữa ăn ngon, gặp một người tử tế giữa đường, vui sướng sau một trò chơi hay thắng một ván game nho nhỏ, được ngắm thiên nhiên rộng mở, hay đơn giản là mỗi ngày được sống và làm những điều mình thực sự yêu thích.",
-          "Những món đồ len nhỏ ở tiệm mình cũng được làm ra với mong ước trở thành một \"cái rung động\" như thế. Chưa từng có một đứa con tinh thần nào ở đây được dệt nên chỉ bằng đôi tay — đằng sau mỗi dáng hình xinh xắn là hàng giờ lặng lẽ chăm chút và một lời chúc lành gửi theo.",
-          "Giống như khi đứng trước một khung cảnh đẹp, mọi muộn phiền tự nhiên tan ra, tiệm tạo ra những điều nhỏ bé này để thắp lên một chút sắc màu tươi sáng trong không gian sống hằng ngày của bạn.",
+          "Giữa dòng đời hối hả, người ta thường ngước nhìn những điều vĩ đại mà vô tình lướt qua những niềm vui nhỏ xíu nằm ngay bên cạnh. Có những điều bình dị đến mức ta ngỡ là hiển nhiên, thậm chí coi là vô nghĩa — để rồi đến một lúc đánh mất hoặc ngoảnh lại sau những tháng ngày đi qua, ta mới thấy chính những mảnh ghép nhỏ nhoi tích góp qua năm tháng ấy mới là thứ giữ cho tâm hồn mình sống động nhất.",
+          "Hạnh phúc đôi khi chỉ bắt đầu từ một cái rung động rất khẽ: là khi xem một bộ phim và khóc cười cùng số phận nhân vật, khi nghe một giai điệu chạm đúng tâm can, khi đọc một dòng chữ sâu sắc hay một bữa ăn ngon.",
+          "Những món đồ len nhỏ ở tiệm mình cũng được làm ra với mong ước trở thành một \"cái rung động\" như thế — dệt bằng thời gian, sự tĩnh tại và lời chúc lành gửi theo từng mũi móc.",
         ],
         storyQuote: "Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.",
         storyThanks: "Cảm ơn quý khách đã dành thời gian ghé thăm góc nhỏ của tiệm 🍉🧶",
@@ -394,9 +484,10 @@
         checkoutFb: "Gửi đơn qua Messenger (Tự điền sẵn)",
         checkoutZalo: "Copy đơn & Chốt qua Zalo (0352029682)",
         freeLabel: "Miễn phí",
-        toastLogo: "Đã cập nhật logo mới cho tiệm!",
-        toastImg: "Đã cập nhật ảnh mẫu!",
+        toastLogo: "Đã cập nhật logo tạm trên máy này!",
+        toastImg: "Đã cập nhật ảnh tạm trên máy này!",
         toastAdded: "Đã thêm vào giỏ hàng!",
+        toastShared: "Đã copy link chia sẻ mẫu!",
         toastZalo: "Đã copy danh sách đơn — dán vào Zalo 0352029682 nhé!",
         toastPhone: "Đã copy số Zalo: 0352029682",
         orderGreeting: "Chào Tiệm Len Dưa Hấu (Hope Flower), mình muốn đặt:",
@@ -422,9 +513,24 @@
         ],
         catalogTitle: "Crochet Catalog",
         catalogSub: "Transparent pricing • Tap any piece to view angles, gift wrap options, and add to cart.",
-        cats: { all: "All (17)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets" },
+        cats: { all: "All (17)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
         changePhoto: "Photo",
+        shareLabel: "Share",
         freeWrapTag: "Free Gift Wrap",
+        customBadge: "✨ Custom Order",
+        customHeading: "Want a design not listed on the site?",
+        customDesc: "Pricing and turnaround depend on the design. Message us with photos or ideas for a quote and details.",
+        openCustom: "Request Custom Piece",
+        customModalTitle: "Custom Order Request",
+        customModalSub: "Price & turnaround vary by design — chat to confirm",
+        customNotePrice: "• <strong>Price:</strong> Depends on size, detail, and yarn.",
+        customNoteTime: "• <strong>Turnaround:</strong> Varies by piece; confirmed in chat.",
+        customIdeaLabel: "Describe your design / idea",
+        customColorLabel: "Preferred colors / yarn",
+        customAddCart: "Add to cart (quote later)",
+        customFb: "Message on Facebook",
+        customZalo: "Copy & open Zalo (0352029682)",
+        customPriceQuote: "Quote later",
         footerTitle: "Tiệm Len Dưa Hấu (Hope Flower)",
         footerTag: "Sending a little peace into every yarn stitch",
         footerDesc: "May our small handmade pieces bring calm joy and warmth — staying beside your desk or bag whenever you need to recharge.",
@@ -435,10 +541,9 @@
         storyTitle: "Our Story & Philosophy",
         storySub: "A little note for gentle souls",
         storyParas: [
-          "In a busy world, people often chase grand things and overlook quiet joys right beside them. Sometimes the simplest moments are the ones that keep our hearts alive.",
-          "Happiness can start with a tiny spark: a film scene that moves you, a song that stays in your head, a warm meal, or a calm afternoon.",
-          "Every crochet piece here is made slowly by hand — carrying hours of focus, care, and a quiet wish for the person who receives it.",
-          "Just like a peaceful view softens a heavy day, these small stitches are meant to brighten your everyday space.",
+          "In a busy world, people often chase grand things and overlook quiet joys right beside them.",
+          "Happiness can start with a tiny spark: a film scene that moves you, a song that stays in your head, or a warm meal.",
+          "Every crochet piece here is made slowly by hand — carrying hours of focus, care, and a quiet wish.",
         ],
         storyQuote: "A million tiny things can still steal your heart — may your little corner always keep a gentle, peaceful spark.",
         storyThanks: "Thank you for visiting our little corner 🍉🧶",
@@ -451,9 +556,10 @@
         checkoutFb: "Send via Messenger (Pre-filled)",
         checkoutZalo: "Copy Order & Chat on Zalo (0352029682)",
         freeLabel: "Free",
-        toastLogo: "Shop logo updated!",
-        toastImg: "Product photo updated!",
+        toastLogo: "Temporary logo saved on this device!",
+        toastImg: "Temporary photo saved on this device!",
         toastAdded: "Added to cart!",
+        toastShared: "Share link copied!",
         toastZalo: "Order copied — paste it into Zalo 0352029682!",
         toastPhone: "Copied Zalo: 0352029682",
         orderGreeting: "Hi Hope Flower Crochet, I'd like to order:",
@@ -490,25 +596,41 @@
       document.body.removeChild(textarea);
     }
 
+    function getProductShareUrl(id) {
+      const base = `${location.origin}${location.pathname}`;
+      return `${base}#product=${encodeURIComponent(id)}`;
+    }
+
+    async function shareProduct(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      const url = getProductShareUrl(id);
+      if (navigator.share && p) {
+        try {
+          await navigator.share({ title: p.name[currentLang], url });
+          return;
+        } catch (_) {}
+      }
+      copyText(url);
+      showToast(UI[currentLang].toastShared);
+    }
+
     function applyLogo(src) {
       const headerImg = document.getElementById("header-logo-img");
       const footerImg = document.getElementById("footer-logo-img");
       const headerFallback = document.getElementById("header-logo-fallback");
       const footerFallback = document.getElementById("footer-logo-fallback");
-      if (src && src.trim()) {
-        headerImg.src = footerImg.src = src;
-        headerImg.classList.remove("hidden"); footerImg.classList.remove("hidden");
-        headerFallback.classList.add("hidden"); footerFallback.classList.add("hidden");
-      } else {
-        headerImg.classList.add("hidden"); footerImg.classList.add("hidden");
-        headerFallback.classList.remove("hidden"); footerFallback.classList.remove("hidden");
-      }
+      const target = src && src.trim() ? src : DEFAULT_LOGO_SRC;
+      headerImg.src = footerImg.src = target;
+      headerImg.classList.remove("hidden");
+      footerImg.classList.remove("hidden");
+      headerFallback.classList.add("hidden");
+      footerFallback.classList.add("hidden");
     }
 
     function initLogo() {
       let saved = "";
       try { saved = localStorage.getItem(LOGO_STORAGE_KEY) || ""; } catch (_) {}
-      applyLogo(saved);
+      applyLogo(saved || DEFAULT_LOGO_SRC);
     }
 
     function getSavedProductImg(productId) {
@@ -516,13 +638,13 @@
     }
 
     function saveProductImg(productId, dataUrl) {
-      try { localStorage.setItem(PRODUCT_IMG_PREFIX + productId, dataUrl); } catch (_) { showToast("Image too large to save locally."); }
+      try { localStorage.setItem(PRODUCT_IMG_PREFIX + productId, dataUrl); } catch (_) {}
     }
 
-    function getProductCover(p) {
-      const saved = getSavedProductImg(p.id);
-      if (saved) return saved;
-      return p.images?.[0] || "";
+    function getProductGallery(p) {
+      const repoImgs = Array.isArray(p.images) ? p.images : [];
+      const localImg = getSavedProductImg(p.id);
+      return localImg ? [localImg, ...repoImgs] : repoImgs;
     }
 
     function renderStaticUI() {
@@ -546,6 +668,20 @@
         </li>`).join("");
       document.getElementById("catalog-title").textContent = t.catalogTitle;
       document.getElementById("catalog-sub").textContent = t.catalogSub;
+      document.getElementById("custom-badge").textContent = t.customBadge;
+      document.getElementById("custom-heading").textContent = t.customHeading;
+      document.getElementById("custom-desc").textContent = t.customDesc;
+      document.getElementById("open-custom-label").textContent = t.openCustom;
+      document.getElementById("custom-modal-title").textContent = t.customModalTitle;
+      document.getElementById("custom-modal-sub").textContent = t.customModalSub;
+      document.getElementById("custom-note-price").innerHTML = t.customNotePrice;
+      document.getElementById("custom-note-time").innerHTML = t.customNoteTime;
+      document.getElementById("custom-idea-label").textContent = t.customIdeaLabel;
+      document.getElementById("custom-color-label").textContent = t.customColorLabel;
+      document.getElementById("custom-add-cart-btn").textContent = t.customAddCart;
+      document.getElementById("custom-fb-btn").textContent = t.customFb;
+      document.getElementById("custom-copy-zalo-btn").textContent = t.customZalo;
+      document.getElementById("modal-share-label").textContent = t.shareLabel;
       document.getElementById("footer-title").textContent = t.footerTitle;
       document.getElementById("footer-tag").textContent = t.footerTag;
       document.getElementById("footer-desc").textContent = t.footerDesc;
@@ -590,15 +726,29 @@
         activeCategory = btn.dataset.cat;
         renderCategoryTabs();
         renderProducts();
+        if (activeCategory === "custom") openCustomModal();
       }));
     }
 
     function renderProducts() {
       const t = UI[currentLang];
       const grid = document.getElementById("product-grid");
-      const items = activeCategory === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeCategory);
+      const items = activeCategory === "all" ? PRODUCTS : activeCategory === "custom" ? [] : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      if (activeCategory === "custom") {
+        grid.innerHTML = `
+          <article class="col-span-2 lg:col-span-4 bg-white rounded-3xl border border-strawberry-soft p-6 text-center space-y-3 shadow-soft">
+            <div class="text-4xl">🎨</div>
+            <h4 class="font-bold text-lg text-cocoa">${t.customHeading}</h4>
+            <p class="text-sm text-cocoa-light max-w-xl mx-auto">${t.customDesc}</p>
+            <button type="button" id="grid-open-custom" class="bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer">${t.openCustom}</button>
+          </article>`;
+        document.getElementById("grid-open-custom")?.addEventListener("click", openCustomModal);
+        return;
+      }
+
       grid.innerHTML = items.map((p) => {
-        const cover = getProductCover(p);
+        const cover = getProductGallery(p)[0] || "";
         return `
           <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
             <div class="relative aspect-square bg-strawberry-soft/45 flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
@@ -608,7 +758,10 @@
               <button type="button" data-upload-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-white/95 hover:bg-watermelon hover:text-white text-cocoa text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm cursor-pointer">${t.changePhoto}</button>
             </div>
             <div class="p-3.5 flex-1 flex flex-col gap-1.5">
-              <span class="text-[11px] font-bold text-watermelon">${t.cats[p.category]}</span>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold text-watermelon">${t.cats[p.category]}</span>
+                <button type="button" data-share-product="${p.id}" class="text-[11px] font-bold text-cocoa-light hover:text-strawberry cursor-pointer">🔗 ${t.shareLabel}</button>
+              </div>
               <h4 class="font-bold text-sm text-cocoa leading-snug cursor-pointer" data-open-product="${p.id}">${p.name[currentLang]}</h4>
               <p class="text-sm font-bold text-strawberry mt-auto pt-1">${formatVND(p.price)}</p>
             </div>
@@ -616,6 +769,10 @@
       }).join("");
 
       grid.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
+      grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        shareProduct(btn.dataset.shareProduct);
+      }));
       grid.querySelectorAll("[data-upload-product]").forEach((btn) => btn.addEventListener("click", (e) => {
         e.stopPropagation();
         pendingUploadProductId = btn.dataset.uploadProduct;
@@ -629,6 +786,7 @@
       const t = UI[currentLang];
       currentProduct = p;
       modalQty = 1;
+      history.replaceState(null, "", `#product=${encodeURIComponent(p.id)}`);
       document.getElementById("modal-qty").textContent = "1";
       document.getElementById("modal-product-category").textContent = t.cats[p.category];
       document.getElementById("modal-product-name").textContent = p.name[currentLang];
@@ -643,7 +801,7 @@
       const mainImg = document.getElementById("modal-product-img");
       const ph = document.getElementById("modal-product-placeholder");
       const thumbs = document.getElementById("modal-thumbs");
-      const gallery = [...(getSavedProductImg(p.id) ? [getSavedProductImg(p.id)] : []), ...(p.images || [])];
+      const gallery = getProductGallery(p);
 
       if (gallery.length) {
         mainImg.src = gallery[0];
@@ -670,10 +828,28 @@
     function closeProductModal() {
       const modal = document.getElementById("product-modal");
       modal.classList.add("hidden"); modal.classList.remove("flex");
+      if (location.hash.startsWith("#product=")) history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    function openCustomModal() {
+      const m = document.getElementById("custom-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+
+    function closeCustomModal() {
+      const m = document.getElementById("custom-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+
+    function buildCustomText() {
+      const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)";
+      const color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)";
+      return `Yêu cầu đặt làm theo yêu cầu (Hope Flower):\n- Ý tưởng: ${idea}\n- Màu/len: ${color}\n- Giá & thời gian: Tùy mẫu (nhờ tiệm báo thêm)`;
     }
 
     function calcCartTotal() {
       return cart.reduce((sum, item) => {
+        if (item.isCustom) return sum;
         const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
         return sum + (item.price + addonSum) * item.qty;
       }, 0);
@@ -683,6 +859,7 @@
       const t = UI[currentLang];
       if (!cart.length) return t.cartEmpty;
       const lines = cart.map((item, i) => {
+        if (item.isCustom) return `${i + 1}. [Custom] ${item.customSummary} — ${t.customPriceQuote}`;
         const addonLabels = item.addons.map((id) => ADDONS.find((x) => x.id === id)?.label[currentLang]).filter(Boolean);
         const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
         return `${i + 1}. ${item.name[currentLang]} x${item.qty}${addonLabels.length ? ` (${addonLabels.join(" + ")}${item.freeWrap ? ` - ${t.freeLabel}` : ""})` : ""} — ${formatVND((item.price + addonSum) * item.qty)}`;
@@ -698,6 +875,17 @@
         list.innerHTML = `<div class="text-center text-sm text-cocoa-light py-10">${t.cartEmpty}</div>`;
       } else {
         list.innerHTML = cart.map((item, idx) => {
+          if (item.isCustom) {
+            return `
+              <div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3">
+                <div class="text-sm space-y-1">
+                  <p class="font-bold text-cocoa">✨ ${t.cats.custom}</p>
+                  <p class="text-xs text-cocoa-light whitespace-pre-line">${item.customSummary}</p>
+                  <p class="text-xs font-bold text-watermelon">${t.customPriceQuote}</p>
+                </div>
+                <button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button>
+              </div>`;
+          }
           const addonLabels = item.addons.map((id) => ADDONS.find((x) => x.id === id)?.label[currentLang]).filter(Boolean);
           const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
           return `
@@ -775,6 +963,7 @@
 
     document.getElementById("close-product-btn").addEventListener("click", closeProductModal);
     document.getElementById("product-modal").addEventListener("click", (e) => { if (e.target.id === "product-modal") closeProductModal(); });
+    document.getElementById("modal-share-btn").addEventListener("click", () => { if (currentProduct) shareProduct(currentProduct.id); });
     document.getElementById("modal-qty-minus").addEventListener("click", () => { modalQty = Math.max(1, modalQty - 1); document.getElementById("modal-qty").textContent = String(modalQty); });
     document.getElementById("modal-qty-plus").addEventListener("click", () => { modalQty += 1; document.getElementById("modal-qty").textContent = String(modalQty); });
 
@@ -786,6 +975,28 @@
       cart.push({ id: currentProduct.id, name: currentProduct.name, price: currentProduct.price, freeWrap: currentProduct.freeWrap, qty: modalQty, addons });
       renderCart();
       closeProductModal();
+      const cm = document.getElementById("cart-modal");
+      cm.classList.remove("hidden"); cm.classList.add("flex");
+      showToast(UI[currentLang].toastAdded);
+    });
+
+    document.getElementById("open-custom-btn").addEventListener("click", openCustomModal);
+    document.getElementById("close-custom-btn").addEventListener("click", closeCustomModal);
+    document.getElementById("custom-modal").addEventListener("click", (e) => { if (e.target.id === "custom-modal") closeCustomModal(); });
+    document.getElementById("custom-fb-btn").addEventListener("click", (e) => {
+      e.currentTarget.href = `https://m.me/${FB_USER}?text=${encodeURIComponent(buildCustomText())}`;
+    });
+    document.getElementById("custom-copy-zalo-btn").addEventListener("click", () => {
+      copyText(buildCustomText());
+      showToast(UI[currentLang].toastZalo);
+      window.open(`https://zalo.me/${ZALO_PHONE}`, "_blank", "noopener");
+    });
+    document.getElementById("custom-add-cart-btn").addEventListener("click", () => {
+      const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)";
+      const color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)";
+      cart.push({ isCustom: true, qty: 1, customSummary: `${idea} — ${color}` });
+      renderCart();
+      closeCustomModal();
       const cm = document.getElementById("cart-modal");
       cm.classList.remove("hidden"); cm.classList.add("flex");
       showToast(UI[currentLang].toastAdded);
@@ -816,6 +1027,15 @@
     renderCategoryTabs();
     renderProducts();
     renderCart();
+
+    const hashMatch = location.hash.match(/^#product=(.+)$/);
+    if (hashMatch) {
+      const targetId = decodeURIComponent(hashMatch[1]);
+      if (PRODUCTS.some((x) => x.id === targetId)) {
+        document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" });
+        openProductModal(targetId);
+      }
+    }
   </script>
 </body>
 </html>
