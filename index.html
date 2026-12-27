@@ -58,9 +58,6 @@
 </head>
 <body class="bg-cream bg-dots text-cocoa min-h-screen flex flex-col">
 
-  <input id="logo-file-input" type="file" accept="image/*" class="hidden" />
-  <input id="product-file-input" type="file" accept="image/*" class="hidden" />
-
   <!-- ================= HEADER ================= -->
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-strawberry-soft">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
@@ -88,10 +85,6 @@
           <h1 id="shop-name" class="font-bold text-base sm:text-lg text-strawberry truncate">Tiệm Len Dưa Hấu</h1>
           <p id="shop-tagline" class="text-[11px] sm:text-xs font-semibold text-watermelon truncate">Gửi một phần bình yên vào từng sợi len</p>
         </div>
-
-        <button id="change-logo-btn" type="button" class="shrink-0 text-[11px] font-bold bg-white hover:bg-strawberry-soft text-cocoa border border-strawberry-soft px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
-          Đổi logo
-        </button>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
@@ -269,10 +262,10 @@
       <div class="relative bg-cream flex items-center justify-center overflow-hidden shrink-0 border-b border-strawberry-soft">
         <img id="modal-product-img" alt="Product" class="w-full max-h-[46vh] object-contain hidden cursor-zoom-in" title="Chạm để xem full & phóng to" />
         <span id="modal-product-placeholder" class="text-7xl py-10 select-none">🐰</span>
-        <button id="modal-zoom-open-btn" type="button" class="absolute bottom-3 left-3 bg-white/95 hover:bg-strawberry hover:text-white text-cocoa text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition-colors cursor-pointer">
+        <button id="modal-zoom-open-btn" type="button" class="absolute bottom-3 left-3 bg-[#d9535c] hover:bg-[#c2414a] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md transition-colors cursor-pointer">
           🔍 Xem full / Zoom
         </button>
-        <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-strawberry hover:text-white text-cocoa font-bold shadow-sm transition-colors cursor-pointer" aria-label="Close">✕</button>
+        <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#d9535c] hover:bg-[#c2414a] text-white font-bold shadow-md transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
@@ -345,25 +338,25 @@
   </div>
 
   <!-- ================= LIGHTBOX XEM ẢNH FULL / LƯỚT / ZOOM ================= -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-black/92 backdrop-blur-sm select-none">
-    <div class="flex items-center justify-between px-4 py-3 text-white shrink-0">
-      <div class="min-w-0">
-        <p id="lightbox-title" class="text-sm font-bold truncate"></p>
-        <p id="lightbox-counter" class="text-xs text-white/75"></p>
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-[#24191c]/95 backdrop-blur-md select-none">
+    <div class="flex items-center justify-between px-4 py-3 bg-[#fffaf7] border-b-2 border-[#e56b74] text-[#3f332d] shrink-0 shadow-md">
+      <div class="min-w-0 pr-2">
+        <p id="lightbox-title" class="text-sm sm:text-base font-bold text-[#c83e4d] truncate"></p>
+        <p id="lightbox-counter" class="text-xs font-semibold text-[#5b8a67]"></p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="lightbox-zoom-btn" type="button" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">1x</button>
-        <button id="close-lightbox-btn" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-strawberry text-white font-bold cursor-pointer" aria-label="Close">✕</button>
+        <button id="lightbox-zoom-btn" type="button" class="bg-[#d9535c] hover:bg-[#b83b45] text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm cursor-pointer">1x</button>
+        <button id="close-lightbox-btn" type="button" class="w-9 h-9 rounded-full bg-[#3f332d] hover:bg-[#b83b45] text-white font-bold shadow-sm cursor-pointer" aria-label="Close">✕</button>
       </div>
     </div>
 
     <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden touch-none px-4">
       <img id="lightbox-img" alt="" class="max-w-full max-h-full object-contain transition-transform duration-150 will-change-transform cursor-grab active:cursor-grabbing" />
-      <button id="lightbox-prev-btn" type="button" class="hidden sm:flex absolute left-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center text-xl font-bold cursor-pointer" aria-label="Previous">‹</button>
-      <button id="lightbox-next-btn" type="button" class="hidden sm:flex absolute right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center text-xl font-bold cursor-pointer" aria-label="Next">›</button>
+      <button id="lightbox-prev-btn" type="button" class="hidden sm:flex absolute left-4 w-11 h-11 rounded-full bg-[#fffaf7]/95 hover:bg-[#d9535c] text-[#c83e4d] hover:text-white border border-[#e56b74] items-center justify-center text-2xl font-bold shadow-lg cursor-pointer" aria-label="Previous">‹</button>
+      <button id="lightbox-next-btn" type="button" class="hidden sm:flex absolute right-4 w-11 h-11 rounded-full bg-[#fffaf7]/95 hover:bg-[#d9535c] text-[#c83e4d] hover:text-white border border-[#e56b74] items-center justify-center text-2xl font-bold shadow-lg cursor-pointer" aria-label="Next">›</button>
     </div>
 
-    <div id="lightbox-dots" class="flex items-center justify-center gap-2 py-3 px-4 shrink-0"></div>
+    <div id="lightbox-dots" class="flex items-center justify-center gap-2 py-3 px-4 bg-[#fffaf7]/95 border-t border-[#e56b74]/40 shrink-0"></div>
   </div>
 
   <!-- ================= MODAL ĐẶT LÀM THEO YÊU CẦU ================= -->
@@ -437,15 +430,11 @@
   <script>
     const FB_USER = "hope.flower.800803";
     const ZALO_PHONE = "0352029682";
-    const DEFAULT_LOGO_SRC = "logo.png";
-    const LOGO_STORAGE_KEY = "tldh_logo_data";
-    const PRODUCT_IMG_PREFIX = "tldh_product_img_";
-
     const CATEGORIES = ["all", "keychain", "doll", "plush", "set", "custom"];
 
     const ADDONS = [
-      { id: "normal", label: { vi: "Gói quà kraft dịp thường", en: "Everyday kraft gift wrap" }, price: 20000 },
-      { id: "birthday", label: { vi: "Gói quà kraft dịp sinh nhật", en: "Birthday kraft gift wrap" }, price: 20000 },
+      { id: "normal", label: { vi: "Gói quà dịp thường", en: "Everyday gift wrap" }, price: 20000 },
+      { id: "birthday", label: { vi: "Gói quà dịp sinh nhật", en: "Birthday gift wrap" }, price: 20000 },
     ];
 
     const PRODUCTS = [
@@ -472,7 +461,6 @@
       vi: {
         shopName: "Tiệm Len Dưa Hấu",
         shopTagline: "Gửi một phần bình yên vào từng sợi len",
-        changeLogo: "Đổi logo",
         cartBtn: "Giỏ hàng",
         heroPill: "🍉 Làm tay từng mũi móc • Gửi trọn bình yên",
         heroQuote: "“Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.”",
@@ -490,7 +478,6 @@
         catalogTitle: "Danh mục sản phẩm",
         catalogSub: "Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.",
         cats: { all: "Tất cả (17)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
-        changePhoto: "Đổi ảnh",
         shareLabel: "Chia sẻ",
         freeWrapTag: "Miễn phí gói quà",
         customBadge: "✨ Đặt làm theo yêu cầu",
@@ -540,8 +527,6 @@
         checkoutFb: "Gửi đơn qua Messenger (Tự điền sẵn)",
         checkoutZalo: "Copy đơn & Chốt qua Zalo (0352029682)",
         freeLabel: "Miễn phí",
-        toastLogo: "Đã cập nhật logo tạm trên máy này!",
-        toastImg: "Đã cập nhật ảnh tạm trên máy này!",
         toastAdded: "Đã thêm vào giỏ hàng!",
         toastShared: "Đã copy link chia sẻ mẫu!",
         toastZalo: "Đã copy danh sách đơn — dán vào Zalo 0352029682 nhé!",
@@ -552,7 +537,6 @@
       en: {
         shopName: "Hope Flower Crochet",
         shopTagline: "Sending a little peace into every yarn stitch",
-        changeLogo: "Change logo",
         cartBtn: "Cart",
         heroPill: "🍉 Handmade stitch by stitch • Quiet peace",
         heroQuote: "“A million tiny things can still steal your heart — may your little corner always keep a gentle, peaceful spark.”",
@@ -570,7 +554,6 @@
         catalogTitle: "Crochet Catalog",
         catalogSub: "Transparent pricing • Tap any piece to view angles, gift wrap options, and add to cart.",
         cats: { all: "All (17)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
-        changePhoto: "Photo",
         shareLabel: "Share",
         freeWrapTag: "Free Gift Wrap",
         customBadge: "✨ Custom Order",
@@ -620,8 +603,6 @@
         checkoutFb: "Send via Messenger (Pre-filled)",
         checkoutZalo: "Copy Order & Chat on Zalo (0352029682)",
         freeLabel: "Free",
-        toastLogo: "Temporary logo saved on this device!",
-        toastImg: "Temporary photo saved on this device!",
         toastAdded: "Added to cart!",
         toastShared: "Share link copied!",
         toastZalo: "Order copied — paste it into Zalo 0352029682!",
@@ -631,7 +612,7 @@
       },
     };
 
-    let currentLang = "vi", activeCategory = "all", cart = [], currentProduct = null, modalQty = 1, pendingUploadProductId = null, toastTimer = null;
+    let currentLang = "vi", activeCategory = "all", cart = [], currentProduct = null, modalQty = 1, toastTimer = null;
     let wrapNormalQty = 0, wrapBirthdayQty = 0;
     let lbImages = [], lbIndex = 0, lbTitle = "", lbZoom = 1, lbPanX = 0, lbPanY = 0, lbDragStart = null, lbLastTap = 0;
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
@@ -672,37 +653,6 @@
       }
       copyText(url);
       showToast(UI[currentLang].toastShared);
-    }
-
-    function applyLogo(src) {
-      const headerImg = document.getElementById("header-logo-img");
-      const footerImg = document.getElementById("footer-logo-img");
-      const headerFallback = document.getElementById("header-logo-fallback");
-      const footerFallback = document.getElementById("footer-logo-fallback");
-      const target = src && src.trim() ? src : DEFAULT_LOGO_SRC;
-      headerImg.src = footerImg.src = target;
-      headerImg.classList.remove("hidden"); footerImg.classList.remove("hidden");
-      headerFallback.classList.add("hidden"); footerFallback.classList.add("hidden");
-    }
-
-    function initLogo() {
-      let saved = "";
-      try { saved = localStorage.getItem(LOGO_STORAGE_KEY) || ""; } catch (_) {}
-      applyLogo(saved || DEFAULT_LOGO_SRC);
-    }
-
-    function getSavedProductImg(productId) {
-      try { return localStorage.getItem(PRODUCT_IMG_PREFIX + productId) || ""; } catch (_) { return ""; }
-    }
-
-    function saveProductImg(productId, dataUrl) {
-      try { localStorage.setItem(PRODUCT_IMG_PREFIX + productId, dataUrl); } catch (_) {}
-    }
-
-    function getProductGallery(p) {
-      const repoImgs = Array.isArray(p.images) ? p.images : [];
-      const localImg = getSavedProductImg(p.id);
-      return localImg ? [localImg, ...repoImgs] : repoImgs;
     }
 
     function syncWrapUI() {
@@ -761,7 +711,7 @@
     function renderLightboxDots() {
       const dots = document.getElementById("lightbox-dots");
       if (lbImages.length <= 1) { dots.innerHTML = ""; return; }
-      dots.innerHTML = lbImages.map((_, i) => `<button type="button" data-lb-dot="${i}" class="h-2 rounded-full transition-all cursor-pointer ${i === lbIndex ? "w-6 bg-strawberry" : "w-2 bg-white/45"}" aria-label="Image ${i + 1}"></button>`).join("");
+      dots.innerHTML = lbImages.map((_, i) => `<button type="button" data-lb-dot="${i}" class="h-2.5 rounded-full transition-all cursor-pointer ${i === lbIndex ? "w-7 bg-[#d9535c]" : "w-2.5 bg-[#e56b74]/35"}" aria-label="Image ${i + 1}"></button>`).join("");
       dots.querySelectorAll("[data-lb-dot]").forEach((btn) => btn.addEventListener("click", () => {
         lbIndex = Number(btn.dataset.lbDot); lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
       }));
@@ -801,7 +751,6 @@
       document.documentElement.lang = currentLang;
       document.getElementById("shop-name").textContent = t.shopName;
       document.getElementById("shop-tagline").textContent = t.shopTagline;
-      document.getElementById("change-logo-btn").textContent = t.changeLogo;
       document.getElementById("cart-btn-label").textContent = t.cartBtn;
       document.getElementById("hero-pill").textContent = t.heroPill;
       document.getElementById("hero-quote").textContent = t.heroQuote;
@@ -893,15 +842,14 @@
         return;
       }
       grid.innerHTML = items.map((p) => {
-        const gallery = getProductGallery(p);
+        const gallery = p.images || [];
         return `
           <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
             <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
               ${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}
               <img src="${gallery[0] || ""}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden text-5xl select-none">${p.emoji}</span>
-              <button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 left-2.5 z-10 bg-white/95 hover:bg-strawberry hover:text-white text-cocoa text-[11px] font-bold px-2 py-1 rounded-full shadow-sm cursor-pointer" title="Xem full">🔍</button>
-              <button type="button" data-upload-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-white/95 hover:bg-watermelon hover:text-white text-cocoa text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm cursor-pointer">${t.changePhoto}</button>
+              <button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-[#d9535c] hover:bg-[#b83b45] text-white text-[11px] font-bold px-2 py-1 rounded-full shadow-md cursor-pointer" title="Xem full">🔍</button>
             </div>
             <div class="p-3.5 flex-1 flex flex-col gap-1.5">
               <div class="flex items-center justify-between gap-1">
@@ -916,10 +864,9 @@
       grid.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
       grid.querySelectorAll("[data-zoom-product]").forEach((btn) => btn.addEventListener("click", (e) => {
         e.stopPropagation(); const p = PRODUCTS.find((x) => x.id === btn.dataset.zoomProduct);
-        if (p) openLightbox(getProductGallery(p), 0, p.name[currentLang]);
+        if (p) openLightbox(p.images || [], 0, p.name[currentLang]);
       }));
       grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); shareProduct(btn.dataset.shareProduct); }));
-      grid.querySelectorAll("[data-upload-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); pendingUploadProductId = btn.dataset.uploadProduct; document.getElementById("product-file-input").click(); }));
     }
 
     function openProductModal(id) {
@@ -944,7 +891,7 @@
       const mainImg = document.getElementById("modal-product-img");
       const ph = document.getElementById("modal-product-placeholder");
       const thumbs = document.getElementById("modal-thumbs");
-      const gallery = getProductGallery(p);
+      const gallery = p.images || [];
       if (gallery.length) {
         let activeIdx = 0;
         mainImg.src = gallery[0]; mainImg.classList.remove("hidden"); ph.classList.add("hidden");
@@ -1031,21 +978,6 @@
       currentLang = btn.dataset.lang; renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
       if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id);
     }));
-
-    document.getElementById("change-logo-btn").addEventListener("click", () => document.getElementById("logo-file-input").click());
-    document.getElementById("logo-file-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { const d = String(reader.result || ""); try { localStorage.setItem(LOGO_STORAGE_KEY, d); } catch (_) {} applyLogo(d); showToast(UI[currentLang].toastLogo); };
-      reader.readAsDataURL(file); e.target.value = "";
-    });
-
-    document.getElementById("product-file-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0]; if (!file || !pendingUploadProductId) return;
-      const targetId = pendingUploadProductId; const reader = new FileReader();
-      reader.onload = () => { saveProductImg(targetId, String(reader.result || "")); renderProducts(); if (currentProduct?.id === targetId) openProductModal(targetId); showToast(UI[currentLang].toastImg); };
-      reader.readAsDataURL(file); e.target.value = ""; pendingUploadProductId = null;
-    });
 
     document.getElementById("wrap-clear-btn").addEventListener("click", () => { wrapNormalQty = 0; wrapBirthdayQty = 0; syncWrapUI(); });
     document.getElementById("addon-normal").addEventListener("change", (e) => {
@@ -1151,7 +1083,7 @@
     document.getElementById("checkout-zalo-btn").addEventListener("click", () => { copyText(buildOrderSummary()); showToast(UI[currentLang].toastZalo); });
     document.getElementById("footer-copy-zalo-btn").addEventListener("click", () => { copyText(ZALO_PHONE); showToast(UI[currentLang].toastPhone); });
 
-    initLogo(); renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
+    renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
     const hashMatch = location.hash.match(/^#product=(.+)$/);
     if (hashMatch) {
       const targetId = decodeURIComponent(hashMatch[1]);
