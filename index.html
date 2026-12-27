@@ -154,10 +154,10 @@
           <!-- Dải mẫu nổi bật ngay trong tầm mắt đầu tiên -->
           <div class="md:col-span-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 px-1">
-              <span id="featured-label" class="text-xs sm:text-sm font-bold text-watermelon whitespace-nowrap">✨ Mẫu nổi bật ↓</span>
+              <button id="featured-scroll-btn" type="button" class="text-sm sm:text-base font-bold text-watermelon hover:text-strawberry transition-colors whitespace-nowrap cursor-pointer">✨ Một vài mẫu nổi bật ↓</button>
               <a href="#quy-dinh" id="quick-rules-link" class="text-xs sm:text-sm font-bold text-cocoa hover:text-strawberry bg-cream hover:bg-strawberry-soft border border-strawberry-soft px-3 py-1.5 rounded-full transition-colors whitespace-nowrap">Quy định đặt hàng &amp; Thanh toán</a>
             </div>
-            <div id="featured-grid" class="grid grid-cols-2 gap-2.5"></div>
+            <div id="featured-grid" class="scroll-mt-24 grid grid-cols-2 gap-2.5"></div>
           </div>
         </div>
       </div>
@@ -495,7 +495,7 @@
         chipReady: "✓ Sẵn mẫu trên web",
         chipCustom: "✓ Nhận đặt theo yêu cầu",
         chipShip: "✓ Freeship <6km từ 100k",
-        featuredLabel: "✨ Mẫu nổi bật ↓",
+        featuredLabel: "✨ Một vài mẫu nổi bật ↓",
         quickRulesLink: "Quy định đặt hàng & Thanh toán",
         openStory: "Câu chuyện của tiệm",
         heroCta: "Xem mẫu ngay ↓",
@@ -576,7 +576,7 @@
         chipReady: "✓ Ready on site",
         chipCustom: "✓ Custom orders",
         chipShip: "✓ Free <6km from 100k",
-        featuredLabel: "✨ Highlights ↓",
+        featuredLabel: "✨ A few highlights ↓",
         quickRulesLink: "Ordering & Payment Terms",
         openStory: "Our story",
         heroCta: "See pieces ↓",
@@ -812,7 +812,7 @@
       document.getElementById("chip-ready").textContent = t.chipReady;
       document.getElementById("chip-custom").textContent = t.chipCustom;
       document.getElementById("chip-ship").textContent = t.chipShip;
-      document.getElementById("featured-label").textContent = t.featuredLabel;
+      document.getElementById("featured-scroll-btn").textContent = t.featuredLabel;
       document.getElementById("quick-rules-link").textContent = t.quickRulesLink;
       document.getElementById("open-story-label").textContent = t.openStory;
       document.getElementById("hero-cta-label").textContent = t.heroCta;
@@ -1032,6 +1032,15 @@
       document.getElementById("checkout-fb-btn").href = `https://m.me/${FB_USER}?text=${encodeURIComponent(summary)}`;
       document.getElementById("checkout-zalo-btn").href = `https://zalo.me/${ZALO_PHONE}`;
     }
+
+    document.getElementById("featured-scroll-btn").addEventListener("click", () => {
+      const grid = document.getElementById("featured-grid");
+      if (!grid) return;
+      const headerHeight = document.querySelector("header")?.offsetHeight || 72;
+      const rect = grid.getBoundingClientRect();
+      const targetY = window.scrollY + rect.top - headerHeight - 18;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+    });
 
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => {
       currentLang = btn.dataset.lang; renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart();
