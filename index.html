@@ -242,9 +242,9 @@
   </footer>
 
   <!-- ================= MODAL CÂU CHUYỆN ================= -->
-  <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
-    <div class="modal-pop bg-cream rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
-      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between">
+  <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-2xl w-full max-h-[82dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between shrink-0">
         <div>
           <h3 id="story-modal-title" class="font-bold text-lg text-strawberry">Câu chuyện &amp; Phương châm của tiệm</h3>
           <p id="story-modal-sub" class="text-xs text-cocoa-light">Lá thư nhỏ gửi những tâm hồn yêu điều dịu dàng</p>
@@ -252,13 +252,13 @@
         <button id="close-story-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
 
-      <div id="story-modal-body" class="p-5 sm:p-7 overflow-y-auto space-y-4 text-sm sm:text-base text-cocoa leading-relaxed"></div>
+      <div id="story-modal-body" class="p-5 sm:p-7 overflow-y-auto overscroll-contain space-y-4 text-sm sm:text-base text-cocoa leading-relaxed"></div>
     </div>
   </div>
 
   <!-- ================= MODAL CHI TIẾT SẢN PHẨM ================= -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
-    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[86dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
       <div class="relative bg-cream flex items-center justify-center overflow-hidden shrink-0 border-b border-strawberry-soft">
         <img id="modal-product-img" alt="Product" class="w-full max-h-[46vh] object-contain hidden cursor-zoom-in" title="Chạm để xem full & phóng to" />
         <span id="modal-product-placeholder" class="text-7xl py-10 select-none">🐰</span>
@@ -268,7 +268,7 @@
         <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#d9535c] hover:bg-[#c2414a] text-white font-bold shadow-md transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
+      <div class="p-5 overflow-y-auto overscroll-contain space-y-4">
         <div id="modal-thumbs" class="flex gap-2 overflow-x-auto no-scrollbar hidden"></div>
 
         <div class="flex items-start justify-between gap-2">
@@ -360,9 +360,9 @@
   </div>
 
   <!-- ================= MODAL ĐẶT LÀM THEO YÊU CẦU ================= -->
-  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
-    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
-      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between">
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[84dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between shrink-0">
         <div>
           <h3 id="custom-modal-title" class="font-bold text-lg text-strawberry">Đặt làm theo yêu cầu</h3>
           <p id="custom-modal-sub" class="text-xs text-cocoa-light">Giá &amp; thời gian hoàn thiện tùy mẫu — liên hệ trao đổi thêm</p>
@@ -370,7 +370,7 @@
         <button id="close-custom-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+      <div class="p-5 overflow-y-auto overscroll-contain space-y-4 text-sm">
         <div class="bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3.5 text-xs text-cocoa leading-relaxed space-y-1">
           <p id="custom-note-price">• <strong>Giá:</strong> Tùy mẫu (kích thước, độ chi tiết, loại len).</p>
           <p id="custom-note-time">• <strong>Thời gian làm:</strong> Tùy mẫu (tiệm báo lịch cụ thể khi trao đổi).</p>
@@ -402,14 +402,14 @@
   </div>
 
   <!-- ================= MODAL GIỎ HÀNG ================= -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
-    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
-      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between">
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[84dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between shrink-0">
         <h3 id="cart-modal-title" class="font-bold text-lg text-cocoa flex items-center gap-2"><span>🛍️</span> Giỏ hàng &amp; Chốt đơn</h3>
         <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
 
-      <div id="cart-items-list" class="p-4 overflow-y-auto flex-1 space-y-3"></div>
+      <div id="cart-items-list" class="p-4 overflow-y-auto overscroll-contain flex-1 space-y-3"></div>
 
       <div class="p-4 bg-white border-t border-strawberry-soft space-y-3">
         <div id="cart-ship-note" class="text-xs text-cocoa bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3 leading-relaxed"></div>
@@ -454,6 +454,7 @@
       { id: "tho-doi-dau-no-xanh", category: "keychain", price: 140000, freeWrap: false, emoji: "🎀", name: { vi: "Móc khóa thỏ đội dâu nơ xanh", en: "Strawberry Hood Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-doi-dau-no-xanh-1.jpeg", "tho-doi-dau-no-xanh-2.jpeg", "tho-doi-dau-no-xanh-3.jpeg"] },
       { id: "tho-non-vay-xanh", category: "keychain", price: 125000, freeWrap: false, emoji: "👒", name: { vi: "Móc khóa thỏ đội nón váy xanh", en: "Blue Dress Straw-Hat Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-non-vay-xanh-1.jpeg", "tho-non-vay-xanh-2.jpeg", "tho-non-vay-xanh-3.jpeg", "tho-non-vay-xanh-4.jpeg"] },
       { id: "tho-mu-beo-xanh", category: "keychain", price: 150000, freeWrap: false, emoji: "🐰", name: { vi: "Móc khóa thỏ mũ bèo xanh ôm dâu", en: "Blue Bonnet Strawberry Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-mu-beo-xanh-1.jpeg", "tho-mu-beo-xanh-2.jpeg", "tho-mu-beo-xanh-3.jpeg", "tho-mu-beo-xanh-4.jpeg", "tho-mu-beo-xanh-5.jpeg", "tho-mu-beo-xanh-6.jpeg"] },
+      { id: "tho-vay-dau-den", category: "doll", price: 220000, freeWrap: false, emoji: "🐰", name: { vi: "Thỏ váy dâu đen", en: "Black Strawberry Dress Bunny" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-vay-dau-den-1.jpeg", "tho-vay-dau-den-2.jpeg", "tho-vay-dau-den-3.jpeg", "tho-vay-dau-den-4.jpeg", "tho-vay-dau-den-5.jpeg", "tho-vay-dau-den-6.jpeg", "tho-vay-dau-den-7.jpeg", "tho-vay-dau-den-8.jpeg"] },
       { id: "set-special-7days-cuc-bong-dang-iu", category: "set", price: 970000, freeWrap: true, emoji: "🎁", name: { vi: "Set Special 7 Days: Cục bông đáng iu", en: "7-Day Special Set: Cutie Fluffies" }, desc: { vi: "Hộp quà 7 ngày: 6 cừu (Thứ 2 – Thứ 7) và 1 nhím nâu (Chủ nhật), len Milk Cotton 50g. Miễn phí gói quà.", en: "7-day gift set: 6 lambs (Mon–Sat) & 1 brown hedgehog (Sun), 50g Milk Cotton yarn. Free gift wrapping." }, images: ["set-special-7days-cuc-bong-dang-iu-1.jpeg"] },
     ];
 
@@ -477,7 +478,7 @@
         ],
         catalogTitle: "Danh mục sản phẩm",
         catalogSub: "Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.",
-        cats: { all: "Tất cả (17)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
+        cats: { all: "Tất cả (18)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
         shareLabel: "Chia sẻ",
         freeWrapTag: "Miễn phí gói quà",
         customBadge: "✨ Đặt làm theo yêu cầu",
@@ -553,7 +554,7 @@
         ],
         catalogTitle: "Crochet Catalog",
         catalogSub: "Transparent pricing • Tap any piece to view angles, gift wrap options, and add to cart.",
-        cats: { all: "All (17)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
+        cats: { all: "All (18)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
         shareLabel: "Share",
         freeWrapTag: "Free Gift Wrap",
         customBadge: "✨ Custom Order",
