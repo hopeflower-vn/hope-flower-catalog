@@ -107,54 +107,56 @@
   </header>
 
   <main class="flex-1">
-    <!-- ================= HERO ================= -->
-    <section class="max-w-5xl mx-auto px-4 pt-6 pb-8 sm:pt-10 sm:pb-10">
-      <div class="relative overflow-hidden bg-white rounded-3xl p-6 sm:p-10 border border-strawberry-soft shadow-soft text-center">
+    <!-- ================= HERO (TỐI ƯU 3 GIÂY ĐẦU) ================= -->
+    <section class="max-w-5xl mx-auto px-4 pt-5 pb-6 sm:pt-8 sm:pb-8">
+      <div class="relative overflow-hidden bg-white rounded-3xl p-5 sm:p-8 border border-strawberry-soft shadow-soft">
         <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-watermelon-soft pointer-events-none"></div>
         <div class="absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-strawberry-soft/70 pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-3xl mx-auto">
-          <span id="hero-pill" class="inline-flex items-center gap-1.5 bg-watermelon-soft text-watermelon font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5">
-            🍉 Làm tay từng mũi móc • Gửi trọn bình yên
-          </span>
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 text-center md:text-left space-y-3.5">
+            <span id="hero-pill" class="inline-flex items-center gap-1.5 bg-watermelon-soft text-watermelon font-bold text-xs px-3.5 py-1 rounded-full">
+              🍉 Móc tay từng mũi • Móc khóa, búp bê &amp; thú bông
+            </span>
 
-          <h2 id="hero-quote" class="text-xl sm:text-3xl font-bold text-cocoa leading-relaxed sm:leading-snug mb-4">
-            “Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.”
-          </h2>
+            <h2 id="hero-headline" class="text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+              Góc len nhỏ xinh để tặng người thương — hoặc tự thưởng cho mình.
+            </h2>
 
-          <p id="hero-sub" class="text-sm sm:text-base text-cocoa-light leading-relaxed mb-7 max-w-2xl mx-auto">
-            Mỗi mũi móc là một khoảng tĩnh lặng, gửi theo lời chúc lành ở lại thật lâu.
-          </p>
+            <p id="hero-sub" class="text-sm text-cocoa-light leading-relaxed">
+              Giá công khai từ 75.000đ • Có gói quà thường &amp; sinh nhật • Gửi ảnh/video kiểm tra trước khi giao.
+            </p>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry-soft hover:bg-strawberry text-strawberry hover:text-white font-bold text-sm sm:text-base px-6 py-3 rounded-full border border-strawberry/30 transition-all active:scale-95 cursor-pointer">
-              <span>💌</span> <span id="open-story-label">Đọc trọn câu chuyện của tiệm</span>
-            </button>
-            <a href="#san-pham" id="hero-cta-label" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-watermelon hover:bg-[#5b8a67] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-full shadow-sm transition-all active:scale-95">
-              Xem mẫu &amp; giá công khai ↓
-            </a>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-0.5 text-[11px] font-semibold text-cocoa">
+              <span class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ 18 mẫu sẵn chart</span>
+              <span class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Nhận đặt theo yêu cầu</span>
+              <span class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Freeship &lt;6km từ 100k</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2.5 pt-1">
+              <a href="#san-pham" id="hero-cta-label" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95">
+                Xem 18 mẫu ngay ↓
+              </a>
+              <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry-soft hover:bg-strawberry text-strawberry hover:text-white font-bold text-sm px-5 py-3 rounded-full border border-strawberry/30 transition-all active:scale-95 cursor-pointer">
+                <span>💌</span> <span id="open-story-label">Câu chuyện của tiệm</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dải xem nhanh 4 mẫu ngay trong tầm mắt đầu tiên -->
+          <div class="md:col-span-5 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span id="featured-label" class="text-xs font-bold text-watermelon">✨ Chạm xem nhanh mẫu nổi bật</span>
+              <a href="#quy-dinh" id="quick-rules-link" class="text-[11px] font-semibold text-cocoa-light hover:text-strawberry underline">Quy định</a>
+            </div>
+            <div id="featured-grid" class="grid grid-cols-2 gap-2.5"></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= QUY ĐỊNH ================= -->
-    <section id="quy-dinh" class="max-w-5xl mx-auto px-4 pb-10">
-      <div class="bg-watermelon-soft rounded-3xl p-5 sm:p-8 border border-watermelon/25 shadow-soft">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-2xl bg-watermelon text-white flex items-center justify-center text-lg shrink-0 shadow-sm">📋</div>
-          <div>
-            <h3 id="rules-title" class="text-lg sm:text-2xl font-bold text-cocoa">Quy định đặt hàng &amp; Thanh toán</h3>
-            <p id="rules-sub" class="text-xs sm:text-sm text-cocoa-light">Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!</p>
-          </div>
-        </div>
-
-        <ul id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-cocoa leading-relaxed"></ul>
       </div>
     </section>
 
     <!-- ================= DANH MỤC SẢN PHẨM ================= -->
-    <section id="san-pham" class="max-w-5xl mx-auto px-4 pb-14">
+    <section id="san-pham" class="max-w-5xl mx-auto px-4 pb-12">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
         <div>
           <h3 id="catalog-title" class="text-2xl sm:text-3xl font-bold text-cocoa">Danh mục sản phẩm</h3>
@@ -182,6 +184,21 @@
         <button id="open-custom-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer">
           <span>🎨</span> <span id="open-custom-label">Gửi yêu cầu đặt mẫu</span>
         </button>
+      </div>
+    </section>
+
+    <!-- ================= QUY ĐỊNH ================= -->
+    <section id="quy-dinh" class="max-w-5xl mx-auto px-4 pb-12">
+      <div class="bg-watermelon-soft rounded-3xl p-5 sm:p-8 border border-watermelon/25 shadow-soft">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-watermelon text-white flex items-center justify-center text-lg shrink-0 shadow-sm">📋</div>
+          <div>
+            <h3 id="rules-title" class="text-lg sm:text-2xl font-bold text-cocoa">Quy định đặt hàng &amp; Thanh toán</h3>
+            <p id="rules-sub" class="text-xs sm:text-sm text-cocoa-light">Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!</p>
+          </div>
+        </div>
+
+        <ul id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-cocoa leading-relaxed"></ul>
       </div>
     </section>
   </main>
@@ -431,6 +448,7 @@
     const FB_USER = "hope.flower.800803";
     const ZALO_PHONE = "0352029682";
     const CATEGORIES = ["all", "keychain", "doll", "plush", "set", "custom"];
+    const FEATURED_IDS = ["cuu-hong-dau-tay", "sailor-moon-small-doll", "tho-vay-dau-den", "set-special-7days-cuc-bong-dang-iu"];
 
     const ADDONS = [
       { id: "normal", label: { vi: "Gói quà dịp thường", en: "Everyday gift wrap" }, price: 20000 },
@@ -454,8 +472,8 @@
       { id: "tho-doi-dau-no-xanh", category: "keychain", price: 140000, freeWrap: false, emoji: "🎀", name: { vi: "Móc khóa thỏ đội dâu nơ xanh", en: "Strawberry Hood Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-doi-dau-no-xanh-1.jpeg", "tho-doi-dau-no-xanh-2.jpeg", "tho-doi-dau-no-xanh-3.jpeg"] },
       { id: "tho-non-vay-xanh", category: "keychain", price: 125000, freeWrap: false, emoji: "👒", name: { vi: "Móc khóa thỏ đội nón váy xanh", en: "Blue Dress Straw-Hat Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-non-vay-xanh-1.jpeg", "tho-non-vay-xanh-2.jpeg", "tho-non-vay-xanh-3.jpeg", "tho-non-vay-xanh-4.jpeg"] },
       { id: "tho-mu-beo-xanh", category: "keychain", price: 150000, freeWrap: false, emoji: "🐰", name: { vi: "Móc khóa thỏ mũ bèo xanh ôm dâu", en: "Blue Bonnet Strawberry Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-mu-beo-xanh-1.jpeg", "tho-mu-beo-xanh-2.jpeg", "tho-mu-beo-xanh-3.jpeg", "tho-mu-beo-xanh-4.jpeg", "tho-mu-beo-xanh-5.jpeg", "tho-mu-beo-xanh-6.jpeg"] },
-      { id: "tho-vay-dau-den", category: "doll", price: 220000, freeWrap: false, emoji: "🐰", name: { vi: "Thỏ váy dâu đen", en: "Black Strawberry Dress Bunny" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-vay-dau-den-1.jpeg", "tho-vay-dau-den-2.jpeg", "tho-vay-dau-den-3.jpeg", "tho-vay-dau-den-4.jpeg", "tho-vay-dau-den-5.jpeg", "tho-vay-dau-den-6.jpeg", "tho-vay-dau-den-7.jpeg", "tho-vay-dau-den-8.jpeg"] },
-      { id: "set-special-7days-cuc-bong-dang-iu", category: "set", price: 970000, freeWrap: true, emoji: "🎁", name: { vi: "Set Special 7 Days: Cục bông đáng iu", en: "7-Day Special Set: Cutie Fluffies" }, desc: { vi: "Hộp quà 7 ngày: 6 cừu (Thứ 2 – Thứ 7) và 1 nhím nâu (Chủ nhật), len Milk Cotton 50g. Miễn phí gói quà.", en: "7-day gift set: 6 lambs (Mon–Sat) & 1 brown hedgehog (Sun), 50g Milk Cotton yarn. Free gift wrapping." }, images: ["set-special-7days-cuc-bong-dang-iu-1.jpeg"] },
+      { id: "tho-vay-dau-den", category: "doll", price: 220000, freeWrap: false, emoji: "🐰", name: { vi: "Thỏ váy dâu đen", en: "Black Strawberry Dress Bunny" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-vay-dau-den-1.jpg", "tho-vay-dau-den-2.jpg", "tho-vay-dau-den-3.jpg", "tho-vay-dau-den-4.jpg", "tho-vay-dau-den-5.jpg", "tho-vay-dau-den-6.jpg", "tho-vay-dau-den-7.jpg", "tho-vay-dau-den-8.jpg"] },
+      { id: "set-special-7days-cuc-bong-dang-iu", category: "set", price: 970000, freeWrap: true, emoji: "🎁", name: { vi: "Set Special 7 Days: Cục bông đáng iu", en: "7-Day Special Set: Cutie Fluffies" }, desc: { vi: "Hộp quà 7 ngày: 6 cừu (Thứ 2 – Thứ 7) và 1 nhím nâu (Chủ nhật), len Milk Cotton 50g. Miễn phí gói quà.", en: "7-day gift set: 6 lambs (Mon–Sat) & 1 brown hedgehog (Sun), 50g Milk Cotton yarn. Free gift wrapping." }, images: ["set-special-7days-cuc-bong-dang-iu-1.jpg"] },
     ];
 
     const UI = {
@@ -463,11 +481,13 @@
         shopName: "Tiệm Len Dưa Hấu",
         shopTagline: "Gửi một phần bình yên vào từng sợi len",
         cartBtn: "Giỏ hàng",
-        heroPill: "🍉 Làm tay từng mũi móc • Gửi trọn bình yên",
-        heroQuote: "“Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.”",
-        heroSub: "Mỗi mũi móc là một khoảng tĩnh lặng, gửi theo lời chúc lành ở lại thật lâu.",
-        openStory: "Đọc trọn câu chuyện của tiệm",
-        heroCta: "Xem mẫu & giá công khai ↓",
+        heroPill: "🍉 Móc tay từng mũi • Móc khóa, búp bê & thú bông",
+        heroHeadline: "Góc len nhỏ xinh để tặng người thương — hoặc tự thưởng cho mình.",
+        heroSub: "Giá công khai từ 75.000đ • Có gói quà thường & sinh nhật • Gửi ảnh/video kiểm tra trước khi giao.",
+        featuredLabel: "✨ Chạm xem nhanh mẫu nổi bật",
+        quickRulesLink: "Quy định",
+        openStory: "Câu chuyện của tiệm",
+        heroCta: "Xem 18 mẫu ngay ↓",
         rulesTitle: "Quy định đặt hàng & Thanh toán",
         rulesSub: "Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!",
         rules: [
@@ -539,11 +559,13 @@
         shopName: "Hope Flower Crochet",
         shopTagline: "Sending a little peace into every yarn stitch",
         cartBtn: "Cart",
-        heroPill: "🍉 Handmade stitch by stitch • Quiet peace",
-        heroQuote: "“A million tiny things can still steal your heart — may your little corner always keep a gentle, peaceful spark.”",
-        heroSub: "Every stitch is a quiet pause carrying a lasting blessing.",
-        openStory: "Read the shop's full story",
-        heroCta: "Browse pieces & prices ↓",
+        heroPill: "🍉 Handmade stitch by stitch • Keychains, dolls & plushies",
+        heroHeadline: "Tiny yarn companions to gift someone — or keep for yourself.",
+        heroSub: "Prices from 75,000 VND • Everyday & birthday gift wrap • Photo/video check before shipping.",
+        featuredLabel: "✨ Tap to preview highlights",
+        quickRulesLink: "Terms",
+        openStory: "Our story",
+        heroCta: "See all 18 pieces ↓",
         rulesTitle: "Ordering & Payment Terms",
         rulesSub: "Every piece is handmade — please read before confirming your order.",
         rules: [
@@ -747,6 +769,23 @@
       lbZoom = lbZoom > 1 ? 1 : 2.2; lbPanX = 0; lbPanY = 0; applyLightboxTransform();
     }
 
+    function renderFeatured() {
+      const wrap = document.getElementById("featured-grid");
+      const picks = FEATURED_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+      wrap.innerHTML = picks.map((p) => `
+        <button type="button" data-open-product="${p.id}" class="group bg-cream hover:bg-strawberry-soft/50 rounded-2xl border border-strawberry-soft p-2 text-left transition-all active:scale-95 cursor-pointer flex flex-col gap-1.5">
+          <div class="aspect-square rounded-xl bg-white overflow-hidden flex items-center justify-center">
+            <img src="${p.images?.[0] || ""}" alt="${p.name[currentLang]}" class="w-full h-full object-contain p-1" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden text-3xl">${p.emoji}</span>
+          </div>
+          <div class="px-0.5">
+            <p class="text-[11px] font-bold text-cocoa truncate group-hover:text-strawberry">${p.name[currentLang]}</p>
+            <p class="text-[11px] font-bold text-watermelon">${formatVND(p.price)}</p>
+          </div>
+        </button>`).join("");
+      wrap.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
+    }
+
     function renderStaticUI() {
       const t = UI[currentLang];
       document.documentElement.lang = currentLang;
@@ -754,8 +793,10 @@
       document.getElementById("shop-tagline").textContent = t.shopTagline;
       document.getElementById("cart-btn-label").textContent = t.cartBtn;
       document.getElementById("hero-pill").textContent = t.heroPill;
-      document.getElementById("hero-quote").textContent = t.heroQuote;
+      document.getElementById("hero-headline").textContent = t.heroHeadline;
       document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("featured-label").textContent = t.featuredLabel;
+      document.getElementById("quick-rules-link").textContent = t.quickRulesLink;
       document.getElementById("open-story-label").textContent = t.openStory;
       document.getElementById("hero-cta-label").textContent = t.heroCta;
       document.getElementById("rules-title").textContent = t.rulesTitle;
@@ -842,13 +883,13 @@
         document.getElementById("grid-open-custom")?.addEventListener("click", openCustomModal);
         return;
       }
-      grid.innerHTML = items.map((p) => {
+      grid.innerHTML = items.map((p, idx) => {
         const gallery = p.images || [];
         return `
           <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
             <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
               ${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}
-              <img src="${gallery[0] || ""}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <img src="${gallery[0] || ""}" alt="${p.name[currentLang]}" loading="${idx < 4 ? "eager" : "lazy"}" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden text-5xl select-none">${p.emoji}</span>
               <button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-[#d9535c] hover:bg-[#b83b45] text-white text-[11px] font-bold px-2 py-1 rounded-full shadow-md cursor-pointer" title="Xem full">🔍</button>
             </div>
@@ -976,7 +1017,7 @@
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => {
-      currentLang = btn.dataset.lang; renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
+      currentLang = btn.dataset.lang; renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart();
       if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id);
     }));
 
@@ -1084,7 +1125,7 @@
     document.getElementById("checkout-zalo-btn").addEventListener("click", () => { copyText(buildOrderSummary()); showToast(UI[currentLang].toastZalo); });
     document.getElementById("footer-copy-zalo-btn").addEventListener("click", () => { copyText(ZALO_PHONE); showToast(UI[currentLang].toastPhone); });
 
-    renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
+    renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart();
     const hashMatch = location.hash.match(/^#product=(.+)$/);
     if (hashMatch) {
       const targetId = decodeURIComponent(hashMatch[1]);
