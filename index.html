@@ -116,7 +116,7 @@
         <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-7 text-center md:text-left space-y-3.5">
             <span id="hero-pill" class="inline-flex items-center gap-1.5 bg-watermelon-soft text-watermelon font-bold text-xs px-3.5 py-1 rounded-full">
-              🍉 Móc tay từng mũi • Móc khóa, búp bê &amp; thú bông
+              🍉 Móc tay từng mũi • Đủ kiểu bạn thích
             </span>
 
             <h2 id="hero-headline" class="text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
@@ -124,18 +124,18 @@
             </h2>
 
             <p id="hero-sub" class="text-sm text-cocoa-light leading-relaxed">
-              Giá công khai từ 75.000đ • Có gói quà thường &amp; sinh nhật • Gửi ảnh/video kiểm tra trước khi giao.
+              Giá công khai từ vài chục nghìn • Có gói quà thường &amp; sinh nhật • Gửi ảnh/video kiểm tra trước khi giao.
             </p>
 
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-0.5 text-[11px] font-semibold text-cocoa">
-              <span class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ 18 mẫu sẵn chart</span>
-              <span class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Nhận đặt theo yêu cầu</span>
-              <span class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Freeship &lt;6km từ 100k</span>
+              <span id="chip-ready" class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Sẵn mẫu trên web</span>
+              <span id="chip-custom" class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Nhận đặt theo yêu cầu</span>
+              <span id="chip-ship" class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Freeship &lt;6km từ 100k</span>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2.5 pt-1">
               <a href="#san-pham" id="hero-cta-label" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95">
-                Xem 18 mẫu ngay ↓
+                Xem mẫu ngay ↓
               </a>
               <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry-soft hover:bg-strawberry text-strawberry hover:text-white font-bold text-sm px-5 py-3 rounded-full border border-strawberry/30 transition-all active:scale-95 cursor-pointer">
                 <span>💌</span> <span id="open-story-label">Câu chuyện của tiệm</span>
@@ -143,10 +143,10 @@
             </div>
           </div>
 
-          <!-- Dải xem nhanh 4 mẫu ngay trong tầm mắt đầu tiên -->
+          <!-- Dải mẫu nổi bật ngay trong tầm mắt đầu tiên -->
           <div class="md:col-span-5 space-y-2.5">
             <div class="flex items-center justify-between px-1">
-              <span id="featured-label" class="text-xs font-bold text-watermelon">✨ Chạm xem nhanh mẫu nổi bật</span>
+              <span id="featured-label" class="text-xs font-bold text-watermelon">✨ Mẫu nổi bật ↓</span>
               <a href="#quy-dinh" id="quick-rules-link" class="text-[11px] font-semibold text-cocoa-light hover:text-strawberry underline">Quy định</a>
             </div>
             <div id="featured-grid" class="grid grid-cols-2 gap-2.5"></div>
@@ -448,7 +448,7 @@
     const FB_USER = "hope.flower.800803";
     const ZALO_PHONE = "0352029682";
     const CATEGORIES = ["all", "keychain", "doll", "plush", "set", "custom"];
-    const FEATURED_IDS = ["cuu-hong-dau-tay", "sailor-moon-small-doll", "tho-vay-dau-den", "set-special-7days-cuc-bong-dang-iu"];
+    const FEATURED_IDS = ["set-special-7days-cuc-bong-dang-iu", "tho-vay-dau-den", "sailor-moon-small-doll", "night-fury"];
 
     const ADDONS = [
       { id: "normal", label: { vi: "Gói quà dịp thường", en: "Everyday gift wrap" }, price: 20000 },
@@ -472,7 +472,7 @@
       { id: "tho-doi-dau-no-xanh", category: "keychain", price: 140000, freeWrap: false, emoji: "🎀", name: { vi: "Móc khóa thỏ đội dâu nơ xanh", en: "Strawberry Hood Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-doi-dau-no-xanh-1.jpeg", "tho-doi-dau-no-xanh-2.jpeg", "tho-doi-dau-no-xanh-3.jpeg"] },
       { id: "tho-non-vay-xanh", category: "keychain", price: 125000, freeWrap: false, emoji: "👒", name: { vi: "Móc khóa thỏ đội nón váy xanh", en: "Blue Dress Straw-Hat Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-non-vay-xanh-1.jpeg", "tho-non-vay-xanh-2.jpeg", "tho-non-vay-xanh-3.jpeg", "tho-non-vay-xanh-4.jpeg"] },
       { id: "tho-mu-beo-xanh", category: "keychain", price: 150000, freeWrap: false, emoji: "🐰", name: { vi: "Móc khóa thỏ mũ bèo xanh ôm dâu", en: "Blue Bonnet Strawberry Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-mu-beo-xanh-1.jpeg", "tho-mu-beo-xanh-2.jpeg", "tho-mu-beo-xanh-3.jpeg", "tho-mu-beo-xanh-4.jpeg", "tho-mu-beo-xanh-5.jpeg", "tho-mu-beo-xanh-6.jpeg"] },
-      { id: "tho-vay-dau-den", category: "doll", price: 220000, freeWrap: false, emoji: "🐰", name: { vi: "Thỏ váy dâu đen", en: "Black Strawberry Dress Bunny" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-vay-dau-den-1.jpg", "tho-vay-dau-den-2.jpg", "tho-vay-dau-den-3.jpg", "tho-vay-dau-den-4.jpg", "tho-vay-dau-den-5.jpg", "tho-vay-dau-den-6.jpg", "tho-vay-dau-den-7.jpg", "tho-vay-dau-den-8.jpg"] },
+      { id: "tho-vay-dau-den", category: "doll", price: 220000, freeWrap: false, emoji: "🐰", name: { vi: "Thỏ váy dâu đen", en: "Black Strawberry Dress Bunny" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-vay-dau-den-1.JPG", "tho-vay-dau-den-2.JPG", "tho-vay-dau-den-3.JPG", "tho-vay-dau-den-4.JPG", "tho-vay-dau-den-5.JPG", "tho-vay-dau-den-6.JPG", "tho-vay-dau-den-7.JPG", "tho-vay-dau-den-8.JPG", "tho-vay-dau-den-9.JPG"] },
       { id: "set-special-7days-cuc-bong-dang-iu", category: "set", price: 970000, freeWrap: true, emoji: "🎁", name: { vi: "Set Special 7 Days: Cục bông đáng iu", en: "7-Day Special Set: Cutie Fluffies" }, desc: { vi: "Hộp quà 7 ngày: 6 cừu (Thứ 2 – Thứ 7) và 1 nhím nâu (Chủ nhật), len Milk Cotton 50g. Miễn phí gói quà.", en: "7-day gift set: 6 lambs (Mon–Sat) & 1 brown hedgehog (Sun), 50g Milk Cotton yarn. Free gift wrapping." }, images: ["set-special-7days-cuc-bong-dang-iu-1.jpg"] },
     ];
 
@@ -481,13 +481,16 @@
         shopName: "Tiệm Len Dưa Hấu",
         shopTagline: "Gửi một phần bình yên vào từng sợi len",
         cartBtn: "Giỏ hàng",
-        heroPill: "🍉 Móc tay từng mũi • Móc khóa, búp bê & thú bông",
+        heroPill: "🍉 Móc tay từng mũi • Đủ kiểu bạn thích",
         heroHeadline: "Góc len nhỏ xinh để tặng người thương — hoặc tự thưởng cho mình.",
-        heroSub: "Giá công khai từ 75.000đ • Có gói quà thường & sinh nhật • Gửi ảnh/video kiểm tra trước khi giao.",
-        featuredLabel: "✨ Chạm xem nhanh mẫu nổi bật",
+        heroSub: "Giá công khai từ vài chục nghìn • Có gói quà thường & sinh nhật • Gửi ảnh/video kiểm tra trước khi giao.",
+        chipReady: "✓ Sẵn mẫu trên web",
+        chipCustom: "✓ Nhận đặt theo yêu cầu",
+        chipShip: "✓ Freeship <6km từ 100k",
+        featuredLabel: "✨ Mẫu nổi bật ↓",
         quickRulesLink: "Quy định",
         openStory: "Câu chuyện của tiệm",
-        heroCta: "Xem 18 mẫu ngay ↓",
+        heroCta: "Xem mẫu ngay ↓",
         rulesTitle: "Quy định đặt hàng & Thanh toán",
         rulesSub: "Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!",
         rules: [
@@ -498,7 +501,7 @@
         ],
         catalogTitle: "Danh mục sản phẩm",
         catalogSub: "Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.",
-        cats: { all: "Tất cả (18)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
+        cats: { all: "Tất cả", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
         shareLabel: "Chia sẻ",
         freeWrapTag: "Miễn phí gói quà",
         customBadge: "✨ Đặt làm theo yêu cầu",
@@ -559,13 +562,16 @@
         shopName: "Hope Flower Crochet",
         shopTagline: "Sending a little peace into every yarn stitch",
         cartBtn: "Cart",
-        heroPill: "🍉 Handmade stitch by stitch • Keychains, dolls & plushies",
+        heroPill: "🍉 Handmade stitch by stitch • Whatever you love",
         heroHeadline: "Tiny yarn companions to gift someone — or keep for yourself.",
-        heroSub: "Prices from 75,000 VND • Everyday & birthday gift wrap • Photo/video check before shipping.",
-        featuredLabel: "✨ Tap to preview highlights",
+        heroSub: "Prices from tens of thousands VND • Everyday & birthday gift wrap • Photo/video check before shipping.",
+        chipReady: "✓ Ready on site",
+        chipCustom: "✓ Custom orders",
+        chipShip: "✓ Free <6km from 100k",
+        featuredLabel: "✨ Highlights ↓",
         quickRulesLink: "Terms",
         openStory: "Our story",
-        heroCta: "See all 18 pieces ↓",
+        heroCta: "See pieces ↓",
         rulesTitle: "Ordering & Payment Terms",
         rulesSub: "Every piece is handmade — please read before confirming your order.",
         rules: [
@@ -576,7 +582,7 @@
         ],
         catalogTitle: "Crochet Catalog",
         catalogSub: "Transparent pricing • Tap any piece to view angles, gift wrap options, and add to cart.",
-        cats: { all: "All (18)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
+        cats: { all: "All", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
         shareLabel: "Share",
         freeWrapTag: "Free Gift Wrap",
         customBadge: "✨ Custom Order",
@@ -795,6 +801,9 @@
       document.getElementById("hero-pill").textContent = t.heroPill;
       document.getElementById("hero-headline").textContent = t.heroHeadline;
       document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("chip-ready").textContent = t.chipReady;
+      document.getElementById("chip-custom").textContent = t.chipCustom;
+      document.getElementById("chip-ship").textContent = t.chipShip;
       document.getElementById("featured-label").textContent = t.featuredLabel;
       document.getElementById("quick-rules-link").textContent = t.quickRulesLink;
       document.getElementById("open-story-label").textContent = t.openStory;
