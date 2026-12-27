@@ -291,28 +291,51 @@
 
         <p id="modal-product-desc" class="text-sm text-cocoa-light leading-relaxed"></p>
 
-        <div class="bg-white rounded-2xl p-4 border border-strawberry-soft space-y-2.5">
-          <p id="wrap-box-title" class="text-sm font-bold text-cocoa"></p>
-          <label class="flex items-center justify-between gap-2 text-sm text-cocoa cursor-pointer">
-            <span class="flex items-center gap-2">
-              <input id="addon-normal" type="checkbox" class="w-4 h-4 accent-strawberry rounded" />
-              <span id="addon-normal-label"></span>
-            </span>
-            <span id="addon-normal-price" class="font-bold text-strawberry text-xs"></span>
-          </label>
-          <label class="flex items-center justify-between gap-2 text-sm text-cocoa cursor-pointer">
-            <span class="flex items-center gap-2">
-              <input id="addon-birthday" type="checkbox" class="w-4 h-4 accent-strawberry rounded" />
-              <span id="addon-birthday-label"></span>
-            </span>
-            <span id="addon-birthday-price" class="font-bold text-strawberry text-xs"></span>
-          </label>
+        <!-- GÓI QUÀ: KHÔNG BẮT BUỘC | SL=1 CHỈ 1 TRONG 2 | SL>=2 CÓ NÚT CHIA SỐ LƯỢNG TỪNG LOẠI -->
+        <div class="bg-white rounded-2xl p-4 border border-strawberry-soft space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p id="wrap-box-title" class="text-sm font-bold text-cocoa"></p>
+            <button id="wrap-clear-btn" type="button" class="text-[11px] font-bold text-cocoa-light hover:text-strawberry underline cursor-pointer"></button>
+          </div>
+          <p id="wrap-rule-note" class="text-xs text-cocoa-light leading-relaxed"></p>
+
+          <div class="flex items-center justify-between gap-2 py-1">
+            <label class="flex items-center gap-2 text-sm text-cocoa cursor-pointer min-w-0">
+              <input id="addon-normal" type="checkbox" class="w-4 h-4 accent-strawberry rounded shrink-0" />
+              <span id="addon-normal-label" class="truncate"></span>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="addon-normal-price" class="font-bold text-strawberry text-xs"></span>
+              <div id="wrap-normal-stepper" class="hidden items-center gap-1.5 bg-cream border border-strawberry-soft rounded-full px-2 py-0.5">
+                <button id="wrap-normal-minus" type="button" class="w-5 h-5 rounded-full bg-white font-bold text-xs cursor-pointer">−</button>
+                <span id="wrap-normal-qty" class="text-xs font-bold w-4 text-center">0</span>
+                <button id="wrap-normal-plus" type="button" class="w-5 h-5 rounded-full bg-white font-bold text-xs cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 py-1">
+            <label class="flex items-center gap-2 text-sm text-cocoa cursor-pointer min-w-0">
+              <input id="addon-birthday" type="checkbox" class="w-4 h-4 accent-strawberry rounded shrink-0" />
+              <span id="addon-birthday-label" class="truncate"></span>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="addon-birthday-price" class="font-bold text-strawberry text-xs"></span>
+              <div id="wrap-birthday-stepper" class="hidden items-center gap-1.5 bg-cream border border-strawberry-soft rounded-full px-2 py-0.5">
+                <button id="wrap-birthday-minus" type="button" class="w-5 h-5 rounded-full bg-white font-bold text-xs cursor-pointer">−</button>
+                <span id="wrap-birthday-qty" class="text-xs font-bold w-4 text-center">0</span>
+                <button id="wrap-birthday-plus" type="button" class="w-5 h-5 rounded-full bg-white font-bold text-xs cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="wrap-summary-line" class="text-xs font-semibold text-watermelon"></p>
         </div>
 
-        <div class="flex items-center gap-3 pt-1">
-          <div class="flex items-center gap-3 bg-white border border-strawberry-soft rounded-full px-3 py-2">
+        <div class="flex items-center gap-2.5 pt-1">
+          <div class="flex items-center gap-2 bg-white border border-strawberry-soft rounded-full px-2.5 py-2 shrink-0">
             <button id="modal-qty-minus" type="button" class="w-7 h-7 rounded-full bg-cream hover:bg-strawberry-soft font-bold text-base cursor-pointer">−</button>
-            <span id="modal-qty" class="font-bold text-sm w-5 text-center">1</span>
+            <input id="modal-qty-input" type="number" min="1" max="99" value="1" aria-label="Quantity" class="font-bold text-sm w-11 text-center bg-transparent focus:outline-none" />
             <button id="modal-qty-plus" type="button" class="w-7 h-7 rounded-full bg-cream hover:bg-strawberry-soft font-bold text-base cursor-pointer">+</button>
           </div>
           <button id="modal-add-cart-btn" type="button" class="flex-1 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm sm:text-base py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer"></button>
@@ -502,7 +525,13 @@
         ],
         storyQuote: "Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.",
         storyThanks: "Cảm ơn quý khách đã dành thời gian ghé thăm góc nhỏ của tiệm 🍉🧶",
-        wrapBoxTitle: "Tùy chọn gói quà (có thể chọn cả 2):",
+        wrapBoxTitle: "Tùy chọn gói quà (không bắt buộc)",
+        wrapClear: "Bỏ chọn",
+        wrapRuleSingle: "Số lượng 1: chỉ chọn 1 trong 2 loại (hoặc không chọn).",
+        wrapRuleMulti: "Số lượng ≥ 2: có thể chọn cả 2 loại và chỉnh số lượng từng loại (tổng không quá số lượng sản phẩm).",
+        wrapNeedTwoMsg: "Chọn cả 2 loại gói quà yêu cầu số lượng sản phẩm từ 2 trở lên.",
+        wrapLimitMsg: "Tổng số gói quà không thể vượt quá số lượng sản phẩm.",
+        wrapNoneSummary: "Không gói quà",
         addToCart: "Thêm vào giỏ hàng",
         cartTitle: "🛍️ Giỏ hàng & Chốt đơn",
         cartEmpty: "Chưa có mẫu nào trong giỏ hàng. Chạm vào sản phẩm để thêm nhé!",
@@ -576,7 +605,13 @@
         ],
         storyQuote: "A million tiny things can still steal your heart — may your little corner always keep a gentle, peaceful spark.",
         storyThanks: "Thank you for visiting our little corner 🍉🧶",
-        wrapBoxTitle: "Gift wrap options (you can pick both):",
+        wrapBoxTitle: "Gift wrap options (optional)",
+        wrapClear: "Clear",
+        wrapRuleSingle: "Qty 1: pick at most 1 option (or none).",
+        wrapRuleMulti: "Qty ≥ 2: you can mix both options and set counts (total ≤ item qty).",
+        wrapNeedTwoMsg: "Mixing both gift wraps requires item quantity ≥ 2.",
+        wrapLimitMsg: "Total gift wraps cannot exceed item quantity.",
+        wrapNoneSummary: "No gift wrap",
         addToCart: "Add to Cart",
         cartTitle: "🛍️ Cart & Checkout",
         cartEmpty: "Your cart is empty. Tap a piece to add it!",
@@ -597,6 +632,7 @@
     };
 
     let currentLang = "vi", activeCategory = "all", cart = [], currentProduct = null, modalQty = 1, pendingUploadProductId = null, toastTimer = null;
+    let wrapNormalQty = 0, wrapBirthdayQty = 0;
     let lbImages = [], lbIndex = 0, lbTitle = "", lbZoom = 1, lbPanX = 0, lbPanY = 0, lbDragStart = null, lbLastTap = 0;
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
 
@@ -613,9 +649,7 @@
     }
 
     function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.style.position = "fixed";
@@ -627,18 +661,14 @@
     }
 
     function getProductShareUrl(id) {
-      const base = `${location.origin}${location.pathname}`;
-      return `${base}#product=${encodeURIComponent(id)}`;
+      return `${location.origin}${location.pathname}#product=${encodeURIComponent(id)}`;
     }
 
     async function shareProduct(id) {
       const p = PRODUCTS.find((x) => x.id === id);
       const url = getProductShareUrl(id);
       if (navigator.share && p) {
-        try {
-          await navigator.share({ title: p.name[currentLang], url });
-          return;
-        } catch (_) {}
+        try { await navigator.share({ title: p.name[currentLang], url }); return; } catch (_) {}
       }
       copyText(url);
       showToast(UI[currentLang].toastShared);
@@ -651,10 +681,8 @@
       const footerFallback = document.getElementById("footer-logo-fallback");
       const target = src && src.trim() ? src : DEFAULT_LOGO_SRC;
       headerImg.src = footerImg.src = target;
-      headerImg.classList.remove("hidden");
-      footerImg.classList.remove("hidden");
-      headerFallback.classList.add("hidden");
-      footerFallback.classList.add("hidden");
+      headerImg.classList.remove("hidden"); footerImg.classList.remove("hidden");
+      headerFallback.classList.add("hidden"); footerFallback.classList.add("hidden");
     }
 
     function initLogo() {
@@ -677,9 +705,56 @@
       return localImg ? [localImg, ...repoImgs] : repoImgs;
     }
 
+    function syncWrapUI() {
+      const t = UI[currentLang];
+      modalQty = Math.max(1, Math.min(99, Number(document.getElementById("modal-qty-input").value) || 1));
+      document.getElementById("modal-qty-input").value = String(modalQty);
+
+      if (modalQty === 1) {
+        if (wrapNormalQty > 0 && wrapBirthdayQty > 0) {
+          wrapBirthdayQty = 0;
+          wrapNormalQty = 1;
+        } else {
+          if (wrapNormalQty > 1) wrapNormalQty = 1;
+          if (wrapBirthdayQty > 1) wrapBirthdayQty = 1;
+        }
+      } else {
+        while (wrapNormalQty + wrapBirthdayQty > modalQty) {
+          if (wrapBirthdayQty > 0) wrapBirthdayQty -= 1;
+          else if (wrapNormalQty > 0) wrapNormalQty -= 1;
+          else break;
+        }
+      }
+
+      const chkN = document.getElementById("addon-normal");
+      const chkB = document.getElementById("addon-birthday");
+      chkN.checked = wrapNormalQty > 0;
+      chkB.checked = wrapBirthdayQty > 0;
+
+      const showStep = modalQty >= 2;
+      const stepN = document.getElementById("wrap-normal-stepper");
+      const stepB = document.getElementById("wrap-birthday-stepper");
+      stepN.classList.toggle("hidden", !(showStep && wrapNormalQty > 0));
+      stepN.classList.toggle("flex", showStep && wrapNormalQty > 0);
+      stepB.classList.toggle("hidden", !(showStep && wrapBirthdayQty > 0));
+      stepB.classList.toggle("flex", showStep && wrapBirthdayQty > 0);
+
+      document.getElementById("wrap-normal-qty").textContent = String(wrapNormalQty);
+      document.getElementById("wrap-birthday-qty").textContent = String(wrapBirthdayQty);
+      document.getElementById("wrap-rule-note").textContent = showStep ? t.wrapRuleMulti : t.wrapRuleSingle;
+
+      const totalWrap = wrapNormalQty + wrapBirthdayQty;
+      const parts = [];
+      if (wrapNormalQty > 0) parts.push(`${ADDONS[0].label[currentLang]} x${wrapNormalQty}`);
+      if (wrapBirthdayQty > 0) parts.push(`${ADDONS[1].label[currentLang]} x${wrapBirthdayQty}`);
+      const wrapCost = currentProduct?.freeWrap ? 0 : totalWrap * 20000;
+      document.getElementById("wrap-summary-line").textContent = totalWrap > 0
+        ? `${parts.join(" + ")} (${currentProduct?.freeWrap ? t.freeLabel : formatVND(wrapCost)})`
+        : t.wrapNoneSummary;
+    }
+
     function applyLightboxTransform() {
-      const img = document.getElementById("lightbox-img");
-      img.style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbZoom})`;
+      document.getElementById("lightbox-img").style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbZoom})`;
       document.getElementById("lightbox-zoom-btn").textContent = `${lbZoom}x`;
     }
 
@@ -688,50 +763,37 @@
       if (lbImages.length <= 1) { dots.innerHTML = ""; return; }
       dots.innerHTML = lbImages.map((_, i) => `<button type="button" data-lb-dot="${i}" class="h-2 rounded-full transition-all cursor-pointer ${i === lbIndex ? "w-6 bg-strawberry" : "w-2 bg-white/45"}" aria-label="Image ${i + 1}"></button>`).join("");
       dots.querySelectorAll("[data-lb-dot]").forEach((btn) => btn.addEventListener("click", () => {
-        lbIndex = Number(btn.dataset.lbDot);
-        lbZoom = 1; lbPanX = 0; lbPanY = 0;
-        updateLightboxView();
+        lbIndex = Number(btn.dataset.lbDot); lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
       }));
     }
 
     function updateLightboxView() {
       const img = document.getElementById("lightbox-img");
-      img.src = lbImages[lbIndex] || "";
-      img.alt = lbTitle;
+      img.src = lbImages[lbIndex] || ""; img.alt = lbTitle;
       document.getElementById("lightbox-title").textContent = lbTitle;
       document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbImages.length}`;
-      applyLightboxTransform();
-      renderLightboxDots();
+      applyLightboxTransform(); renderLightboxDots();
     }
 
     function openLightbox(images, startIndex = 0, title = "") {
       if (!Array.isArray(images) || !images.length) return;
-      lbImages = images;
-      lbIndex = Math.max(0, Math.min(images.length - 1, startIndex));
-      lbTitle = title;
-      lbZoom = 1; lbPanX = 0; lbPanY = 0;
-      updateLightboxView();
-      const m = document.getElementById("lightbox-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
+      lbImages = images; lbIndex = Math.max(0, Math.min(images.length - 1, startIndex)); lbTitle = title;
+      lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
+      const m = document.getElementById("lightbox-modal"); m.classList.remove("hidden"); m.classList.add("flex");
     }
 
     function closeLightbox() {
-      const m = document.getElementById("lightbox-modal");
-      m.classList.add("hidden"); m.classList.remove("flex");
+      const m = document.getElementById("lightbox-modal"); m.classList.add("hidden"); m.classList.remove("flex");
       lbZoom = 1; lbPanX = 0; lbPanY = 0;
     }
 
     function stepLightbox(delta) {
       if (!lbImages.length) return;
-      lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length;
-      lbZoom = 1; lbPanX = 0; lbPanY = 0;
-      updateLightboxView();
+      lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length; lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
     }
 
     function toggleLightboxZoom() {
-      lbZoom = lbZoom > 1 ? 1 : 2.2;
-      lbPanX = 0; lbPanY = 0;
-      applyLightboxTransform();
+      lbZoom = lbZoom > 1 ? 1 : 2.2; lbPanX = 0; lbPanY = 0; applyLightboxTransform();
     }
 
     function renderStaticUI() {
@@ -795,6 +857,7 @@
           <p class="text-sm sm:text-base font-bold text-strawberry">${t.storyThanks}</p>
         </div>`;
       document.getElementById("wrap-box-title").textContent = t.wrapBoxTitle;
+      document.getElementById("wrap-clear-btn").textContent = t.wrapClear;
       document.getElementById("addon-normal-label").textContent = ADDONS[0].label[currentLang];
       document.getElementById("addon-birthday-label").textContent = ADDONS[1].label[currentLang];
       document.getElementById("modal-add-cart-btn").textContent = t.addToCart;
@@ -806,23 +869,16 @@
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         const active = btn.dataset.lang === currentLang;
-        btn.classList.toggle("bg-strawberry", active);
-        btn.classList.toggle("text-white", active);
-        btn.classList.toggle("text-cocoa-light", !active);
+        btn.classList.toggle("bg-strawberry", active); btn.classList.toggle("text-white", active); btn.classList.toggle("text-cocoa-light", !active);
       });
     }
 
     function renderCategoryTabs() {
       const t = UI[currentLang];
       const wrap = document.getElementById("category-tabs");
-      wrap.innerHTML = CATEGORIES.map((cat) => {
-        const active = cat === activeCategory;
-        return `<button type="button" data-cat="${cat}" class="shrink-0 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border transition-all cursor-pointer ${active ? "bg-strawberry text-white border-strawberry shadow-sm" : "bg-white text-cocoa-light border-strawberry-soft hover:border-strawberry"}">${t.cats[cat]}</button>`;
-      }).join("");
+      wrap.innerHTML = CATEGORIES.map((cat) => `<button type="button" data-cat="${cat}" class="shrink-0 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border transition-all cursor-pointer ${cat === activeCategory ? "bg-strawberry text-white border-strawberry shadow-sm" : "bg-white text-cocoa-light border-strawberry-soft hover:border-strawberry"}">${t.cats[cat]}</button>`).join("");
       wrap.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat;
-        renderCategoryTabs();
-        renderProducts();
+        activeCategory = btn.dataset.cat; renderCategoryTabs(); renderProducts();
         if (activeCategory === "custom") openCustomModal();
       }));
     }
@@ -831,27 +887,18 @@
       const t = UI[currentLang];
       const grid = document.getElementById("product-grid");
       const items = activeCategory === "all" ? PRODUCTS : activeCategory === "custom" ? [] : PRODUCTS.filter((p) => p.category === activeCategory);
-
       if (activeCategory === "custom") {
-        grid.innerHTML = `
-          <article class="col-span-2 lg:col-span-4 bg-white rounded-3xl border border-strawberry-soft p-6 text-center space-y-3 shadow-soft">
-            <div class="text-4xl">🎨</div>
-            <h4 class="font-bold text-lg text-cocoa">${t.customHeading}</h4>
-            <p class="text-sm text-cocoa-light max-w-xl mx-auto">${t.customDesc}</p>
-            <button type="button" id="grid-open-custom" class="bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer">${t.openCustom}</button>
-          </article>`;
+        grid.innerHTML = `<article class="col-span-2 lg:col-span-4 bg-white rounded-3xl border border-strawberry-soft p-6 text-center space-y-3 shadow-soft"><div class="text-4xl">🎨</div><h4 class="font-bold text-lg text-cocoa">${t.customHeading}</h4><p class="text-sm text-cocoa-light max-w-xl mx-auto">${t.customDesc}</p><button type="button" id="grid-open-custom" class="bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer">${t.openCustom}</button></article>`;
         document.getElementById("grid-open-custom")?.addEventListener("click", openCustomModal);
         return;
       }
-
       grid.innerHTML = items.map((p) => {
         const gallery = getProductGallery(p);
-        const cover = gallery[0] || "";
         return `
           <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
             <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
               ${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}
-              <img src="${cover}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <img src="${gallery[0] || ""}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden text-5xl select-none">${p.emoji}</span>
               <button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 left-2.5 z-10 bg-white/95 hover:bg-strawberry hover:text-white text-cocoa text-[11px] font-bold px-2 py-1 rounded-full shadow-sm cursor-pointer" title="Xem full">🔍</button>
               <button type="button" data-upload-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-white/95 hover:bg-watermelon hover:text-white text-cocoa text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm cursor-pointer">${t.changePhoto}</button>
@@ -866,22 +913,13 @@
             </div>
           </article>`;
       }).join("");
-
       grid.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
       grid.querySelectorAll("[data-zoom-product]").forEach((btn) => btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const p = PRODUCTS.find((x) => x.id === btn.dataset.zoomProduct);
+        e.stopPropagation(); const p = PRODUCTS.find((x) => x.id === btn.dataset.zoomProduct);
         if (p) openLightbox(getProductGallery(p), 0, p.name[currentLang]);
       }));
-      grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        shareProduct(btn.dataset.shareProduct);
-      }));
-      grid.querySelectorAll("[data-upload-product]").forEach((btn) => btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        pendingUploadProductId = btn.dataset.uploadProduct;
-        document.getElementById("product-file-input").click();
-      }));
+      grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); shareProduct(btn.dataset.shareProduct); }));
+      grid.querySelectorAll("[data-upload-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); pendingUploadProductId = btn.dataset.uploadProduct; document.getElementById("product-file-input").click(); }));
     }
 
     function openProductModal(id) {
@@ -890,64 +928,48 @@
       const t = UI[currentLang];
       currentProduct = p;
       modalQty = 1;
+      wrapNormalQty = 0;
+      wrapBirthdayQty = 0;
+      document.getElementById("modal-qty-input").value = "1";
       history.replaceState(null, "", `#product=${encodeURIComponent(p.id)}`);
-      document.getElementById("modal-qty").textContent = "1";
       document.getElementById("modal-product-category").textContent = t.cats[p.category];
       document.getElementById("modal-product-name").textContent = p.name[currentLang];
       document.getElementById("modal-product-price").textContent = formatVND(p.price);
       document.getElementById("modal-product-desc").textContent = p.desc[currentLang];
-      document.getElementById("addon-normal").checked = false;
-      document.getElementById("addon-birthday").checked = false;
       const wrapPriceTxt = p.freeWrap ? t.freeLabel : "+20.000đ";
       document.getElementById("addon-normal-price").textContent = wrapPriceTxt;
       document.getElementById("addon-birthday-price").textContent = wrapPriceTxt;
+      syncWrapUI();
 
       const mainImg = document.getElementById("modal-product-img");
       const ph = document.getElementById("modal-product-placeholder");
       const thumbs = document.getElementById("modal-thumbs");
       const gallery = getProductGallery(p);
-
       if (gallery.length) {
         let activeIdx = 0;
-        mainImg.src = gallery[0];
-        mainImg.classList.remove("hidden");
-        ph.classList.add("hidden");
+        mainImg.src = gallery[0]; mainImg.classList.remove("hidden"); ph.classList.add("hidden");
         thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb-idx="${i}" alt="" />`).join("");
         thumbs.classList.remove("hidden");
         thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => {
-          activeIdx = Number(img.dataset.thumbIdx);
-          mainImg.src = gallery[activeIdx];
+          activeIdx = Number(img.dataset.thumbIdx); mainImg.src = gallery[activeIdx];
           thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("border-strawberry", "opacity-100"));
           img.classList.add("border-strawberry", "opacity-100");
         }));
         mainImg.onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
         document.getElementById("modal-zoom-open-btn").onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
       } else {
-        mainImg.classList.add("hidden");
-        ph.textContent = p.emoji;
-        ph.classList.remove("hidden");
-        thumbs.classList.add("hidden");
+        mainImg.classList.add("hidden"); ph.textContent = p.emoji; ph.classList.remove("hidden"); thumbs.classList.add("hidden");
       }
-
-      const modal = document.getElementById("product-modal");
-      modal.classList.remove("hidden"); modal.classList.add("flex");
+      const modal = document.getElementById("product-modal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
     function closeProductModal() {
-      const modal = document.getElementById("product-modal");
-      modal.classList.add("hidden"); modal.classList.remove("flex");
+      const modal = document.getElementById("product-modal"); modal.classList.add("hidden"); modal.classList.remove("flex");
       if (location.hash.startsWith("#product=")) history.replaceState(null, "", location.pathname + location.search);
     }
 
-    function openCustomModal() {
-      const m = document.getElementById("custom-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-    }
-
-    function closeCustomModal() {
-      const m = document.getElementById("custom-modal");
-      m.classList.add("hidden"); m.classList.remove("flex");
-    }
+    function openCustomModal() { const m = document.getElementById("custom-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeCustomModal() { const m = document.getElementById("custom-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
 
     function buildCustomText() {
       const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)";
@@ -955,12 +977,21 @@
       return `Yêu cầu đặt làm theo yêu cầu (Hope Flower):\n- Ý tưởng: ${idea}\n- Màu/len: ${color}\n- Giá & thời gian: Tùy mẫu (nhờ tiệm báo thêm)`;
     }
 
+    function itemWrapCost(item) {
+      if (item.freeWrap) return 0;
+      return ((item.wrapNormalQty || 0) + (item.wrapBirthdayQty || 0)) * 20000;
+    }
+
+    function formatItemWrap(item) {
+      const t = UI[currentLang];
+      const parts = [];
+      if (item.wrapNormalQty > 0) parts.push(`${ADDONS[0].label[currentLang]} x${item.wrapNormalQty}`);
+      if (item.wrapBirthdayQty > 0) parts.push(`${ADDONS[1].label[currentLang]} x${item.wrapBirthdayQty}`);
+      return parts.length ? `${parts.join(" + ")}${item.freeWrap ? ` (${t.freeLabel})` : ""}` : "";
+    }
+
     function calcCartTotal() {
-      return cart.reduce((sum, item) => {
-        if (item.isCustom) return sum;
-        const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
-        return sum + (item.price + addonSum) * item.qty;
-      }, 0);
+      return cart.reduce((sum, item) => item.isCustom ? sum : sum + item.price * item.qty + itemWrapCost(item), 0);
     }
 
     function buildOrderSummary() {
@@ -968,9 +999,8 @@
       if (!cart.length) return t.cartEmpty;
       const lines = cart.map((item, i) => {
         if (item.isCustom) return `${i + 1}. [Custom] ${item.customSummary} — ${t.customPriceQuote}`;
-        const addonLabels = item.addons.map((id) => ADDONS.find((x) => x.id === id)?.label[currentLang]).filter(Boolean);
-        const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
-        return `${i + 1}. ${item.name[currentLang]} x${item.qty}${addonLabels.length ? ` (${addonLabels.join(" + ")}${item.freeWrap ? ` - ${t.freeLabel}` : ""})` : ""} — ${formatVND((item.price + addonSum) * item.qty)}`;
+        const w = formatItemWrap(item);
+        return `${i + 1}. ${item.name[currentLang]} x${item.qty}${w ? ` [${w}]` : ""} — ${formatVND(item.price * item.qty + itemWrapCost(item))}`;
       });
       return `${t.orderGreeting}\n${lines.join("\n")}\n${t.orderTotal} ${formatVND(calcCartTotal())}`;
     }
@@ -984,32 +1014,12 @@
       } else {
         list.innerHTML = cart.map((item, idx) => {
           if (item.isCustom) {
-            return `
-              <div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3">
-                <div class="text-sm space-y-1">
-                  <p class="font-bold text-cocoa">✨ ${t.cats.custom}</p>
-                  <p class="text-xs text-cocoa-light whitespace-pre-line">${item.customSummary}</p>
-                  <p class="text-xs font-bold text-watermelon">${t.customPriceQuote}</p>
-                </div>
-                <button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button>
-              </div>`;
+            return `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">✨ ${t.cats.custom}</p><p class="text-xs text-cocoa-light whitespace-pre-line">${item.customSummary}</p><p class="text-xs font-bold text-watermelon">${t.customPriceQuote}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`;
           }
-          const addonLabels = item.addons.map((id) => ADDONS.find((x) => x.id === id)?.label[currentLang]).filter(Boolean);
-          const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
-          return `
-            <div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3">
-              <div class="text-sm space-y-1">
-                <p class="font-bold text-cocoa">${item.name[currentLang]} <span class="text-strawberry">x${item.qty}</span></p>
-                ${addonLabels.length ? `<p class="text-xs text-watermelon font-semibold">+ ${addonLabels.join(", ")} ${item.freeWrap ? `(${t.freeLabel})` : ""}</p>` : ""}
-                <p class="text-xs font-bold text-cocoa-light">${formatVND((item.price + addonSum) * item.qty)}</p>
-              </div>
-              <button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button>
-            </div>`;
+          const w = formatItemWrap(item);
+          return `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">${item.name[currentLang]} <span class="text-strawberry">x${item.qty}</span></p>${w ? `<p class="text-xs text-watermelon font-semibold">+ ${w}</p>` : ""}<p class="text-xs font-bold text-cocoa-light">${formatVND(item.price * item.qty + itemWrapCost(item))}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`;
         }).join("");
-        list.querySelectorAll("[data-remove-cart]").forEach((btn) => btn.addEventListener("click", () => {
-          cart.splice(Number(btn.dataset.removeCart), 1);
-          renderCart();
-        }));
+        list.querySelectorAll("[data-remove-cart]").forEach((btn) => btn.addEventListener("click", () => { cart.splice(Number(btn.dataset.removeCart), 1); renderCart(); }));
       }
       document.getElementById("cart-total-price").textContent = formatVND(calcCartTotal());
       const summary = buildOrderSummary();
@@ -1018,62 +1028,63 @@
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => {
-      currentLang = btn.dataset.lang;
-      renderStaticUI();
-      renderCategoryTabs();
-      renderProducts();
-      renderCart();
-      if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) {
-        openProductModal(currentProduct.id);
-      }
+      currentLang = btn.dataset.lang; renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
+      if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id);
     }));
 
     document.getElementById("change-logo-btn").addEventListener("click", () => document.getElementById("logo-file-input").click());
     document.getElementById("logo-file-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || "");
-        try { localStorage.setItem(LOGO_STORAGE_KEY, dataUrl); } catch (_) {}
-        applyLogo(dataUrl);
-        showToast(UI[currentLang].toastLogo);
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
+      reader.onload = () => { const d = String(reader.result || ""); try { localStorage.setItem(LOGO_STORAGE_KEY, d); } catch (_) {} applyLogo(d); showToast(UI[currentLang].toastLogo); };
+      reader.readAsDataURL(file); e.target.value = "";
     });
 
     document.getElementById("product-file-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !pendingUploadProductId) return;
-      const targetId = pendingUploadProductId;
-      const reader = new FileReader();
-      reader.onload = () => {
-        saveProductImg(targetId, String(reader.result || ""));
-        renderProducts();
-        if (currentProduct?.id === targetId) openProductModal(targetId);
-        showToast(UI[currentLang].toastImg);
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
-      pendingUploadProductId = null;
+      const file = e.target.files?.[0]; if (!file || !pendingUploadProductId) return;
+      const targetId = pendingUploadProductId; const reader = new FileReader();
+      reader.onload = () => { saveProductImg(targetId, String(reader.result || "")); renderProducts(); if (currentProduct?.id === targetId) openProductModal(targetId); showToast(UI[currentLang].toastImg); };
+      reader.readAsDataURL(file); e.target.value = ""; pendingUploadProductId = null;
     });
 
-    document.getElementById("open-story-btn").addEventListener("click", () => {
-      const m = document.getElementById("story-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
+    document.getElementById("wrap-clear-btn").addEventListener("click", () => { wrapNormalQty = 0; wrapBirthdayQty = 0; syncWrapUI(); });
+    document.getElementById("addon-normal").addEventListener("change", (e) => {
+      if (e.target.checked) {
+        if (modalQty === 1) { wrapNormalQty = 1; wrapBirthdayQty = 0; }
+        else { wrapNormalQty = Math.max(1, modalQty - wrapBirthdayQty); }
+      } else { wrapNormalQty = 0; }
+      syncWrapUI();
     });
-    document.getElementById("close-story-btn").addEventListener("click", () => {
-      const m = document.getElementById("story-modal");
-      m.classList.add("hidden"); m.classList.remove("flex");
+    document.getElementById("addon-birthday").addEventListener("change", (e) => {
+      if (e.target.checked) {
+        if (modalQty === 1) { wrapBirthdayQty = 1; wrapNormalQty = 0; }
+        else { wrapBirthdayQty = Math.max(1, modalQty - wrapNormalQty); }
+      } else { wrapBirthdayQty = 0; }
+      syncWrapUI();
     });
+
+    document.getElementById("wrap-normal-minus").addEventListener("click", () => { wrapNormalQty = Math.max(0, wrapNormalQty - 1); syncWrapUI(); });
+    document.getElementById("wrap-normal-plus").addEventListener("click", () => {
+      if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg);
+      wrapNormalQty += 1; syncWrapUI();
+    });
+    document.getElementById("wrap-birthday-minus").addEventListener("click", () => { wrapBirthdayQty = Math.max(0, wrapBirthdayQty - 1); syncWrapUI(); });
+    document.getElementById("wrap-birthday-plus").addEventListener("click", () => {
+      if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg);
+      wrapBirthdayQty += 1; syncWrapUI();
+    });
+
+    document.getElementById("modal-qty-minus").addEventListener("click", () => { const inp = document.getElementById("modal-qty-input"); inp.value = String(Math.max(1, (Number(inp.value) || 1) - 1)); syncWrapUI(); });
+    document.getElementById("modal-qty-plus").addEventListener("click", () => { const inp = document.getElementById("modal-qty-input"); inp.value = String(Math.min(99, (Number(inp.value) || 1) + 1)); syncWrapUI(); });
+    document.getElementById("modal-qty-input").addEventListener("change", syncWrapUI);
+
+    document.getElementById("open-story-btn").addEventListener("click", () => { const m = document.getElementById("story-modal"); m.classList.remove("hidden"); m.classList.add("flex"); });
+    document.getElementById("close-story-btn").addEventListener("click", () => { const m = document.getElementById("story-modal"); m.classList.add("hidden"); m.classList.remove("flex"); });
     document.getElementById("story-modal").addEventListener("click", (e) => { if (e.target.id === "story-modal") e.currentTarget.classList.add("hidden"), e.currentTarget.classList.remove("flex"); });
 
     document.getElementById("close-product-btn").addEventListener("click", closeProductModal);
     document.getElementById("product-modal").addEventListener("click", (e) => { if (e.target.id === "product-modal") closeProductModal(); });
     document.getElementById("modal-share-btn").addEventListener("click", () => { if (currentProduct) shareProduct(currentProduct.id); });
-    document.getElementById("modal-qty-minus").addEventListener("click", () => { modalQty = Math.max(1, modalQty - 1); document.getElementById("modal-qty").textContent = String(modalQty); });
-    document.getElementById("modal-qty-plus").addEventListener("click", () => { modalQty += 1; document.getElementById("modal-qty").textContent = String(modalQty); });
 
     document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
     document.getElementById("lightbox-zoom-btn").addEventListener("click", toggleLightboxZoom);
@@ -1084,33 +1095,19 @@
     lbStage.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
       const now = Date.now();
-      if (now - lbLastTap < 280) {
-        toggleLightboxZoom();
-        lbLastTap = 0;
-        return;
-      }
+      if (now - lbLastTap < 280) { toggleLightboxZoom(); lbLastTap = 0; return; }
       lbLastTap = now;
       lbDragStart = { x: e.clientX, y: e.clientY, panX: lbPanX, panY: lbPanY };
       lbStage.setPointerCapture(e.pointerId);
     });
     lbStage.addEventListener("pointermove", (e) => {
-      if (!lbDragStart) return;
-      const dx = e.clientX - lbDragStart.x;
-      const dy = e.clientY - lbDragStart.y;
-      if (lbZoom > 1) {
-        lbPanX = lbDragStart.panX + dx;
-        lbPanY = lbDragStart.panY + dy;
-        applyLightboxTransform();
-      }
+      if (!lbDragStart || lbZoom <= 1) return;
+      lbPanX = lbDragStart.panX + (e.clientX - lbDragStart.x); lbPanY = lbDragStart.panY + (e.clientY - lbDragStart.y); applyLightboxTransform();
     });
     lbStage.addEventListener("pointerup", (e) => {
       if (!lbDragStart) return;
-      const dx = e.clientX - lbDragStart.x;
-      const dy = e.clientY - lbDragStart.y;
-      lbDragStart = null;
-      if (lbZoom === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-        stepLightbox(dx < 0 ? 1 : -1);
-      }
+      const dx = e.clientX - lbDragStart.x, dy = e.clientY - lbDragStart.y; lbDragStart = null;
+      if (lbZoom === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
     });
     document.addEventListener("keydown", (e) => {
       if (document.getElementById("lightbox-modal").classList.contains("hidden")) return;
@@ -1121,72 +1118,44 @@
 
     document.getElementById("modal-add-cart-btn").addEventListener("click", () => {
       if (!currentProduct) return;
-      const addons = [];
-      if (document.getElementById("addon-normal").checked) addons.push("normal");
-      if (document.getElementById("addon-birthday").checked) addons.push("birthday");
-      cart.push({ id: currentProduct.id, name: currentProduct.name, price: currentProduct.price, freeWrap: currentProduct.freeWrap, qty: modalQty, addons });
-      renderCart();
-      closeProductModal();
-      const cm = document.getElementById("cart-modal");
-      cm.classList.remove("hidden"); cm.classList.add("flex");
+      syncWrapUI();
+      if (wrapNormalQty > 0 && wrapBirthdayQty > 0 && modalQty < 2) {
+        return showToast(UI[currentLang].wrapNeedTwoMsg);
+      }
+      cart.push({
+        id: currentProduct.id, name: currentProduct.name, price: currentProduct.price, freeWrap: currentProduct.freeWrap,
+        qty: modalQty, wrapNormalQty, wrapBirthdayQty,
+      });
+      renderCart(); closeProductModal();
+      const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex");
       showToast(UI[currentLang].toastAdded);
     });
 
     document.getElementById("open-custom-btn").addEventListener("click", openCustomModal);
     document.getElementById("close-custom-btn").addEventListener("click", closeCustomModal);
     document.getElementById("custom-modal").addEventListener("click", (e) => { if (e.target.id === "custom-modal") closeCustomModal(); });
-    document.getElementById("custom-fb-btn").addEventListener("click", (e) => {
-      e.currentTarget.href = `https://m.me/${FB_USER}?text=${encodeURIComponent(buildCustomText())}`;
-    });
-    document.getElementById("custom-copy-zalo-btn").addEventListener("click", () => {
-      copyText(buildCustomText());
-      showToast(UI[currentLang].toastZalo);
-      window.open(`https://zalo.me/${ZALO_PHONE}`, "_blank", "noopener");
-    });
+    document.getElementById("custom-fb-btn").addEventListener("click", (e) => { e.currentTarget.href = `https://m.me/${FB_USER}?text=${encodeURIComponent(buildCustomText())}`; });
+    document.getElementById("custom-copy-zalo-btn").addEventListener("click", () => { copyText(buildCustomText()); showToast(UI[currentLang].toastZalo); window.open(`https://zalo.me/${ZALO_PHONE}`, "_blank", "noopener"); });
     document.getElementById("custom-add-cart-btn").addEventListener("click", () => {
       const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)";
       const color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)";
       cart.push({ isCustom: true, qty: 1, customSummary: `${idea} — ${color}` });
-      renderCart();
-      closeCustomModal();
-      const cm = document.getElementById("cart-modal");
-      cm.classList.remove("hidden"); cm.classList.add("flex");
+      renderCart(); closeCustomModal();
+      const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex");
       showToast(UI[currentLang].toastAdded);
     });
 
-    document.getElementById("open-cart-btn").addEventListener("click", () => {
-      renderCart();
-      const cm = document.getElementById("cart-modal");
-      cm.classList.remove("hidden"); cm.classList.add("flex");
-    });
-    document.getElementById("close-cart-btn").addEventListener("click", () => {
-      const cm = document.getElementById("cart-modal");
-      cm.classList.add("hidden"); cm.classList.remove("flex");
-    });
+    document.getElementById("open-cart-btn").addEventListener("click", () => { renderCart(); const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex"); });
+    document.getElementById("close-cart-btn").addEventListener("click", () => { const cm = document.getElementById("cart-modal"); cm.classList.add("hidden"); cm.classList.remove("flex"); });
     document.getElementById("cart-modal").addEventListener("click", (e) => { if (e.target.id === "cart-modal") e.currentTarget.classList.add("hidden"), e.currentTarget.classList.remove("flex"); });
+    document.getElementById("checkout-zalo-btn").addEventListener("click", () => { copyText(buildOrderSummary()); showToast(UI[currentLang].toastZalo); });
+    document.getElementById("footer-copy-zalo-btn").addEventListener("click", () => { copyText(ZALO_PHONE); showToast(UI[currentLang].toastPhone); });
 
-    document.getElementById("checkout-zalo-btn").addEventListener("click", () => {
-      copyText(buildOrderSummary());
-      showToast(UI[currentLang].toastZalo);
-    });
-    document.getElementById("footer-copy-zalo-btn").addEventListener("click", () => {
-      copyText(ZALO_PHONE);
-      showToast(UI[currentLang].toastPhone);
-    });
-
-    initLogo();
-    renderStaticUI();
-    renderCategoryTabs();
-    renderProducts();
-    renderCart();
-
+    initLogo(); renderStaticUI(); renderCategoryTabs(); renderProducts(); renderCart();
     const hashMatch = location.hash.match(/^#product=(.+)$/);
     if (hashMatch) {
       const targetId = decodeURIComponent(hashMatch[1]);
-      if (PRODUCTS.some((x) => x.id === targetId)) {
-        document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" });
-        openProductModal(targetId);
-      }
+      if (PRODUCTS.some((x) => x.id === targetId)) { document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" }); openProductModal(targetId); }
     }
   </script>
 </body>
