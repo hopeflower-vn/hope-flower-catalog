@@ -3,101 +3,819 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiệm Len Dưa Hấu (Hope Flower) — Catalog</title>
+  <title>Tiệm Len Dưa Hấu (Hope Flower)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#fffaf7',
+            strawberry: '#f28482',
+            'strawberry-soft': '#fde8e8',
+            watermelon: '#6b9e78',
+            'watermelon-soft': '#eef6f0',
+            cocoa: '#3f332d',
+            'cocoa-light': '#6e5e56',
+          },
+          fontFamily: {
+            sans: ['Quicksand', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 28px -8px rgba(63, 51, 45, 0.08)',
+            strawberry: '0 10px 24px -8px rgba(242, 132, 130, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root { --bg: #fff9fb; --surface: #ffffff; --text: #222222; --muted: #666666; --accent: #d95d7a; --border: #f0dce2; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 64px; }
-    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 700; font-size: 16px; }
-    .controls { display: flex; gap: 8px; align-items: center; }
-    button { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; }
-    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f6eef1; }
-    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .title { font-weight: 600; font-size: 14px; }
-    .price { color: var(--accent); font-weight: 700; font-size: 13px; }
-    .actions { margin-top: auto; display: flex; gap: 6px; }
-    .contact-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-    .contact-bar a { text-decoration: none; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; }
-    .contact-bar a.zalo { background: #0068ff; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #fffaf7;
+      color: #3f332d;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bg-dots {
+      background-image: radial-gradient(rgba(242, 132, 130, 0.16) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .modal-pop { animation: modalPop 0.22s ease-out forwards; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand" id="brandTitle">Tiệm Len Dưa Hấu · Hope Flower</div>
-    <div class="controls">
-      <button id="langBtn" type="button">VI | EN</button>
-      <button id="cartBtn" type="button">Giỏ (0)</button>
+<body class="bg-cream bg-dots text-cocoa min-h-screen flex flex-col">
+
+  <input id="logo-file-input" type="file" accept="image/*" class="hidden" />
+  <input id="product-file-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-strawberry-soft">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-watermelon/60 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+          <img id="header-logo-img" alt="Logo Tiệm Len Dưa Hấu" class="w-full h-full object-cover hidden" />
+          <svg id="header-logo-fallback" viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#eef6f0" />
+            <path d="M12 28 A20 20 0 0 0 52 28 Z" fill="#6b9e78" />
+            <path d="M16 28 A16 16 0 0 0 48 28 Z" fill="#fffaf7" />
+            <path d="M19 28 A13 13 0 0 0 45 28 Z" fill="#f28482" />
+            <circle cx="27" cy="34" r="1.8" fill="#3f332d" />
+            <circle cx="37" cy="34" r="1.8" fill="#3f332d" />
+            <path d="M29 37 Q32 40 35 37" fill="none" stroke="#3f332d" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="min-w-0 leading-tight">
+          <h1 id="shop-name" class="font-bold text-base sm:text-lg text-strawberry truncate">Tiệm Len Dưa Hấu</h1>
+          <p id="shop-tagline" class="text-[11px] sm:text-xs font-semibold text-watermelon truncate">Gửi một phần bình yên vào từng sợi len</p>
+        </div>
+
+        <button id="change-logo-btn" type="button" class="shrink-0 text-[11px] font-bold bg-white hover:bg-strawberry-soft text-cocoa border border-strawberry-soft px-2.5 py-1.5 rounded-full transition-colors cursor-pointer">
+          Đổi logo
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="inline-flex bg-white border border-strawberry-soft rounded-full p-0.5" aria-label="Language switch">
+          <button type="button" data-lang="vi" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-strawberry text-white cursor-pointer">VI</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-cocoa-light cursor-pointer">EN</button>
+        </div>
+
+        <button id="open-cart-btn" type="button" class="shrink-0 flex items-center gap-1.5 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-3.5 py-2 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer" aria-label="Cart">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="cart-btn-label" class="hidden sm:inline">Giỏ hàng</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-white text-strawberry text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="grid" id="catalogGrid"></div>
+  <main class="flex-1">
+    <!-- ================= HERO ================= -->
+    <section class="max-w-5xl mx-auto px-4 pt-6 pb-8 sm:pt-10 sm:pb-10">
+      <div class="relative overflow-hidden bg-white rounded-3xl p-6 sm:p-10 border border-strawberry-soft shadow-soft text-center">
+        <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-watermelon-soft pointer-events-none"></div>
+        <div class="absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-strawberry-soft/70 pointer-events-none"></div>
 
-    <div class="contact-bar">
-      <a href="https://www.facebook.com/hope.flower.800803" target="_blank" rel="noopener">Messenger</a>
-      <a class="zalo" href="https://zalo.me/0352029682" target="_blank" rel="noopener">Zalo</a>
-    </div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+          <span id="hero-pill" class="inline-flex items-center gap-1.5 bg-watermelon-soft text-watermelon font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5">
+            🍉 Làm tay từng mũi móc • Gửi trọn bình yên
+          </span>
+
+          <h2 id="hero-quote" class="text-xl sm:text-3xl font-bold text-cocoa leading-relaxed sm:leading-snug mb-4">
+            “Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.”
+          </h2>
+
+          <p id="hero-sub" class="text-sm sm:text-base text-cocoa-light leading-relaxed mb-7 max-w-2xl mx-auto">
+            Mỗi mũi móc là một khoảng tĩnh lặng, gửi theo lời chúc lành ở lại thật lâu.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry-soft hover:bg-strawberry text-strawberry hover:text-white font-bold text-sm sm:text-base px-6 py-3 rounded-full border border-strawberry/30 transition-all active:scale-95 cursor-pointer">
+              <span>💌</span> <span id="open-story-label">Đọc trọn câu chuyện của tiệm</span>
+            </button>
+            <a href="#san-pham" id="hero-cta-label" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-watermelon hover:bg-[#5b8a67] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-full shadow-sm transition-all active:scale-95">
+              Xem mẫu &amp; giá công khai ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUY ĐỊNH ================= -->
+    <section id="quy-dinh" class="max-w-5xl mx-auto px-4 pb-10">
+      <div class="bg-watermelon-soft rounded-3xl p-5 sm:p-8 border border-watermelon/25 shadow-soft">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-watermelon text-white flex items-center justify-center text-lg shrink-0 shadow-sm">📋</div>
+          <div>
+            <h3 id="rules-title" class="text-lg sm:text-2xl font-bold text-cocoa">Quy định đặt hàng &amp; Thanh toán</h3>
+            <p id="rules-sub" class="text-xs sm:text-sm text-cocoa-light">Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!</p>
+          </div>
+        </div>
+
+        <ul id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-cocoa leading-relaxed"></ul>
+      </div>
+    </section>
+
+    <!-- ================= DANH MỤC SẢN PHẨM ================= -->
+    <section id="san-pham" class="max-w-5xl mx-auto px-4 pb-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <h3 id="catalog-title" class="text-2xl sm:text-3xl font-bold text-cocoa">Danh mục sản phẩm</h3>
+          <p id="catalog-sub" class="text-xs sm:text-sm text-cocoa-light mt-1">
+            Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.
+          </p>
+        </div>
+
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+    </section>
   </main>
 
-  <script>
-    const UI = {
-      vi: { brand: "Tiệm Len Dưa Hấu · Hope Flower", cart: "Giỏ", add: "Thêm", priceNote: "Liên hệ báo giá" },
-      en: { brand: "Hope Flower Crochet", cart: "Cart", add: "Add", priceNote: "Ask for price" }
-    };
+  <!-- ================= FOOTER ================= -->
+  <footer id="lien-he" class="bg-strawberry-soft/60 border-t border-strawberry-soft mt-auto">
+    <div class="max-w-5xl mx-auto px-4 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-start">
+        <div class="flex items-start gap-3.5">
+          <div class="w-14 h-14 rounded-full bg-white border-2 border-watermelon/60 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+            <img id="footer-logo-img" alt="Logo Tiệm Len Dưa Hấu" class="w-full h-full object-cover hidden" />
+            <svg id="footer-logo-fallback" viewBox="0 0 64 64" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#eef6f0" />
+              <path d="M12 28 A20 20 0 0 0 52 28 Z" fill="#6b9e78" />
+              <path d="M16 28 A16 16 0 0 0 48 28 Z" fill="#fffaf7" />
+              <path d="M19 28 A13 13 0 0 0 45 28 Z" fill="#f28482" />
+              <circle cx="27" cy="34" r="1.8" fill="#3f332d" />
+              <circle cx="37" cy="34" r="1.8" fill="#3f332d" />
+              <path d="M29 37 Q32 40 35 37" fill="none" stroke="#3f332d" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <h4 id="footer-title" class="text-xl font-bold text-strawberry">Tiệm Len Dưa Hấu (Hope Flower)</h4>
+            <p id="footer-tag" class="text-xs font-semibold text-watermelon mt-0.5">Gửi một phần bình yên vào từng sợi len</p>
+            <p id="footer-desc" class="text-sm text-cocoa-light mt-2.5 leading-relaxed">
+              Mong những món đồ nhỏ của tiệm sẽ mang đến những niềm vui và niềm hạnh phúc bình yên cho tất cả mọi người — để rồi thay tiệm ở lại bên cạnh bạn, làm một chỗ dựa tinh thần dịu dàng cho bạn giữa những ngày mà bạn đang cần sạc lại pin cho tâm hồn mình.
+            </p>
+          </div>
+        </div>
 
-    // Điền đủ 17 sản phẩm của bạn vào đây; mục 10 đã chuẩn tên & ảnh
-    const PRODUCTS = [
-      {
-        id: 10,
-        name: { vi: "Cừu hồng donut dâu", en: "Strawberry Donut Pink Sheep" },
-        price: 0,
-            images: [
-      "cuu-hong-donut-1.jpg.jpeg",
-      "cuu-hong-donut-2.jpeg",
-      "cuu-hong-donut-3.jpeg",
-      "cuu-hong-donut-4.jpeg",
-      "cuu-hong-donut-5.jpeg"
-    ]
-      }
+        <div class="flex flex-col gap-3">
+          <p id="footer-contact-label" class="text-sm font-bold text-cocoa">Liên hệ &amp; Đặt hàng:</p>
+
+          <a id="footer-fb-link" href="https://www.facebook.com/hope.flower.800803" target="_blank" rel="noopener noreferrer" class="w-fit inline-flex items-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-strawberry transition-all active:scale-95">
+            <span>💬</span> <span id="footer-fb-label">Facebook đặt hàng</span>
+          </a>
+
+          <div class="inline-flex items-center flex-wrap gap-2 bg-white rounded-2xl px-4 py-2.5 border border-strawberry-soft w-fit">
+            <span class="text-sm font-semibold text-cocoa-light">Zalo:</span>
+            <a id="footer-zalo-link" href="https://zalo.me/0352029682" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cocoa tracking-wide hover:text-watermelon transition-colors">0352029682</a>
+            <button id="footer-copy-zalo-btn" type="button" class="bg-watermelon-soft hover:bg-watermelon text-watermelon hover:text-white text-xs font-bold px-3 py-1 rounded-full transition-colors cursor-pointer">
+              Copy số
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-copy" class="border-t border-cocoa/10 mt-8 pt-6 text-center text-xs sm:text-sm text-cocoa-light font-semibold">
+        © 2026 Tiệm Len Dưa Hấu (Hope Flower) • Mỗi sản phẩm đều là một đứa con tinh thần
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL CÂU CHUYỆN ================= -->
+  <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between">
+        <div>
+          <h3 id="story-modal-title" class="font-bold text-lg text-strawberry">Câu chuyện &amp; Phương châm của tiệm</h3>
+          <p id="story-modal-sub" class="text-xs text-cocoa-light">Lá thư nhỏ gửi những tâm hồn yêu điều dịu dàng</p>
+        </div>
+        <button id="close-story-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <div id="story-modal-body" class="p-5 sm:p-7 overflow-y-auto space-y-4 text-sm sm:text-base text-cocoa leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CHI TIẾT SẢN PHẨM ================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="relative aspect-[4/3] bg-strawberry-soft/50 flex items-center justify-center overflow-hidden shrink-0">
+        <img id="modal-product-img" alt="Product" class="w-full h-full object-cover hidden" />
+        <span id="modal-product-placeholder" class="text-7xl select-none">🐰</span>
+        <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-strawberry hover:text-white text-cocoa font-bold shadow-sm transition-colors cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="modal-thumbs" class="flex gap-2 overflow-x-auto no-scrollbar hidden"></div>
+
+        <div>
+          <span id="modal-product-category" class="inline-block text-[11px] font-bold text-watermelon bg-watermelon-soft px-2.5 py-1 rounded-full mb-2"></span>
+          <h3 id="modal-product-name" class="text-xl font-bold text-cocoa"></h3>
+          <p id="modal-product-price" class="text-xl font-bold text-strawberry mt-1"></p>
+        </div>
+
+        <p id="modal-product-desc" class="text-sm text-cocoa-light leading-relaxed"></p>
+
+        <div class="bg-white rounded-2xl p-4 border border-strawberry-soft space-y-2.5">
+          <p id="wrap-box-title" class="text-sm font-bold text-cocoa"></p>
+          <label class="flex items-center justify-between gap-2 text-sm text-cocoa cursor-pointer">
+            <span class="flex items-center gap-2">
+              <input id="addon-normal" type="checkbox" class="w-4 h-4 accent-strawberry rounded" />
+              <span id="addon-normal-label"></span>
+            </span>
+            <span id="addon-normal-price" class="font-bold text-strawberry text-xs"></span>
+          </label>
+          <label class="flex items-center justify-between gap-2 text-sm text-cocoa cursor-pointer">
+            <span class="flex items-center gap-2">
+              <input id="addon-birthday" type="checkbox" class="w-4 h-4 accent-strawberry rounded" />
+              <span id="addon-birthday-label"></span>
+            </span>
+            <span id="addon-birthday-price" class="font-bold text-strawberry text-xs"></span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 pt-1">
+          <div class="flex items-center gap-3 bg-white border border-strawberry-soft rounded-full px-3 py-2">
+            <button id="modal-qty-minus" type="button" class="w-7 h-7 rounded-full bg-cream hover:bg-strawberry-soft font-bold text-base cursor-pointer">−</button>
+            <span id="modal-qty" class="font-bold text-sm w-5 text-center">1</span>
+            <button id="modal-qty-plus" type="button" class="w-7 h-7 rounded-full bg-cream hover:bg-strawberry-soft font-bold text-base cursor-pointer">+</button>
+          </div>
+          <button id="modal-add-cart-btn" type="button" class="flex-1 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm sm:text-base py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL GIỎ HÀNG ================= -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
+    <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between">
+        <h3 id="cart-modal-title" class="font-bold text-lg text-cocoa flex items-center gap-2"><span>🛍️</span> Giỏ hàng &amp; Chốt đơn</h3>
+        <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <div id="cart-items-list" class="p-4 overflow-y-auto flex-1 space-y-3"></div>
+
+      <div class="p-4 bg-white border-t border-strawberry-soft space-y-3">
+        <div id="cart-ship-note" class="text-xs text-cocoa bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3 leading-relaxed"></div>
+        <div class="flex items-center justify-between text-base">
+          <span id="cart-total-label" class="font-semibold text-cocoa-light">Tổng tạm tính:</span>
+          <span id="cart-total-price" class="font-bold text-xl text-strawberry">0đ</span>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <a id="checkout-fb-btn" href="#lien-he" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm py-3 rounded-full shadow-strawberry transition-all active:scale-95"></a>
+          <a id="checkout-zalo-btn" href="#lien-he" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-watermelon hover:bg-[#5b8a67] text-white font-bold text-sm py-3 rounded-full shadow-sm transition-all active:scale-95"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-cocoa text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
+
+  <script>
+    const FB_USER = "hope.flower.800803";
+    const ZALO_PHONE = "0352029682";
+    const LOGO_STORAGE_KEY = "tldh_logo_data";
+    const PRODUCT_IMG_PREFIX = "tldh_product_img_";
+
+    const CATEGORIES = ["all", "keychain", "doll", "plush", "set"];
+
+    const ADDONS = [
+      { id: "normal", label: { vi: "Gói quà kraft dịp thường", en: "Everyday kraft gift wrap" }, price: 20000 },
+      { id: "birthday", label: { vi: "Gói quà kraft dịp sinh nhật", en: "Birthday kraft gift wrap" }, price: 20000 },
     ];
 
-    let lang = "vi";
-    const cart = [];
+    const PRODUCTS = [
+      { id: "light-fury", category: "plush", price: 540000, freeWrap: false, emoji: "🐉", name: { vi: "Light Fury", en: "Light Fury" }, desc: { vi: "Móc bằng len nhung gấu, có khớp xoay và cánh uốn nắn tự do. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "Crocheted with velvet plush yarn, rotatable joints, and bendable wings. Color/yarn options and turnaround time discussed via chat." }, images: ["images/light-fury-1.jpg", "images/light-fury-2.jpg", "images/light-fury-3.jpg", "images/light-fury-4.jpg", "images/light-fury-5.jpg"] },
+      { id: "night-fury", category: "plush", price: 550000, freeWrap: false, emoji: "🖤", name: { vi: "Night Fury", en: "Night Fury" }, desc: { vi: "Móc bằng len nhung gấu, có khớp xoay và cánh uốn nắn tự do. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "Crocheted with velvet plush yarn, rotatable joints, and bendable wings. Color/yarn options and turnaround time discussed via chat." }, images: ["images/night-fury-1.jpg", "images/night-fury-2.jpg", "images/night-fury-3.jpg", "images/night-fury-4.jpg"] },
+      { id: "cao-chin-duoi-trang-do", category: "keychain", price: 185000, freeWrap: false, emoji: "🦊", name: { vi: "Móc khóa cáo chín đuôi trắng đỏ", en: "White & Red Nine-Tailed Fox Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cao-chin-duoi-trang-do-1.jpg", "images/cao-chin-duoi-trang-do-2.jpg", "images/cao-chin-duoi-trang-do-3.jpg"] },
+      { id: "truong-trang-sao-canh-thien-than", category: "keychain", price: 135000, freeWrap: false, emoji: "✨", name: { vi: "Móc khóa trượng trăng sao cánh thiên thần", en: "Angel-Wing Star Moon Wand Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/truong-trang-sao-1.jpg", "images/truong-trang-sao-2.jpg", "images/truong-trang-sao-3.jpg"] },
+      { id: "sailor-moon-small-doll", category: "doll", price: 170000, freeWrap: false, emoji: "🌙", name: { vi: "Sailor Moon small doll", en: "Sailor Moon Small Doll" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/sailor-moon-small-doll-1.jpg", "images/sailor-moon-small-doll-2.jpg", "images/sailor-moon-small-doll-3.jpg", "images/sailor-moon-small-doll-4.jpg", "images/sailor-moon-small-doll-5.jpg"] },
+      { id: "cuu-shaun-hoa-la", category: "keychain", price: 135000, freeWrap: false, emoji: "🐑", name: { vi: "Cừu Shaun hoa lá", en: "Floral Shaun the Sheep" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cuu-shaun-hoa-la-1.jpg", "images/cuu-shaun-hoa-la-2.jpg", "images/cuu-shaun-hoa-la-3.jpg", "images/cuu-shaun-hoa-la-4.jpg", "images/cuu-shaun-hoa-la-5.jpg", "images/cuu-shaun-hoa-la-6.jpg"] },
+      { id: "nhim-hoa-la", category: "keychain", price: 130000, freeWrap: false, emoji: "🦔", name: { vi: "Móc khóa nhím hoa lá", en: "Floral Hedgehog Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/nhim-hoa-la-1.jpg", "images/nhim-hoa-la-2.jpg", "images/nhim-hoa-la-3.jpg", "images/nhim-hoa-la-4.jpg", "images/nhim-hoa-la-5.jpg"] },
+      { id: "cuu-hong-dau-tay", category: "keychain", price: 75000, freeWrap: false, emoji: "🍓", name: { vi: "Móc khóa cừu hồng dâu tây", en: "Pink Strawberry Lamb Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cuu-hong-dau-tay-1.jpg", "images/cuu-hong-dau-tay-2.jpg", "images/cuu-hong-dau-tay-3.jpg", "images/cuu-hong-dau-tay-4.jpg", "images/cuu-hong-dau-tay-5.jpg", "images/cuu-hong-dau-tay-6.jpg", "images/cuu-hong-dau-tay-7.jpg"] },
+      { id: "cuu-than-rung", category: "keychain", price: 155000, freeWrap: false, emoji: "🌿", name: { vi: "Cừu thần rừng", en: "Forest Spirit Sheep" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cuu-than-rung-1.jpg", "images/cuu-than-rung-2.jpg", "images/cuu-than-rung-3.jpg", "images/cuu-than-rung-4.jpg", "images/cuu-than-rung-5.jpg", "images/cuu-than-rung-6.jpg", "images/cuu-than-rung-7.jpg", "images/cuu-than-rung-8.jpg", "images/cuu-than-rung-9.jpg", "images/cuu-than-rung-10.jpg"] },
+      { id: "cuu-hong-donut-dau", category: "keychain", price: 145000, freeWrap: false, emoji: "🍩", name: { vi: "Cừu hồng donut dâu", en: "Pink Strawberry Donut Lamb" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cuu-hong-donut-1.jpg.jpeg", "images/cuu-hong-donut-2.jpg", "images/cuu-hong-donut-3.jpg", "images/cuu-hong-donut-4.jpg", "images/cuu-hong-donut-5.jpg"] },
+      { id: "cuu-nau-dau-tay", category: "keychain", price: 135000, freeWrap: false, emoji: "🤎", name: { vi: "Móc khóa cừu nâu dâu tây", en: "Brown Strawberry Lamb Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cuu-nau-dau-tay-1.jpg", "images/cuu-nau-dau-tay-2.jpg", "images/cuu-nau-dau-tay-3.jpg", "images/cuu-nau-dau-tay-4.jpg", "images/cuu-nau-dau-tay-5.jpg"] },
+      { id: "tho-phu-thuy-hac-huong", category: "keychain", price: 125000, freeWrap: false, emoji: "🪄", name: { vi: "Thỏ phù thủy hắc hường", en: "Black & Pink Witch Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/tho-phu-thuy-hac-huong-1.jpg", "images/tho-phu-thuy-hac-huong-2.jpg", "images/tho-phu-thuy-hac-huong-3.jpg"] },
+      { id: "cuu-banh-cuon-kem-dau", category: "keychain", price: 195000, freeWrap: false, emoji: "🍰", name: { vi: "Cừu bánh cuộn kem dâu", en: "Strawberry Cream Roll Lamb" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/cuu-banh-cuon-kem-dau-1.jpg", "images/cuu-banh-cuon-kem-dau-2.jpg", "images/cuu-banh-cuon-kem-dau-3.jpg", "images/cuu-banh-cuon-kem-dau-4.jpg"] },
+      { id: "tho-doi-dau-no-xanh", category: "keychain", price: 140000, freeWrap: false, emoji: "🎀", name: { vi: "Móc khóa thỏ đội dâu nơ xanh", en: "Strawberry Hood Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/tho-doi-dau-no-xanh-1.jpg", "images/tho-doi-dau-no-xanh-2.jpg", "images/tho-doi-dau-no-xanh-3.jpg"] },
+      { id: "tho-non-vay-xanh", category: "keychain", price: 125000, freeWrap: false, emoji: "👒", name: { vi: "Móc khóa thỏ đội nón váy xanh", en: "Blue Dress Straw-Hat Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/tho-non-vay-xanh-1.jpg", "images/tho-non-vay-xanh-2.jpg", "images/tho-non-vay-xanh-3.jpg", "images/tho-non-vay-xanh-4.jpg"] },
+      { id: "tho-mu-beo-xanh", category: "keychain", price: 150000, freeWrap: false, emoji: "🐰", name: { vi: "Móc khóa thỏ mũ bèo xanh ôm dâu", en: "Blue Bonnet Strawberry Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["images/tho-mu-beo-xanh-1.jpg", "images/tho-mu-beo-xanh-2.jpg", "images/tho-mu-beo-xanh-3.jpg", "images/tho-mu-beo-xanh-4.jpg", "images/tho-mu-beo-xanh-5.jpg", "images/tho-mu-beo-xanh-6.jpg"] },
+      { id: "set-special-7days-cuc-bong-dang-iu", category: "set", price: 970000, freeWrap: true, emoji: "🎁", name: { vi: "Set Special 7 Days: Cục bông đáng iu", en: "7-Day Special Set: Cutie Fluffies" }, desc: { vi: "Hộp quà 7 ngày: 6 cừu (Thứ 2 – Thứ 7) và 1 nhím nâu (Chủ nhật), len Milk Cotton 50g. Miễn phí gói quà.", en: "7-day gift set: 6 lambs (Mon–Sat) & 1 brown hedgehog (Sun), 50g Milk Cotton yarn. Free gift wrapping." }, images: ["images/set-special-7days-cuc-bong-dang-iu-1.jpg"] },
+    ];
 
-    function render() {
-      document.getElementById("brandTitle").textContent = UI[lang].brand;
-      document.getElementById("cartBtn").textContent = `${UI[lang].cart} (${cart.length})`;
-      const grid = document.getElementById("catalogGrid");
-      grid.innerHTML = PRODUCTS.map(p => `
-        <article class="card">
-          <img src="${p.images[0]}" alt="${p.name[lang]}" loading="lazy" />
-          <div class="card-body">
-            <div class="title">${p.name[lang]}</div>
-            <div class="price">${p.price ? p.price.toLocaleString("vi-VN") + "₫" : UI[lang].priceNote}</div>
-            <div class="actions">
-              <button class="primary" type="button" onclick="addToCart(${p.id})">${UI[lang].add}</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    window.addToCart = function(id) {
-      const item = PRODUCTS.find(p => p.id === id);
-      if (item) { cart.push(item); render(); }
+    const UI = {
+      vi: {
+        shopName: "Tiệm Len Dưa Hấu",
+        shopTagline: "Gửi một phần bình yên vào từng sợi len",
+        changeLogo: "Đổi logo",
+        cartBtn: "Giỏ hàng",
+        heroPill: "🍉 Làm tay từng mũi móc • Gửi trọn bình yên",
+        heroQuote: "“Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.”",
+        heroSub: "Mỗi mũi móc là một khoảng tĩnh lặng, gửi theo lời chúc lành ở lại thật lâu.",
+        openStory: "Đọc trọn câu chuyện của tiệm",
+        heroCta: "Xem mẫu & giá công khai ↓",
+        rulesTitle: "Quy định đặt hàng & Thanh toán",
+        rulesSub: "Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!",
+        rules: [
+          '<strong>Thanh toán:</strong> Chuyển khoản <strong>100%</strong> trước khi làm &amp; ship (không nhận COD).',
+          '<strong>Thời gian hoàn thiện:</strong> Từ <strong>1 ngày</strong> đến tối đa khoảng <strong>1 tháng</strong> tùy mẫu.',
+          '<strong>Xác nhận:</strong> Chụp ảnh/quay video thành phẩm gửi khách kiểm tra trước khi giao; gửi mã vận đơn sau khi giao đơn vị vận chuyển.',
+          '<strong>Chính sách vận chuyển:</strong> Bán kính dưới 6km <strong>Freeship</strong> đơn trên 100.000đ (dưới 100.000đ: 5.000đ – 10.000đ). Khu vực khác: 15.000đ – 20.000đ qua SPX Express.',
+        ],
+        catalogTitle: "Danh mục sản phẩm",
+        catalogSub: "Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.",
+        cats: { all: "Tất cả (17)", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà" },
+        changePhoto: "Đổi ảnh",
+        freeWrapTag: "Miễn phí gói quà",
+        footerTitle: "Tiệm Len Dưa Hấu (Hope Flower)",
+        footerTag: "Gửi một phần bình yên vào từng sợi len",
+        footerDesc: "Mong những món đồ nhỏ của tiệm sẽ mang đến những niềm vui và niềm hạnh phúc bình yên cho tất cả mọi người — để rồi thay tiệm ở lại bên cạnh bạn, làm một chỗ dựa tinh thần dịu dàng cho bạn giữa những ngày mà bạn đang cần sạc lại pin cho tâm hồn mình.",
+        footerContact: "Liên hệ & Đặt hàng:",
+        footerFb: "Facebook đặt hàng",
+        copyPhone: "Copy số",
+        footerCopy: "© 2026 Tiệm Len Dưa Hấu (Hope Flower) • Mỗi sản phẩm đều là một đứa con tinh thần",
+        storyTitle: "Câu chuyện & Phương châm của tiệm",
+        storySub: "Lá thư nhỏ gửi những tâm hồn yêu điều dịu dàng",
+        storyParas: [
+          "Giữa dòng đời hối hả, người ta thường ngước nhìn những điều vĩ đại mà vô tình lướt qua những niềm vui nhỏ xíu nằm ngay bên cạnh. Có những điều bình dị đến mức ta ngỡ là hiển nhiên, thậm chí coi là vô nghĩa — để rồi đến một lúc đánh mất hoặc ngoảnh lại sau những tháng ngày đi qua, ta mới thấy chính những mảnh ghép nhỏ nhoi tích góp qua năm tháng ấy mới là thứ giữ cho tâm hồn mình sống động nhất. Thứ ta từng xem nhẹ, đôi khi lại là giấc mơ bình yên cả đời của biết bao nhiêu người.",
+          "Hạnh phúc đôi khi chỉ bắt đầu từ một cái rung động rất khẽ: là khi xem một bộ phim và khóc cười cùng số phận nhân vật, khi nghe một giai điệu chạm đúng tâm can, khi đọc một dòng chữ sâu sắc hay thấy một hoàn cảnh làm lòng mình chùng xuống. Là khi thưởng thức một bữa ăn ngon, gặp một người tử tế giữa đường, vui sướng sau một trò chơi hay thắng một ván game nho nhỏ, được ngắm thiên nhiên rộng mở, hay đơn giản là mỗi ngày được sống và làm những điều mình thực sự yêu thích.",
+          "Những món đồ len nhỏ ở tiệm mình cũng được làm ra với mong ước trở thành một \"cái rung động\" như thế. Chưa từng có một đứa con tinh thần nào ở đây được dệt nên chỉ bằng đôi tay — đằng sau mỗi dáng hình xinh xắn là hàng giờ lặng lẽ chăm chút và một lời chúc lành gửi theo.",
+          "Giống như khi đứng trước một khung cảnh đẹp, mọi muộn phiền tự nhiên tan ra, tiệm tạo ra những điều nhỏ bé này để thắp lên một chút sắc màu tươi sáng trong không gian sống hằng ngày của bạn.",
+        ],
+        storyQuote: "Triệu điều nhỏ xíu nhưng đủ làm xiêu lòng — mong giữa những bộn bề ngoài kia, góc nhỏ của bạn luôn có một sự rung động dịu dàng và bình yên ở lại.",
+        storyThanks: "Cảm ơn quý khách đã dành thời gian ghé thăm góc nhỏ của tiệm 🍉🧶",
+        wrapBoxTitle: "Tùy chọn gói quà (có thể chọn cả 2):",
+        addToCart: "Thêm vào giỏ hàng",
+        cartTitle: "🛍️ Giỏ hàng & Chốt đơn",
+        cartEmpty: "Chưa có mẫu nào trong giỏ hàng. Chạm vào sản phẩm để thêm nhé!",
+        cartShipNote: "🚚 Bán kính dưới 6km: <strong>5.000đ – 10.000đ</strong> (Freeship đơn trên 100.000đ). Khu vực khác: <strong>15.000đ – 20.000đ</strong> qua SPX Express.",
+        cartTotalLabel: "Tổng tạm tính:",
+        checkoutFb: "Gửi đơn qua Messenger (Tự điền sẵn)",
+        checkoutZalo: "Copy đơn & Chốt qua Zalo (0352029682)",
+        freeLabel: "Miễn phí",
+        toastLogo: "Đã cập nhật logo mới cho tiệm!",
+        toastImg: "Đã cập nhật ảnh mẫu!",
+        toastAdded: "Đã thêm vào giỏ hàng!",
+        toastZalo: "Đã copy danh sách đơn — dán vào Zalo 0352029682 nhé!",
+        toastPhone: "Đã copy số Zalo: 0352029682",
+        orderGreeting: "Chào Tiệm Len Dưa Hấu (Hope Flower), mình muốn đặt:",
+        orderTotal: "Tổng tạm tính:",
+      },
+      en: {
+        shopName: "Hope Flower Crochet",
+        shopTagline: "Sending a little peace into every yarn stitch",
+        changeLogo: "Change logo",
+        cartBtn: "Cart",
+        heroPill: "🍉 Handmade stitch by stitch • Quiet peace",
+        heroQuote: "“A million tiny things can still steal your heart — may your little corner always keep a gentle, peaceful spark.”",
+        heroSub: "Every stitch is a quiet pause carrying a lasting blessing.",
+        openStory: "Read the shop's full story",
+        heroCta: "Browse pieces & prices ↓",
+        rulesTitle: "Ordering & Payment Terms",
+        rulesSub: "Every piece is handmade — please read before confirming your order.",
+        rules: [
+          '<strong>Payment:</strong> <strong>100%</strong> bank transfer before crafting &amp; shipping (no COD).',
+          '<strong>Turnaround:</strong> From <strong>1 day</strong> up to ~<strong>1 month</strong> depending on the design.',
+          '<strong>Confirmation:</strong> Photos/videos are shared before shipping; tracking code is sent after handover.',
+          '<strong>Shipping:</strong> Within 6km, <strong>free</strong> over 100,000 VND (under 100k: 5k–10k). Other areas: 15k–20k VND via SPX Express.',
+        ],
+        catalogTitle: "Crochet Catalog",
+        catalogSub: "Transparent pricing • Tap any piece to view angles, gift wrap options, and add to cart.",
+        cats: { all: "All (17)", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets" },
+        changePhoto: "Photo",
+        freeWrapTag: "Free Gift Wrap",
+        footerTitle: "Tiệm Len Dưa Hấu (Hope Flower)",
+        footerTag: "Sending a little peace into every yarn stitch",
+        footerDesc: "May our small handmade pieces bring calm joy and warmth — staying beside your desk or bag whenever you need to recharge.",
+        footerContact: "Contact & Orders:",
+        footerFb: "Order on Facebook",
+        copyPhone: "Copy #",
+        footerCopy: "© 2026 Tiệm Len Dưa Hấu (Hope Flower) • Every piece is crafted with heart",
+        storyTitle: "Our Story & Philosophy",
+        storySub: "A little note for gentle souls",
+        storyParas: [
+          "In a busy world, people often chase grand things and overlook quiet joys right beside them. Sometimes the simplest moments are the ones that keep our hearts alive.",
+          "Happiness can start with a tiny spark: a film scene that moves you, a song that stays in your head, a warm meal, or a calm afternoon.",
+          "Every crochet piece here is made slowly by hand — carrying hours of focus, care, and a quiet wish for the person who receives it.",
+          "Just like a peaceful view softens a heavy day, these small stitches are meant to brighten your everyday space.",
+        ],
+        storyQuote: "A million tiny things can still steal your heart — may your little corner always keep a gentle, peaceful spark.",
+        storyThanks: "Thank you for visiting our little corner 🍉🧶",
+        wrapBoxTitle: "Gift wrap options (you can pick both):",
+        addToCart: "Add to Cart",
+        cartTitle: "🛍️ Cart & Checkout",
+        cartEmpty: "Your cart is empty. Tap a piece to add it!",
+        cartShipNote: "🚚 Within 6km: <strong>5,000–10,000 VND</strong> (free over 100k). Other areas: <strong>15,000–20,000 VND</strong> via SPX Express.",
+        cartTotalLabel: "Subtotal:",
+        checkoutFb: "Send via Messenger (Pre-filled)",
+        checkoutZalo: "Copy Order & Chat on Zalo (0352029682)",
+        freeLabel: "Free",
+        toastLogo: "Shop logo updated!",
+        toastImg: "Product photo updated!",
+        toastAdded: "Added to cart!",
+        toastZalo: "Order copied — paste it into Zalo 0352029682!",
+        toastPhone: "Copied Zalo: 0352029682",
+        orderGreeting: "Hi Hope Flower Crochet, I'd like to order:",
+        orderTotal: "Subtotal:",
+      },
     };
 
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "vi" ? "en" : "vi";
-      render();
+    let currentLang = "vi", activeCategory = "all", cart = [], currentProduct = null, modalQty = 1, pendingUploadProductId = null, toastTimer = null;
+    const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "pointer-events-none");
+        toast.classList.remove("opacity-100");
+      }, 3600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(textarea);
+    }
+
+    function applyLogo(src) {
+      const headerImg = document.getElementById("header-logo-img");
+      const footerImg = document.getElementById("footer-logo-img");
+      const headerFallback = document.getElementById("header-logo-fallback");
+      const footerFallback = document.getElementById("footer-logo-fallback");
+      if (src && src.trim()) {
+        headerImg.src = footerImg.src = src;
+        headerImg.classList.remove("hidden"); footerImg.classList.remove("hidden");
+        headerFallback.classList.add("hidden"); footerFallback.classList.add("hidden");
+      } else {
+        headerImg.classList.add("hidden"); footerImg.classList.add("hidden");
+        headerFallback.classList.remove("hidden"); footerFallback.classList.remove("hidden");
+      }
+    }
+
+    function initLogo() {
+      let saved = "";
+      try { saved = localStorage.getItem(LOGO_STORAGE_KEY) || ""; } catch (_) {}
+      applyLogo(saved);
+    }
+
+    function getSavedProductImg(productId) {
+      try { return localStorage.getItem(PRODUCT_IMG_PREFIX + productId) || ""; } catch (_) { return ""; }
+    }
+
+    function saveProductImg(productId, dataUrl) {
+      try { localStorage.setItem(PRODUCT_IMG_PREFIX + productId, dataUrl); } catch (_) { showToast("Image too large to save locally."); }
+    }
+
+    function getProductCover(p) {
+      const saved = getSavedProductImg(p.id);
+      if (saved) return saved;
+      return p.images?.[0] || "";
+    }
+
+    function renderStaticUI() {
+      const t = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("shop-name").textContent = t.shopName;
+      document.getElementById("shop-tagline").textContent = t.shopTagline;
+      document.getElementById("change-logo-btn").textContent = t.changeLogo;
+      document.getElementById("cart-btn-label").textContent = t.cartBtn;
+      document.getElementById("hero-pill").textContent = t.heroPill;
+      document.getElementById("hero-quote").textContent = t.heroQuote;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("open-story-label").textContent = t.openStory;
+      document.getElementById("hero-cta-label").textContent = t.heroCta;
+      document.getElementById("rules-title").textContent = t.rulesTitle;
+      document.getElementById("rules-sub").textContent = t.rulesSub;
+      document.getElementById("rules-list").innerHTML = t.rules.map((html, idx) => `
+        <li class="bg-white rounded-2xl p-4 border border-watermelon/15 flex gap-3 items-start ${idx >= 2 ? "md:col-span-2" : ""}">
+          <span class="text-strawberry font-bold text-lg leading-none mt-0.5">${idx === 3 ? "🚚" : "•"}</span>
+          <div>${html}</div>
+        </li>`).join("");
+      document.getElementById("catalog-title").textContent = t.catalogTitle;
+      document.getElementById("catalog-sub").textContent = t.catalogSub;
+      document.getElementById("footer-title").textContent = t.footerTitle;
+      document.getElementById("footer-tag").textContent = t.footerTag;
+      document.getElementById("footer-desc").textContent = t.footerDesc;
+      document.getElementById("footer-contact-label").textContent = t.footerContact;
+      document.getElementById("footer-fb-label").textContent = t.footerFb;
+      document.getElementById("footer-copy-zalo-btn").textContent = t.copyPhone;
+      document.getElementById("footer-copy").textContent = t.footerCopy;
+      document.getElementById("story-modal-title").textContent = t.storyTitle;
+      document.getElementById("story-modal-sub").textContent = t.storySub;
+      document.getElementById("story-modal-body").innerHTML = `
+        ${t.storyParas.map((p) => `<p>${p}</p>`).join("")}
+        <p class="font-bold text-strawberry bg-strawberry-soft/60 p-4 rounded-2xl border border-strawberry/20">${t.storyQuote}</p>
+        <div class="mt-4 pt-4 border-t border-strawberry-soft/80 text-center bg-cream rounded-2xl p-4">
+          <p class="text-sm sm:text-base font-bold text-strawberry">${t.storyThanks}</p>
+        </div>`;
+      document.getElementById("wrap-box-title").textContent = t.wrapBoxTitle;
+      document.getElementById("addon-normal-label").textContent = ADDONS[0].label[currentLang];
+      document.getElementById("addon-birthday-label").textContent = ADDONS[1].label[currentLang];
+      document.getElementById("modal-add-cart-btn").textContent = t.addToCart;
+      document.getElementById("cart-modal-title").innerHTML = t.cartTitle;
+      document.getElementById("cart-ship-note").innerHTML = t.cartShipNote;
+      document.getElementById("cart-total-label").textContent = t.cartTotalLabel;
+      document.getElementById("checkout-fb-btn").textContent = t.checkoutFb;
+      document.getElementById("checkout-zalo-btn").textContent = t.checkoutZalo;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === currentLang;
+        btn.classList.toggle("bg-strawberry", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-cocoa-light", !active);
+      });
+    }
+
+    function renderCategoryTabs() {
+      const t = UI[currentLang];
+      const wrap = document.getElementById("category-tabs");
+      wrap.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `<button type="button" data-cat="${cat}" class="shrink-0 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border transition-all cursor-pointer ${active ? "bg-strawberry text-white border-strawberry shadow-sm" : "bg-white text-cocoa-light border-strawberry-soft hover:border-strawberry"}">${t.cats[cat]}</button>`;
+      }).join("");
+      wrap.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderCategoryTabs();
+        renderProducts();
+      }));
+    }
+
+    function renderProducts() {
+      const t = UI[currentLang];
+      const grid = document.getElementById("product-grid");
+      const items = activeCategory === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeCategory);
+      grid.innerHTML = items.map((p) => {
+        const cover = getProductCover(p);
+        return `
+          <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
+            <div class="relative aspect-square bg-strawberry-soft/45 flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
+              ${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}
+              <img src="${cover}" alt="${p.name[currentLang]}" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden text-5xl select-none">${p.emoji}</span>
+              <button type="button" data-upload-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-white/95 hover:bg-watermelon hover:text-white text-cocoa text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm cursor-pointer">${t.changePhoto}</button>
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col gap-1.5">
+              <span class="text-[11px] font-bold text-watermelon">${t.cats[p.category]}</span>
+              <h4 class="font-bold text-sm text-cocoa leading-snug cursor-pointer" data-open-product="${p.id}">${p.name[currentLang]}</h4>
+              <p class="text-sm font-bold text-strawberry mt-auto pt-1">${formatVND(p.price)}</p>
+            </div>
+          </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
+      grid.querySelectorAll("[data-upload-product]").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        pendingUploadProductId = btn.dataset.uploadProduct;
+        document.getElementById("product-file-input").click();
+      }));
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const t = UI[currentLang];
+      currentProduct = p;
+      modalQty = 1;
+      document.getElementById("modal-qty").textContent = "1";
+      document.getElementById("modal-product-category").textContent = t.cats[p.category];
+      document.getElementById("modal-product-name").textContent = p.name[currentLang];
+      document.getElementById("modal-product-price").textContent = formatVND(p.price);
+      document.getElementById("modal-product-desc").textContent = p.desc[currentLang];
+      document.getElementById("addon-normal").checked = false;
+      document.getElementById("addon-birthday").checked = false;
+      const wrapPriceTxt = p.freeWrap ? t.freeLabel : "+20.000đ";
+      document.getElementById("addon-normal-price").textContent = wrapPriceTxt;
+      document.getElementById("addon-birthday-price").textContent = wrapPriceTxt;
+
+      const mainImg = document.getElementById("modal-product-img");
+      const ph = document.getElementById("modal-product-placeholder");
+      const thumbs = document.getElementById("modal-thumbs");
+      const gallery = [...(getSavedProductImg(p.id) ? [getSavedProductImg(p.id)] : []), ...(p.images || [])];
+
+      if (gallery.length) {
+        mainImg.src = gallery[0];
+        mainImg.classList.remove("hidden");
+        ph.classList.add("hidden");
+        thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb="${src}" alt="" />`).join("");
+        thumbs.classList.remove("hidden");
+        thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => {
+          mainImg.src = img.dataset.thumb;
+          thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("border-strawberry", "opacity-100"));
+          img.classList.add("border-strawberry", "opacity-100");
+        }));
+      } else {
+        mainImg.classList.add("hidden");
+        ph.textContent = p.emoji;
+        ph.classList.remove("hidden");
+        thumbs.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("product-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+
+    function calcCartTotal() {
+      return cart.reduce((sum, item) => {
+        const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
+        return sum + (item.price + addonSum) * item.qty;
+      }, 0);
+    }
+
+    function buildOrderSummary() {
+      const t = UI[currentLang];
+      if (!cart.length) return t.cartEmpty;
+      const lines = cart.map((item, i) => {
+        const addonLabels = item.addons.map((id) => ADDONS.find((x) => x.id === id)?.label[currentLang]).filter(Boolean);
+        const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
+        return `${i + 1}. ${item.name[currentLang]} x${item.qty}${addonLabels.length ? ` (${addonLabels.join(" + ")}${item.freeWrap ? ` - ${t.freeLabel}` : ""})` : ""} — ${formatVND((item.price + addonSum) * item.qty)}`;
+      });
+      return `${t.orderGreeting}\n${lines.join("\n")}\n${t.orderTotal} ${formatVND(calcCartTotal())}`;
+    }
+
+    function renderCart() {
+      const t = UI[currentLang];
+      document.getElementById("cart-badge").textContent = String(cart.reduce((s, x) => s + x.qty, 0));
+      const list = document.getElementById("cart-items-list");
+      if (!cart.length) {
+        list.innerHTML = `<div class="text-center text-sm text-cocoa-light py-10">${t.cartEmpty}</div>`;
+      } else {
+        list.innerHTML = cart.map((item, idx) => {
+          const addonLabels = item.addons.map((id) => ADDONS.find((x) => x.id === id)?.label[currentLang]).filter(Boolean);
+          const addonSum = item.freeWrap ? 0 : item.addons.reduce((a, id) => a + (ADDONS.find((x) => x.id === id)?.price || 0), 0);
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3">
+              <div class="text-sm space-y-1">
+                <p class="font-bold text-cocoa">${item.name[currentLang]} <span class="text-strawberry">x${item.qty}</span></p>
+                ${addonLabels.length ? `<p class="text-xs text-watermelon font-semibold">+ ${addonLabels.join(", ")} ${item.freeWrap ? `(${t.freeLabel})` : ""}</p>` : ""}
+                <p class="text-xs font-bold text-cocoa-light">${formatVND((item.price + addonSum) * item.qty)}</p>
+              </div>
+              <button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button>
+            </div>`;
+        }).join("");
+        list.querySelectorAll("[data-remove-cart]").forEach((btn) => btn.addEventListener("click", () => {
+          cart.splice(Number(btn.dataset.removeCart), 1);
+          renderCart();
+        }));
+      }
+      document.getElementById("cart-total-price").textContent = formatVND(calcCartTotal());
+      const summary = buildOrderSummary();
+      document.getElementById("checkout-fb-btn").href = `https://m.me/${FB_USER}?text=${encodeURIComponent(summary)}`;
+      document.getElementById("checkout-zalo-btn").href = `https://zalo.me/${ZALO_PHONE}`;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => {
+      currentLang = btn.dataset.lang;
+      renderStaticUI();
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+      if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) {
+        openProductModal(currentProduct.id);
+      }
+    }));
+
+    document.getElementById("change-logo-btn").addEventListener("click", () => document.getElementById("logo-file-input").click());
+    document.getElementById("logo-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        try { localStorage.setItem(LOGO_STORAGE_KEY, dataUrl); } catch (_) {}
+        applyLogo(dataUrl);
+        showToast(UI[currentLang].toastLogo);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
     });
 
-    render();
+    document.getElementById("product-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !pendingUploadProductId) return;
+      const targetId = pendingUploadProductId;
+      const reader = new FileReader();
+      reader.onload = () => {
+        saveProductImg(targetId, String(reader.result || ""));
+        renderProducts();
+        if (currentProduct?.id === targetId) openProductModal(targetId);
+        showToast(UI[currentLang].toastImg);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+      pendingUploadProductId = null;
+    });
+
+    document.getElementById("open-story-btn").addEventListener("click", () => {
+      const m = document.getElementById("story-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    });
+    document.getElementById("close-story-btn").addEventListener("click", () => {
+      const m = document.getElementById("story-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    });
+    document.getElementById("story-modal").addEventListener("click", (e) => { if (e.target.id === "story-modal") e.currentTarget.classList.add("hidden"), e.currentTarget.classList.remove("flex"); });
+
+    document.getElementById("close-product-btn").addEventListener("click", closeProductModal);
+    document.getElementById("product-modal").addEventListener("click", (e) => { if (e.target.id === "product-modal") closeProductModal(); });
+    document.getElementById("modal-qty-minus").addEventListener("click", () => { modalQty = Math.max(1, modalQty - 1); document.getElementById("modal-qty").textContent = String(modalQty); });
+    document.getElementById("modal-qty-plus").addEventListener("click", () => { modalQty += 1; document.getElementById("modal-qty").textContent = String(modalQty); });
+
+    document.getElementById("modal-add-cart-btn").addEventListener("click", () => {
+      if (!currentProduct) return;
+      const addons = [];
+      if (document.getElementById("addon-normal").checked) addons.push("normal");
+      if (document.getElementById("addon-birthday").checked) addons.push("birthday");
+      cart.push({ id: currentProduct.id, name: currentProduct.name, price: currentProduct.price, freeWrap: currentProduct.freeWrap, qty: modalQty, addons });
+      renderCart();
+      closeProductModal();
+      const cm = document.getElementById("cart-modal");
+      cm.classList.remove("hidden"); cm.classList.add("flex");
+      showToast(UI[currentLang].toastAdded);
+    });
+
+    document.getElementById("open-cart-btn").addEventListener("click", () => {
+      renderCart();
+      const cm = document.getElementById("cart-modal");
+      cm.classList.remove("hidden"); cm.classList.add("flex");
+    });
+    document.getElementById("close-cart-btn").addEventListener("click", () => {
+      const cm = document.getElementById("cart-modal");
+      cm.classList.add("hidden"); cm.classList.remove("flex");
+    });
+    document.getElementById("cart-modal").addEventListener("click", (e) => { if (e.target.id === "cart-modal") e.currentTarget.classList.add("hidden"), e.currentTarget.classList.remove("flex"); });
+
+    document.getElementById("checkout-zalo-btn").addEventListener("click", () => {
+      copyText(buildOrderSummary());
+      showToast(UI[currentLang].toastZalo);
+    });
+    document.getElementById("footer-copy-zalo-btn").addEventListener("click", () => {
+      copyText(ZALO_PHONE);
+      showToast(UI[currentLang].toastPhone);
+    });
+
+    initLogo();
+    renderStaticUI();
+    renderCategoryTabs();
+    renderProducts();
+    renderCart();
   </script>
 </body>
 </html>
