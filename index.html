@@ -54,6 +54,14 @@
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    #hero-headline {
+      text-wrap: balance;
+    }
+    #hero-sub,
+    #product-grid h4,
+    #featured-grid p {
+      text-wrap: pretty;
+    }
   </style>
 </head>
 <body class="bg-cream bg-dots text-cocoa min-h-screen flex flex-col">
@@ -124,7 +132,7 @@
             </h2>
 
             <p id="hero-sub" class="text-sm text-cocoa-light leading-relaxed">
-              Giá công khai từ vài chục nghìn • Có gói quà dịp thường và dịp sinh nhật • Gửi ảnh và video kiểm tra trước khi giao.
+              Giá công khai từ vài chục nghìn • Có gói quà dịp thường và dịp sinh nhật • Gửi ảnh và video kiểm tra <span class="whitespace-nowrap">trước khi giao.</span>
             </p>
 
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-0.5 text-[11px] font-semibold text-cocoa">
@@ -483,7 +491,7 @@
         cartBtn: "Giỏ hàng",
         heroPill: "🍉 Móc tay từng mũi • Đủ mẫu bạn thích",
         heroHeadline: "Góc len nhỏ xinh để tặng người thương — hoặc tự thưởng cho mình.",
-        heroSub: "Giá công khai từ vài chục nghìn • Có gói quà dịp thường và dịp sinh nhật • Gửi ảnh và video kiểm tra trước khi giao.",
+        heroSub: 'Giá công khai từ vài chục nghìn • Có gói quà dịp thường và dịp sinh nhật • Gửi ảnh và video kiểm tra <span class="whitespace-nowrap">trước khi giao.</span>',
         chipReady: "✓ Sẵn mẫu trên web",
         chipCustom: "✓ Nhận đặt theo yêu cầu",
         chipShip: "✓ Freeship <6km từ 100k",
@@ -564,7 +572,7 @@
         cartBtn: "Cart",
         heroPill: "🍉 Hand-crocheted stitch by stitch • Every design you love",
         heroHeadline: "Tiny yarn companions to gift someone — or keep for yourself.",
-        heroSub: "Prices from tens of thousands VND • Everyday & birthday gift wrapping available • Photo and video check before shipping.",
+        heroSub: 'Prices from tens of thousands VND • Everyday & birthday gift wrapping available • Photo and video check <span class="whitespace-nowrap">before shipping.</span>',
         chipReady: "✓ Ready on site",
         chipCustom: "✓ Custom orders",
         chipShip: "✓ Free <6km from 100k",
@@ -785,7 +793,7 @@
             <span class="hidden text-3xl">${p.emoji}</span>
           </div>
           <div class="px-0.5">
-            <p class="text-[11px] font-bold text-cocoa truncate group-hover:text-strawberry">${p.name[currentLang]}</p>
+            <p class="text-[11px] font-bold text-cocoa line-clamp-2 leading-snug group-hover:text-strawberry">${p.name[currentLang]}</p>
             <p class="text-[11px] font-bold text-watermelon">${formatVND(p.price)}</p>
           </div>
         </button>`).join("");
@@ -800,7 +808,7 @@
       document.getElementById("cart-btn-label").textContent = t.cartBtn;
       document.getElementById("hero-pill").textContent = t.heroPill;
       document.getElementById("hero-headline").textContent = t.heroHeadline;
-      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-sub").innerHTML = t.heroSub;
       document.getElementById("chip-ready").textContent = t.chipReady;
       document.getElementById("chip-custom").textContent = t.chipCustom;
       document.getElementById("chip-ship").textContent = t.chipShip;
