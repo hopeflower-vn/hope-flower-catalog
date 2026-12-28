@@ -384,6 +384,26 @@
       </div>
       <div id="cart-items-list" class="p-4 overflow-y-auto overscroll-contain flex-1 space-y-3"></div>
       <div class="p-4 bg-white border-t border-strawberry-soft space-y-3">
+        <div id="cart-bundle-box" class="hidden bg-cream border border-strawberry-soft rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-cocoa cursor-pointer">
+              <input id="bundle-wrap-checkbox" type="checkbox" class="w-4 h-4 accent-strawberry rounded" />
+              <span id="bundle-wrap-label"></span>
+            </label>
+            <span class="text-xs font-bold text-strawberry shrink-0">20.000đ / phần</span>
+          </div>
+          <div id="bundle-wrap-controls" class="hidden flex flex-wrap items-center justify-between gap-2 pt-1">
+            <select id="bundle-wrap-type" class="text-xs font-bold bg-white text-cocoa border border-strawberry-soft rounded-full px-3 py-1.5 focus:outline-none focus:border-strawberry cursor-pointer">
+              <option value="normal">Gói quà dịp thường</option>
+              <option value="birthday">Gói quà dịp sinh nhật</option>
+            </select>
+            <div class="flex items-center gap-2 bg-white border border-strawberry-soft rounded-full px-2 py-0.5">
+              <button id="bundle-wrap-minus" type="button" class="w-5 h-5 rounded-full bg-cream font-bold text-xs cursor-pointer">−</button>
+              <span id="bundle-wrap-qty" class="text-xs font-bold w-4 text-center">1</span>
+              <button id="bundle-wrap-plus" type="button" class="w-5 h-5 rounded-full bg-cream font-bold text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
         <div id="cart-ship-note" class="text-xs text-cocoa bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3 leading-relaxed"></div>
         <div class="flex items-center justify-between text-base">
           <span id="cart-total-label" class="font-semibold text-cocoa-light">Tổng tạm tính:</span>
@@ -404,6 +424,7 @@
   <script>
     const FB_USER = "hope.flower.800803";
     const ZALO_PHONE = "0352029682";
+    const BUNDLE_WRAP_PRICE = 20000;
     const CATEGORIES = ["all", "keychain", "doll", "plush", "set", "custom"];
     const FEATURED_IDS = ["set-special-7days-cuc-bong-dang-iu", "tho-bong-tai-dai-khan-hong", "chu-tieu-toa-dai-sen", "sailor-moon-small-doll"];
 
@@ -488,9 +509,11 @@
         addToCart: "Thêm vào giỏ hàng",
         cartTitle: "🛍️ Giỏ hàng & Chốt đơn",
         cartEmpty: "Chưa có mẫu nào trong giỏ hàng. Chạm vào sản phẩm để thêm nhé!",
+        bundleWrapLabel: "Gộp chung 1 hộp quà cho nhiều món",
+        bundleWrapLine: "Gộp chung hộp quà",
         cartShipNote: "🚚 Bán kính dưới 6km: <strong>5.000đ – 10.000đ</strong> (Freeship đơn trên 100.000đ). Khu vực khác: <strong>15.000đ – 20.000đ</strong> qua SPX Express.",
         cartTotalLabel: "Tổng tạm tính:",
-        cartWrapNote: "Tạm tính hiện chỉ gồm giá sản phẩm; chưa bao gồm phí gói quà (10.000đ hoặc 20.000đ tùy mẫu) và phí ship (tiệm sẽ báo khi chốt).",
+        cartWrapNote: "Tạm tính hiện chỉ gồm giá sản phẩm (và hộp quà gộp 20.000đ/phần nếu có); gói quà riêng từng món (10.000đ hoặc 20.000đ tùy mẫu) và phí ship sẽ được tiệm báo khi chốt.",
         checkoutFb: "Gửi đơn qua Messenger (Tự điền sẵn)",
         checkoutZalo: "Copy đơn & Chốt qua Zalo (0352029682)",
         freeLabel: "Miễn phí",
@@ -499,8 +522,9 @@
         toastZalo: "Đã copy danh sách đơn — dán vào Zalo 0352029682 nhé!",
         toastPhone: "Đã copy số Zalo: 0352029682",
         orderGreeting: "Chào Tiệm Len Dưa Hấu (Hope Flower), mình muốn đặt:",
-        orderTotal: "Tổng tạm tính (chưa gồm gói quà & ship):",
-        orderWrapNote: "Ghi chú: Chưa bao gồm phí gói quà (10.000đ hoặc 20.000đ tùy mẫu) và phí ship; tiệm sẽ báo đúng mức khi chốt đơn.",
+        orderBundleWrap: "Gói quà gộp chung",
+        orderTotal: "Tổng tạm tính (chưa gồm gói quà riêng & ship):",
+        orderWrapNote: "Ghi chú: Gộp chung 1 hộp auto 20.000đ/phần; gói quà riêng từng món (10.000đ hoặc 20.000đ tùy mẫu) và phí ship sẽ báo khi chốt.",
       },
       en: {
         shopName: "Hope Flower Crochet",
@@ -577,9 +601,11 @@
         addToCart: "Add to Cart",
         cartTitle: "🛍️ Cart & Checkout",
         cartEmpty: "Your cart is empty. Tap a piece to add it!",
+        bundleWrapLabel: "Combine items into 1 shared gift box",
+        bundleWrapLine: "Shared gift box",
         cartShipNote: "🚚 Within 6km: <strong>5,000–10,000 VND</strong> (free over 100k). Other areas: <strong>15,000–20,000 VND</strong> via SPX Express.",
         cartTotalLabel: "Subtotal:",
-        cartWrapNote: "Subtotal includes item prices only; excludes gift wrap (10,000 or 20,000 VND depending on the item) and shipping (confirmed in chat).",
+        cartWrapNote: "Subtotal includes item prices (and 20,000 VND/box shared wrap if selected); individual gift wrap (10k or 20k VND) and shipping are confirmed in chat.",
         checkoutFb: "Send via Messenger (Pre-filled)",
         checkoutZalo: "Copy Order & Chat on Zalo (0352029682)",
         freeLabel: "Free",
@@ -588,13 +614,15 @@
         toastZalo: "Order copied — paste it into Zalo 0352029682!",
         toastPhone: "Copied Zalo: 0352029682",
         orderGreeting: "Hi Hope Flower Crochet, I'd like to order:",
-        orderTotal: "Subtotal (excl. gift wrap & shipping):",
-        orderWrapNote: "Note: Excludes gift wrap (10,000 or 20,000 VND depending on the item) and shipping; confirmed in chat.",
+        orderBundleWrap: "Shared gift box",
+        orderTotal: "Subtotal (excl. individual wrap & shipping):",
+        orderWrapNote: "Note: Shared gift box is 20,000 VND/box; individual gift wrap (10k or 20k VND) and shipping are confirmed in chat.",
       },
     };
 
     let currentLang = "vi", activeCategory = "all", sortOrder = "default", cart = [], currentProduct = null, modalQty = 1, toastTimer = null;
     let wrapNormalQty = 0, wrapBirthdayQty = 0;
+    let bundleWrapEnabled = false, bundleWrapType = "normal", bundleWrapQty = 1;
     let modalGallery = [], modalActiveIdx = 0;
     let lbImages = [], lbIndex = 0, lbTitle = "", lbZoom = 1, lbPanX = 0, lbPanY = 0, lbDragStart = null, lbLastTap = 0;
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
@@ -693,6 +721,19 @@
       sel.value = sortOrder;
     }
 
+    function syncBundleWrapLabels() {
+      const t = UI[currentLang];
+      document.getElementById("bundle-wrap-label").textContent = t.bundleWrapLabel;
+      const sel = document.getElementById("bundle-wrap-type");
+      sel.options[0].textContent = ADDONS[0].label[currentLang];
+      sel.options[1].textContent = ADDONS[1].label[currentLang];
+      sel.value = bundleWrapType;
+      document.getElementById("bundle-wrap-checkbox").checked = bundleWrapEnabled;
+      document.getElementById("bundle-wrap-controls").classList.toggle("hidden", !bundleWrapEnabled);
+      document.getElementById("bundle-wrap-controls").classList.toggle("flex", bundleWrapEnabled);
+      document.getElementById("bundle-wrap-qty").textContent = String(bundleWrapQty);
+    }
+
     function renderStaticUI() {
       const t = UI[currentLang];
       document.documentElement.lang = currentLang;
@@ -719,6 +760,7 @@
       document.getElementById("wrap-box-title").textContent = t.wrapBoxTitle; document.getElementById("wrap-clear-btn").textContent = t.wrapClear; document.getElementById("wrap-price-note").textContent = t.wrapPriceNote;
       document.getElementById("addon-normal-label").textContent = ADDONS[0].label[currentLang]; document.getElementById("addon-birthday-label").textContent = ADDONS[1].label[currentLang];
       document.getElementById("modal-add-cart-btn").textContent = t.addToCart; document.getElementById("cart-modal-title").innerHTML = t.cartTitle; document.getElementById("cart-ship-note").innerHTML = t.cartShipNote;
+      syncBundleWrapLabels();
       document.getElementById("cart-total-label").textContent = t.cartTotalLabel; document.getElementById("cart-wrap-note").textContent = t.cartWrapNote; document.getElementById("checkout-fb-btn").textContent = t.checkoutFb; document.getElementById("checkout-zalo-btn").textContent = t.checkoutZalo;
       document.querySelectorAll(".lang-btn").forEach((btn) => { const active = btn.dataset.lang === currentLang; btn.classList.toggle("bg-strawberry", active); btn.classList.toggle("text-white", active); btn.classList.toggle("text-cocoa-light", !active); });
     }
@@ -802,17 +844,45 @@
     function closeCustomModal() { const m = document.getElementById("custom-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
     function buildCustomText() { const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)", color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)"; return `Yêu cầu đặt làm theo yêu cầu (Hope Flower):\n- Ý tưởng: ${idea}\n- Màu/len: ${color}\n- Giá & thời gian: Tùy mẫu (nhờ tiệm báo thêm)`; }
     function formatItemWrap(item) { const t = UI[currentLang], parts = []; if (item.wrapNormalQty > 0) parts.push(`${ADDONS[0].label[currentLang]} x${item.wrapNormalQty}`); if (item.wrapBirthdayQty > 0) parts.push(`${ADDONS[1].label[currentLang]} x${item.wrapBirthdayQty}`); return parts.length ? `${parts.join(" + ")} (${item.freeWrap ? t.freeLabel : t.wrapConfirmShort})` : ""; }
-    function calcCartTotal() { return cart.reduce((sum, item) => item.isCustom ? sum : sum + item.price * item.qty, 0); }
-    function buildOrderSummary() { const t = UI[currentLang]; if (!cart.length) return t.cartEmpty; const lines = cart.map((item, i) => item.isCustom ? `${i + 1}. [Custom] ${item.customSummary} — ${t.customPriceQuote}` : `${i + 1}. ${item.name[currentLang]} x${item.qty}${formatItemWrap(item) ? ` [${formatItemWrap(item)}]` : ""} — ${formatVND(item.price * item.qty)}`); return `${t.orderGreeting}\n${lines.join("\n")}\n${t.orderTotal} ${formatVND(calcCartTotal())}\n${t.orderWrapNote}`; }
+    function getTotalCartQty() { return cart.reduce((s, x) => s + x.qty, 0); }
+    function getBundleWrapTotal() { return bundleWrapEnabled && getTotalCartQty() >= 2 ? bundleWrapQty * BUNDLE_WRAP_PRICE : 0; }
+    function calcCartTotal() {
+      const itemsTotal = cart.reduce((sum, item) => item.isCustom ? sum : sum + item.price * item.qty, 0);
+      return itemsTotal + getBundleWrapTotal();
+    }
+    function getBundleWrapLabelText() {
+      const t = UI[currentLang];
+      const typeLabel = bundleWrapType === "birthday" ? ADDONS[1].label[currentLang] : ADDONS[0].label[currentLang];
+      return `${t.bundleWrapLine} (${typeLabel}) x${bundleWrapQty}`;
+    }
+    function buildOrderSummary() {
+      const t = UI[currentLang]; if (!cart.length) return t.cartEmpty;
+      const lines = cart.map((item, i) => item.isCustom ? `${i + 1}. [Custom] ${item.customSummary} — ${t.customPriceQuote}` : `${i + 1}. ${item.name[currentLang]} x${item.qty}${formatItemWrap(item) ? ` [${formatItemWrap(item)}]` : ""} — ${formatVND(item.price * item.qty)}`);
+      if (getBundleWrapTotal() > 0) lines.push(`+ ${getBundleWrapLabelText()} — ${formatVND(getBundleWrapTotal())}`);
+      return `${t.orderGreeting}\n${lines.join("\n")}\n${t.orderTotal} ${formatVND(calcCartTotal())}\n${t.orderWrapNote}`;
+    }
 
     function renderCart() {
-      const t = UI[currentLang]; document.getElementById("cart-badge").textContent = String(cart.reduce((s, x) => s + x.qty, 0)); const list = document.getElementById("cart-items-list");
+      const t = UI[currentLang];
+      const totalQty = getTotalCartQty();
+      document.getElementById("cart-badge").textContent = String(totalQty);
+      const bundleBox = document.getElementById("cart-bundle-box");
+      const canBundle = totalQty >= 2;
+      bundleBox.classList.toggle("hidden", !canBundle);
+      if (!canBundle) { bundleWrapEnabled = false; bundleWrapQty = 1; }
+      syncBundleWrapLabels();
+
+      const list = document.getElementById("cart-items-list");
       if (!cart.length) { list.innerHTML = `<div class="text-center text-sm text-cocoa-light py-10">${t.cartEmpty}</div>`; }
       else {
-        list.innerHTML = cart.map((item, idx) => item.isCustom
+        const itemHtml = cart.map((item, idx) => item.isCustom
           ? `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">✨ ${t.cats.custom}</p><p class="text-xs text-cocoa-light whitespace-pre-line">${item.customSummary}</p><p class="text-xs font-bold text-watermelon">${t.customPriceQuote}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`
           : `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">${item.name[currentLang]} <span class="text-strawberry">x${item.qty}</span></p>${formatItemWrap(item) ? `<p class="text-xs text-watermelon font-semibold">+ ${formatItemWrap(item)}</p>` : ""}<p class="text-xs font-bold text-cocoa-light">${formatVND(item.price * item.qty)}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`
         ).join("");
+        const bundleHtml = getBundleWrapTotal() > 0
+          ? `<div class="bg-watermelon-soft/70 rounded-2xl p-3 border border-watermelon/30 flex items-center justify-between gap-3 text-xs sm:text-sm"><span class="font-bold text-cocoa">🎁 ${getBundleWrapLabelText()}</span><span class="font-bold text-strawberry shrink-0">${formatVND(getBundleWrapTotal())}</span></div>`
+          : "";
+        list.innerHTML = itemHtml + bundleHtml;
         list.querySelectorAll("[data-remove-cart]").forEach((btn) => btn.addEventListener("click", () => { cart.splice(Number(btn.dataset.removeCart), 1); renderCart(); }));
       }
       document.getElementById("cart-total-price").textContent = formatVND(calcCartTotal());
@@ -847,6 +917,10 @@
     document.getElementById("wrap-normal-plus").addEventListener("click", () => { if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg); wrapNormalQty += 1; syncWrapUI(); });
     document.getElementById("wrap-birthday-minus").addEventListener("click", () => { wrapBirthdayQty = Math.max(0, wrapBirthdayQty - 1); syncWrapUI(); });
     document.getElementById("wrap-birthday-plus").addEventListener("click", () => { if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg); wrapBirthdayQty += 1; syncWrapUI(); });
+    document.getElementById("bundle-wrap-checkbox").addEventListener("change", (e) => { bundleWrapEnabled = e.target.checked; if (bundleWrapEnabled && bundleWrapQty < 1) bundleWrapQty = 1; renderCart(); });
+    document.getElementById("bundle-wrap-type").addEventListener("change", (e) => { bundleWrapType = e.target.value; renderCart(); });
+    document.getElementById("bundle-wrap-minus").addEventListener("click", () => { bundleWrapQty = Math.max(1, bundleWrapQty - 1); renderCart(); });
+    document.getElementById("bundle-wrap-plus").addEventListener("click", () => { bundleWrapQty = Math.min(20, bundleWrapQty + 1); renderCart(); });
     document.getElementById("modal-qty-minus").addEventListener("click", () => { const inp = document.getElementById("modal-qty-input"); inp.value = String(Math.max(1, (Number(inp.value) || 1) - 1)); syncWrapUI(); });
     document.getElementById("modal-qty-plus").addEventListener("click", () => { const inp = document.getElementById("modal-qty-input"); inp.value = String(Math.min(99, (Number(inp.value) || 1) + 1)); syncWrapUI(); });
     document.getElementById("modal-qty-input").addEventListener("change", syncWrapUI);
