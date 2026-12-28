@@ -258,9 +258,11 @@
 
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[86dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
-      <div class="relative bg-cream flex items-center justify-center overflow-hidden shrink-0 border-b border-strawberry-soft">
-        <img id="modal-product-img" alt="Product" class="w-full max-h-[46vh] object-contain hidden cursor-zoom-in" title="Chạm để xem full & phóng to" />
+      <div id="modal-hero-box" class="relative bg-cream flex items-center justify-center overflow-hidden shrink-0 border-b border-strawberry-soft touch-pan-y select-none">
+        <img id="modal-product-img" alt="Product" class="w-full max-h-[46vh] object-contain hidden cursor-grab active:cursor-grabbing" title="Vuốt/kéo để đổi ảnh • Chạm để xem full & phóng to" draggable="false" />
         <span id="modal-product-placeholder" class="text-7xl py-10 select-none">🐰</span>
+        <button id="modal-prev-btn" type="button" class="hidden sm:flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-strawberry text-cocoa hover:text-white border border-strawberry-soft shadow-md text-xl font-bold transition-colors cursor-pointer" aria-label="Previous image">‹</button>
+        <button id="modal-next-btn" type="button" class="hidden sm:flex items-center justify-center absolute right-14 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-strawberry text-cocoa hover:text-white border border-strawberry-soft shadow-md text-xl font-bold transition-colors cursor-pointer" aria-label="Next image">›</button>
         <button id="modal-zoom-open-btn" type="button" class="absolute bottom-3 left-3 bg-[#d9535c] hover:bg-[#c2414a] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md transition-colors cursor-pointer">🔍 Xem full / Zoom</button>
         <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#d9535c] hover:bg-[#c2414a] text-white font-bold shadow-md transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
@@ -581,6 +583,7 @@
 
     let currentLang = "vi", activeCategory = "all", sortOrder = "default", cart = [], currentProduct = null, modalQty = 1, toastTimer = null;
     let wrapNormalQty = 0, wrapBirthdayQty = 0;
+    let modalGallery = [], modalActiveIdx = 0;
     let lbImages = [], lbIndex = 0, lbTitle = "", lbZoom = 1, lbPanX = 0, lbPanY = 0, lbDragStart = null, lbLastTap = 0;
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
 
@@ -733,6 +736,28 @@
       grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); shareProduct(btn.dataset.shareProduct); }));
     }
 
+    function setModalImage(idx) {
+      if (!currentProduct || !modalGallery.length) return;
+      modalActiveIdx = (idx + modalGallery.length) % modalGallery.length;
+      const mainImg = document.getElementById("modal-product-img");
+      const thumbs = document.getElementById("modal-thumbs");
+      mainImg.src = modalGallery[modalActiveIdx];
+      thumbs.querySelectorAll("img").forEach((img, i) => {
+        const active = i === modalActiveIdx;
+        img.classList.toggle("border-strawberry", active);
+        img.classList.toggle("opacity-100", active);
+        img.classList.toggle("border-transparent", !active);
+        img.classList.toggle("opacity-70", !active);
+      });
+      mainImg.onclick = () => openLightbox(modalGallery, modalActiveIdx, currentProduct.name[currentLang]);
+      document.getElementById("modal-zoom-open-btn").onclick = () => openLightbox(modalGallery, modalActiveIdx, currentProduct.name[currentLang]);
+    }
+
+    function stepModalImage(delta) {
+      if (modalGallery.length <= 1) return;
+      setModalImage(modalActiveIdx + delta);
+    }
+
     function openProductModal(id) {
       const p = PRODUCTS.find((x) => x.id === id); if (!p) return; const t = UI[currentLang];
       currentProduct = p; modalQty = 1; wrapNormalQty = 0; wrapBirthdayQty = 0; document.getElementById("modal-qty-input").value = "1";
@@ -741,13 +766,22 @@
       document.getElementById("modal-product-price").textContent = formatVND(p.price); document.getElementById("modal-product-desc").textContent = p.desc[currentLang];
       const wrapPriceTxt = p.freeWrap ? t.freeLabel : "+20.000đ"; document.getElementById("addon-normal-price").textContent = wrapPriceTxt; document.getElementById("addon-birthday-price").textContent = wrapPriceTxt;
       syncWrapUI();
-      const mainImg = document.getElementById("modal-product-img"), ph = document.getElementById("modal-product-placeholder"), thumbs = document.getElementById("modal-thumbs"), gallery = p.images || [];
-      if (gallery.length) {
-        let activeIdx = 0; mainImg.src = gallery[0]; mainImg.classList.remove("hidden"); ph.classList.add("hidden");
-        thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb-idx="${i}" alt="" />`).join(""); thumbs.classList.remove("hidden");
-        thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => { activeIdx = Number(img.dataset.thumbIdx); mainImg.src = gallery[activeIdx]; thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("border-strawberry", "opacity-100")); img.classList.add("border-strawberry", "opacity-100"); }));
-        mainImg.onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]); document.getElementById("modal-zoom-open-btn").onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
-      } else { mainImg.classList.add("hidden"); ph.textContent = p.emoji; ph.classList.remove("hidden"); thumbs.classList.add("hidden"); }
+      const mainImg = document.getElementById("modal-product-img"), ph = document.getElementById("modal-product-placeholder"), thumbs = document.getElementById("modal-thumbs");
+      const prevBtn = document.getElementById("modal-prev-btn"), nextBtn = document.getElementById("modal-next-btn");
+      modalGallery = p.images || [];
+      modalActiveIdx = 0;
+      if (modalGallery.length) {
+        mainImg.classList.remove("hidden"); ph.classList.add("hidden");
+        thumbs.innerHTML = modalGallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb-idx="${i}" alt="" />`).join(""); thumbs.classList.remove("hidden");
+        thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => setModalImage(Number(img.dataset.thumbIdx))));
+        const hasMulti = modalGallery.length > 1;
+        prevBtn.classList.toggle("sm:flex", hasMulti);
+        nextBtn.classList.toggle("sm:flex", hasMulti);
+        setModalImage(0);
+      } else {
+        mainImg.classList.add("hidden"); ph.textContent = p.emoji; ph.classList.remove("hidden"); thumbs.classList.add("hidden");
+        prevBtn.classList.remove("sm:flex"); nextBtn.classList.remove("sm:flex");
+      }
       const modal = document.getElementById("product-modal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
@@ -810,6 +844,30 @@
     document.getElementById("story-modal").addEventListener("click", (e) => { if (e.target.id === "story-modal") e.currentTarget.classList.add("hidden"), e.currentTarget.classList.remove("flex"); });
     document.getElementById("close-product-btn").addEventListener("click", closeProductModal);
     document.getElementById("product-modal").addEventListener("click", (e) => { if (e.target.id === "product-modal") closeProductModal(); });
+    document.getElementById("modal-prev-btn").addEventListener("click", (e) => { e.stopPropagation(); stepModalImage(-1); });
+    document.getElementById("modal-next-btn").addEventListener("click", (e) => { e.stopPropagation(); stepModalImage(1); });
+
+    const modalHeroBox = document.getElementById("modal-hero-box");
+    let modalSwipe = null;
+    modalHeroBox.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      modalSwipe = { x: e.clientX, y: e.clientY, moved: false };
+    });
+    modalHeroBox.addEventListener("pointermove", (e) => {
+      if (!modalSwipe) return;
+      if (Math.abs(e.clientX - modalSwipe.x) > 12) modalSwipe.moved = true;
+    });
+    modalHeroBox.addEventListener("pointerup", (e) => {
+      if (!modalSwipe) return;
+      const dx = e.clientX - modalSwipe.x, dy = e.clientY - modalSwipe.y;
+      const swiped = modalSwipe.moved && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy);
+      modalSwipe = null;
+      if (swiped && modalGallery.length > 1) {
+        stepModalImage(dx < 0 ? 1 : -1);
+      }
+    });
+    modalHeroBox.addEventListener("pointercancel", () => { modalSwipe = null; });
+
     document.getElementById("modal-share-btn").addEventListener("click", () => { if (currentProduct) shareProduct(currentProduct.id); });
     document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
     document.getElementById("lightbox-zoom-btn").addEventListener("click", toggleLightboxZoom);
@@ -820,7 +878,21 @@
     lbStage.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; const now = Date.now(); if (now - lbLastTap < 280) { toggleLightboxZoom(); lbLastTap = 0; return; } lbLastTap = now; lbDragStart = { x: e.clientX, y: e.clientY, panX: lbPanX, panY: lbPanY }; lbStage.setPointerCapture(e.pointerId); });
     lbStage.addEventListener("pointermove", (e) => { if (!lbDragStart || lbZoom <= 1) return; lbPanX = lbDragStart.panX + (e.clientX - lbDragStart.x); lbPanY = lbDragStart.panY + (e.clientY - lbDragStart.y); applyLightboxTransform(); });
     lbStage.addEventListener("pointerup", (e) => { if (!lbDragStart) return; const dx = e.clientX - lbDragStart.x, dy = e.clientY - lbDragStart.y; lbDragStart = null; if (lbZoom === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1); });
-    document.addEventListener("keydown", (e) => { if (document.getElementById("lightbox-modal").classList.contains("hidden")) return; if (e.key === "Escape") closeLightbox(); if (e.key === "ArrowLeft") stepLightbox(-1); if (e.key === "ArrowRight") stepLightbox(1); });
+    document.addEventListener("keydown", (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (!document.getElementById("lightbox-modal").classList.contains("hidden")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
+      if (!document.getElementById("product-modal").classList.contains("hidden")) {
+        if (e.key === "Escape") closeProductModal();
+        if (e.key === "ArrowLeft") stepModalImage(-1);
+        if (e.key === "ArrowRight") stepModalImage(1);
+      }
+    });
 
     document.getElementById("modal-add-cart-btn").addEventListener("click", () => {
       if (!currentProduct) return; syncWrapUI();
