@@ -154,24 +154,34 @@
 
     <!-- ================= DANH MỤC SẢN PHẨM ================= -->
     <section id="san-pham" class="max-w-5xl mx-auto px-4 pb-12">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+      <!-- Khối đặt làm theo yêu cầu chuyển lên trên danh mục -->
+      <div id="custom-order-box" class="mb-5 bg-white rounded-3xl p-4 sm:p-5 border border-strawberry-soft shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="custom-badge" class="inline-flex items-center gap-1 bg-strawberry-soft text-strawberry text-[11px] font-bold px-2.5 py-0.5 rounded-full">✨ Đặt làm theo yêu cầu</span>
+            <h4 id="custom-heading" class="text-base sm:text-lg font-bold text-cocoa">Muốn đặt mẫu chưa có trên web?</h4>
+          </div>
+          <p id="custom-desc" class="text-xs sm:text-sm text-cocoa-light leading-relaxed">Giá và thời gian hoàn thiện sẽ tùy theo độ chi tiết của từng mẫu. Bạn nhắn tin gửi ảnh/ý tưởng để tiệm báo giá và trao đổi thêm nhé.</p>
+        </div>
+        <button id="open-custom-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer"><span>🎨</span> <span id="open-custom-label">Gửi yêu cầu đặt mẫu</span></button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
         <div>
           <h3 id="catalog-title" class="text-2xl sm:text-3xl font-bold text-cocoa">Danh mục sản phẩm</h3>
           <p id="catalog-sub" class="text-xs sm:text-sm text-cocoa-light mt-1">Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.</p>
         </div>
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <select id="sort-select" aria-label="Sort products" class="shrink-0 text-xs sm:text-sm font-bold bg-white text-cocoa border border-strawberry-soft rounded-full px-3.5 py-2 focus:outline-none focus:border-strawberry cursor-pointer">
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá: thấp → cao</option>
+            <option value="price-desc">Giá: cao → thấp</option>
+          </select>
+        </div>
       </div>
 
       <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
-
-      <div id="custom-order-box" class="mt-8 bg-white rounded-3xl p-5 sm:p-7 border border-strawberry-soft shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div class="space-y-1.5 max-w-2xl">
-          <span id="custom-badge" class="inline-flex items-center gap-1.5 bg-strawberry-soft text-strawberry text-xs font-bold px-3 py-1 rounded-full">✨ Đặt làm theo yêu cầu</span>
-          <h4 id="custom-heading" class="text-lg sm:text-xl font-bold text-cocoa">Muốn đặt mẫu chưa có trên web?</h4>
-          <p id="custom-desc" class="text-sm text-cocoa-light leading-relaxed">Giá và thời gian hoàn thiện sẽ tùy theo độ chi tiết của từng mẫu. Bạn nhắn tin gửi ảnh/ý tưởng để tiệm báo giá và trao đổi thêm nhé.</p>
-        </div>
-        <button id="open-custom-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer"><span>🎨</span> <span id="open-custom-label">Gửi yêu cầu đặt mẫu</span></button>
-      </div>
     </section>
 
     <!-- ================= QUY ĐỊNH ================= -->
@@ -417,6 +427,7 @@
         ],
         catalogTitle: "Danh mục sản phẩm",
         catalogSub: "Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.",
+        sortLabels: { default: "Mặc định", "price-asc": "Giá: thấp → cao", "price-desc": "Giá: cao → thấp" },
         cats: { all: "Tất cả", keychain: "Móc khóa", doll: "Búp bê", plush: "Thú bông", set: "Set quà", custom: "Theo yêu cầu" },
         shareLabel: "Chia sẻ",
         freeWrapTag: "Miễn phí gói quà",
@@ -498,6 +509,7 @@
         ],
         catalogTitle: "Crochet Catalog",
         catalogSub: "Transparent pricing • Tap any piece to view angles, gift wrap options, and add to cart.",
+        sortLabels: { default: "Default", "price-asc": "Price: low → high", "price-desc": "Price: high → low" },
         cats: { all: "All", keychain: "Keychains", doll: "Dolls", plush: "Plushies", set: "Gift Sets", custom: "Custom Order" },
         shareLabel: "Share",
         freeWrapTag: "Free Gift Wrap",
@@ -557,7 +569,7 @@
       },
     };
 
-    let currentLang = "vi", activeCategory = "all", cart = [], currentProduct = null, modalQty = 1, toastTimer = null;
+    let currentLang = "vi", activeCategory = "all", sortOrder = "default", cart = [], currentProduct = null, modalQty = 1, toastTimer = null;
     let wrapNormalQty = 0, wrapBirthdayQty = 0;
     let lbImages = [], lbIndex = 0, lbTitle = "", lbZoom = 1, lbPanX = 0, lbPanY = 0, lbDragStart = null, lbLastTap = 0;
     const formatVND = (amount) => amount.toLocaleString("vi-VN") + "đ";
@@ -646,6 +658,16 @@
       wrap.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
     }
 
+    function syncSortSelectLang() {
+      const sel = document.getElementById("sort-select");
+      if (!sel) return;
+      const labels = UI[currentLang].sortLabels;
+      Array.from(sel.options).forEach((opt) => {
+        if (labels[opt.value]) opt.textContent = labels[opt.value];
+      });
+      sel.value = sortOrder;
+    }
+
     function renderStaticUI() {
       const t = UI[currentLang];
       document.documentElement.lang = currentLang;
@@ -657,6 +679,7 @@
       document.getElementById("rules-title").textContent = t.rulesTitle; document.getElementById("rules-sub").textContent = t.rulesSub;
       document.getElementById("rules-list").innerHTML = t.rules.map((html, idx) => `<li class="bg-white rounded-2xl p-4 border border-watermelon/15 flex gap-3 items-start ${idx >= 2 ? "md:col-span-2" : ""}"><span class="text-strawberry font-bold text-lg leading-none mt-0.5">${idx === 3 ? "🚚" : "•"}</span><div>${html}</div></li>`).join("");
       document.getElementById("catalog-title").textContent = t.catalogTitle; document.getElementById("catalog-sub").textContent = t.catalogSub;
+      syncSortSelectLang();
       document.getElementById("custom-badge").textContent = t.customBadge; document.getElementById("custom-heading").textContent = t.customHeading; document.getElementById("custom-desc").textContent = t.customDesc;
       document.getElementById("open-custom-label").textContent = t.openCustom; document.getElementById("custom-modal-title").textContent = t.customModalTitle; document.getElementById("custom-modal-sub").textContent = t.customModalSub;
       document.getElementById("custom-note-price").innerHTML = t.customNotePrice; document.getElementById("custom-note-time").innerHTML = t.customNoteTime;
@@ -682,7 +705,10 @@
 
     function renderProducts() {
       const t = UI[currentLang], grid = document.getElementById("product-grid");
-      const items = activeCategory === "all" ? PRODUCTS : activeCategory === "custom" ? [] : PRODUCTS.filter((p) => p.category === activeCategory);
+      const baseItems = activeCategory === "all" ? PRODUCTS : activeCategory === "custom" ? [] : PRODUCTS.filter((p) => p.category === activeCategory);
+      const items = [...baseItems];
+      if (sortOrder === "price-asc") items.sort((a, b) => a.price - b.price);
+      if (sortOrder === "price-desc") items.sort((a, b) => b.price - a.price);
       if (activeCategory === "custom") {
         grid.innerHTML = `<article class="col-span-2 lg:col-span-4 bg-white rounded-3xl border border-strawberry-soft p-6 text-center space-y-3 shadow-soft"><div class="text-4xl">🎨</div><h4 class="font-bold text-lg text-cocoa">${t.customHeading}</h4><p class="text-sm text-cocoa-light max-w-xl mx-auto">${t.customDesc}</p><button type="button" id="grid-open-custom" class="bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer">${t.openCustom}</button></article>`;
         document.getElementById("grid-open-custom")?.addEventListener("click", openCustomModal); return;
@@ -739,6 +765,7 @@
       document.getElementById("checkout-zalo-btn").href = `https://zalo.me/${ZALO_PHONE}`;
     }
 
+    document.getElementById("sort-select").addEventListener("change", (e) => { sortOrder = e.target.value; renderProducts(); });
     document.getElementById("featured-scroll-btn").addEventListener("click", () => { const grid = document.getElementById("featured-grid"); if (!grid) return; const h = document.querySelector("header")?.offsetHeight || 72; window.scrollTo({ top: Math.max(0, window.scrollY + grid.getBoundingClientRect().top - h - 18), behavior: "smooth" }); });
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => { currentLang = btn.dataset.lang; renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart(); if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id); }));
     document.getElementById("wrap-clear-btn").addEventListener("click", () => { wrapNormalQty = 0; wrapBirthdayQty = 0; syncWrapUI(); });
