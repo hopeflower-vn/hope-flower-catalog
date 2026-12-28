@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiệm Len Dưa Hấu (Hope Flower)</title>
+  <title>Tiệm Len Dưa Hấu (Hope Flower) – Đồ Len Handmade</title>
+
+  <!-- SEO & Chỉ mục Google -->
+  <meta name="description" content="Tiệm Len Dưa Hấu (Hope Flower) – Móc khóa, búp bê, thú bông và set quà móc len thủ công. Giá công khai, nhận đặt làm theo yêu cầu, gửi ảnh và video kiểm tra trước khi giao." />
+  <meta name="keywords" content="Tiệm Len Dưa Hấu, tiem len dua hau, Hope Flower, móc khóa len, búp bê len, thú bông móc len, đồ len handmade, amigurumi" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hopeflower-vn.github.io/hope-flower-catalog/" />
+
+  <!-- Xác minh Google Search Console: thay YOUR_CODE bằng mã từ GSC nếu chọn thẻ HTML -->
+  <!-- <meta name="google-site-verification" content="YOUR_CODE" /> -->
+
+  <!-- Open Graph: hiển thị đẹp khi chia sẻ lên Facebook / Zalo -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tiệm Len Dưa Hấu (Hope Flower)" />
+  <meta property="og:title" content="Tiệm Len Dưa Hấu (Hope Flower) – Đồ Len Handmade" />
+  <meta property="og:description" content="Xem toàn bộ mẫu móc khóa, búp bê, thú bông và set quà len kèm giá công khai. Có gói quà và nhận làm theo yêu cầu." />
+  <meta property="og:url" content="https://hopeflower-vn.github.io/hope-flower-catalog/" />
+  <meta property="og:image" content="https://hopeflower-vn.github.io/hope-flower-catalog/cuu-shaun-hoa-la-1.jpeg" />
+  <meta property="og:locale" content="vi_VN" />
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -54,14 +72,8 @@
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    #hero-headline {
-      text-wrap: balance;
-    }
-    #hero-sub,
-    #product-grid h4,
-    #featured-grid p {
-      text-wrap: pretty;
-    }
+    #hero-headline { text-wrap: balance; }
+    #hero-sub, #product-grid h4, #featured-grid p { text-wrap: pretty; }
   </style>
 </head>
 <body class="bg-cream bg-dots text-cocoa min-h-screen flex flex-col">
@@ -71,13 +83,7 @@
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0 flex-1">
         <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-watermelon/60 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-          <img
-            id="header-logo-img"
-            src="logo.png"
-            alt="Logo Tiệm Len Dưa Hấu"
-            class="w-full h-full object-cover"
-            onerror="this.classList.add('hidden'); document.getElementById('header-logo-fallback')?.classList.remove('hidden');"
-          />
+          <img id="header-logo-img" src="logo.png" alt="Logo Tiệm Len Dưa Hấu" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('header-logo-fallback')?.classList.remove('hidden');" />
           <svg id="header-logo-fallback" viewBox="0 0 64 64" class="w-9 h-9 hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="32" cy="32" r="30" fill="#eef6f0" />
             <path d="M12 28 A20 20 0 0 0 52 28 Z" fill="#6b9e78" />
@@ -88,7 +94,6 @@
             <path d="M29 37 Q32 40 35 37" fill="none" stroke="#3f332d" stroke-width="1.6" stroke-linecap="round" />
           </svg>
         </div>
-
         <div class="min-w-0 leading-tight">
           <h1 id="shop-name" class="font-bold text-sm sm:text-lg text-strawberry truncate">Tiệm Len Dưa Hấu</h1>
           <p id="shop-tagline" class="text-[10px] sm:text-xs font-semibold text-watermelon leading-snug break-words">Gửi một phần bình yên vào từng sợi len</p>
@@ -100,7 +105,6 @@
           <button type="button" data-lang="vi" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-strawberry text-white cursor-pointer">VI</button>
           <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold text-cocoa-light cursor-pointer">EN</button>
         </div>
-
         <button id="open-cart-btn" type="button" class="shrink-0 flex items-center gap-1 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer" aria-label="Cart">
           <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -115,7 +119,7 @@
   </header>
 
   <main class="flex-1">
-    <!-- ================= HERO (TỐI ƯU 3 GIÂY ĐẦU) ================= -->
+    <!-- ================= HERO ================= -->
     <section class="max-w-5xl mx-auto px-4 pt-5 pb-6 sm:pt-8 sm:pb-8">
       <div class="relative overflow-hidden bg-white rounded-3xl p-5 sm:p-8 border border-strawberry-soft shadow-soft">
         <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-watermelon-soft pointer-events-none"></div>
@@ -123,35 +127,20 @@
 
         <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-7 text-center md:text-left space-y-3.5">
-            <span id="hero-pill" class="inline-flex items-center gap-1.5 bg-watermelon-soft text-watermelon font-bold text-xs px-3.5 py-1 rounded-full">
-              🍉 Móc tay từng mũi • Đủ mẫu bạn thích
-            </span>
-
-            <h2 id="hero-headline" class="text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
-              Góc len nhỏ xinh để tặng người thương — hoặc tự thưởng cho mình.
-            </h2>
-
-            <p id="hero-sub" class="text-sm text-cocoa-light leading-relaxed">
-              Giá công khai từ vài chục nghìn • Có gói quà dịp thường và dịp sinh nhật • Gửi ảnh và video kiểm tra <span class="whitespace-nowrap">trước khi giao.</span>
-            </p>
-
+            <span id="hero-pill" class="inline-flex items-center gap-1.5 bg-watermelon-soft text-watermelon font-bold text-xs px-3.5 py-1 rounded-full">🍉 Móc tay từng mũi • Đủ mẫu bạn thích</span>
+            <h2 id="hero-headline" class="text-2xl sm:text-3xl font-bold text-cocoa leading-snug">Góc len nhỏ xinh để tặng người thương — hoặc tự thưởng cho mình.</h2>
+            <p id="hero-sub" class="text-sm text-cocoa-light leading-relaxed">Giá công khai từ vài chục nghìn • Có gói quà dịp thường và dịp sinh nhật • Gửi ảnh và video kiểm tra <span class="whitespace-nowrap">trước khi giao.</span></p>
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-0.5 text-[11px] font-semibold text-cocoa">
               <span id="chip-ready" class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Sẵn mẫu trên web</span>
               <span id="chip-custom" class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Nhận đặt theo yêu cầu</span>
               <span id="chip-ship" class="bg-cream border border-strawberry-soft px-2.5 py-1 rounded-full">✓ Freeship &lt;6km từ 100k</span>
             </div>
-
             <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2.5 pt-1">
-              <a href="#san-pham" id="hero-cta-label" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95">
-                Xem mẫu ngay ↓
-              </a>
-              <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry-soft hover:bg-strawberry text-strawberry hover:text-white font-bold text-sm px-5 py-3 rounded-full border border-strawberry/30 transition-all active:scale-95 cursor-pointer">
-                <span>💌</span> <span id="open-story-label">Câu chuyện của tiệm</span>
-              </button>
+              <a href="#san-pham" id="hero-cta-label" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95">Xem mẫu ngay ↓</a>
+              <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberry-soft hover:bg-strawberry text-strawberry hover:text-white font-bold text-sm px-5 py-3 rounded-full border border-strawberry/30 transition-all active:scale-95 cursor-pointer"><span>💌</span> <span id="open-story-label">Câu chuyện của tiệm</span></button>
             </div>
           </div>
 
-          <!-- Dải mẫu nổi bật ngay trong tầm mắt đầu tiên -->
           <div class="md:col-span-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 px-1">
               <button id="featured-scroll-btn" type="button" class="text-sm sm:text-base font-bold text-watermelon hover:text-strawberry transition-colors whitespace-nowrap cursor-pointer">✨ Một vài mẫu nổi bật ↓</button>
@@ -168,30 +157,20 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
         <div>
           <h3 id="catalog-title" class="text-2xl sm:text-3xl font-bold text-cocoa">Danh mục sản phẩm</h3>
-          <p id="catalog-sub" class="text-xs sm:text-sm text-cocoa-light mt-1">
-            Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.
-          </p>
+          <p id="catalog-sub" class="text-xs sm:text-sm text-cocoa-light mt-1">Giá công khai rõ ràng • Chạm vào mẫu để xem nhiều góc ảnh, chọn gói quà và thêm vào giỏ.</p>
         </div>
-
         <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
       <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
 
-      <!-- Khối Đặt làm theo yêu cầu -->
       <div id="custom-order-box" class="mt-8 bg-white rounded-3xl p-5 sm:p-7 border border-strawberry-soft shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div class="space-y-1.5 max-w-2xl">
-          <span id="custom-badge" class="inline-flex items-center gap-1.5 bg-strawberry-soft text-strawberry text-xs font-bold px-3 py-1 rounded-full">
-            ✨ Đặt làm theo yêu cầu
-          </span>
+          <span id="custom-badge" class="inline-flex items-center gap-1.5 bg-strawberry-soft text-strawberry text-xs font-bold px-3 py-1 rounded-full">✨ Đặt làm theo yêu cầu</span>
           <h4 id="custom-heading" class="text-lg sm:text-xl font-bold text-cocoa">Muốn đặt mẫu chưa có trên web?</h4>
-          <p id="custom-desc" class="text-sm text-cocoa-light leading-relaxed">
-            Giá và thời gian hoàn thiện sẽ tùy theo độ chi tiết của từng mẫu. Bạn nhắn tin gửi ảnh/ý tưởng để tiệm báo giá và trao đổi thêm nhé.
-          </p>
+          <p id="custom-desc" class="text-sm text-cocoa-light leading-relaxed">Giá và thời gian hoàn thiện sẽ tùy theo độ chi tiết của từng mẫu. Bạn nhắn tin gửi ảnh/ý tưởng để tiệm báo giá và trao đổi thêm nhé.</p>
         </div>
-        <button id="open-custom-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer">
-          <span>🎨</span> <span id="open-custom-label">Gửi yêu cầu đặt mẫu</span>
-        </button>
+        <button id="open-custom-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-3 rounded-full shadow-strawberry transition-all active:scale-95 cursor-pointer"><span>🎨</span> <span id="open-custom-label">Gửi yêu cầu đặt mẫu</span></button>
       </div>
     </section>
 
@@ -205,7 +184,6 @@
             <p id="rules-sub" class="text-xs sm:text-sm text-cocoa-light">Tiệm làm thủ công nên mong bạn đọc kỹ trước khi chốt đơn nhé!</p>
           </div>
         </div>
-
         <ul id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-cocoa leading-relaxed"></ul>
       </div>
     </section>
@@ -217,13 +195,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-start">
         <div class="flex items-start gap-3.5">
           <div class="w-14 h-14 rounded-full bg-white border-2 border-watermelon/60 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-            <img
-              id="footer-logo-img"
-              src="logo.png"
-              alt="Logo Tiệm Len Dưa Hấu"
-              class="w-full h-full object-cover"
-              onerror="this.classList.add('hidden'); document.getElementById('footer-logo-fallback')?.classList.remove('hidden');"
-            />
+            <img id="footer-logo-img" src="logo.png" alt="Logo Tiệm Len Dưa Hấu" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('footer-logo-fallback')?.classList.remove('hidden');" />
             <svg id="footer-logo-fallback" viewBox="0 0 64 64" class="w-11 h-11 hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="32" cy="32" r="30" fill="#eef6f0" />
               <path d="M12 28 A20 20 0 0 0 52 28 Z" fill="#6b9e78" />
@@ -237,36 +209,24 @@
           <div>
             <h4 id="footer-title" class="text-xl font-bold text-strawberry">Tiệm Len Dưa Hấu (Hope Flower)</h4>
             <p id="footer-tag" class="text-xs font-semibold text-watermelon mt-0.5">Gửi một phần bình yên vào từng sợi len</p>
-            <p id="footer-desc" class="text-sm text-cocoa-light mt-2.5 leading-relaxed">
-              Mong những món đồ nhỏ của tiệm sẽ mang đến những niềm vui và niềm hạnh phúc bình yên cho tất cả mọi người — để rồi thay tiệm ở lại bên cạnh bạn, làm một chỗ dựa tinh thần dịu dàng cho bạn giữa những ngày mà bạn đang cần sạc lại pin cho tâm hồn mình.
-            </p>
+            <p id="footer-desc" class="text-sm text-cocoa-light mt-2.5 leading-relaxed">Mong những món đồ nhỏ của tiệm sẽ mang đến những niềm vui và niềm hạnh phúc bình yên cho tất cả mọi người — để rồi thay tiệm ở lại bên cạnh bạn, làm một chỗ dựa tinh thần dịu dàng cho bạn giữa những ngày mà bạn đang cần sạc lại pin cho tâm hồn mình.</p>
           </div>
         </div>
-
         <div class="flex flex-col gap-3">
           <p id="footer-contact-label" class="text-sm font-bold text-cocoa">Liên hệ &amp; Đặt hàng:</p>
-
-          <a id="footer-fb-link" href="https://www.facebook.com/hope.flower.800803" target="_blank" rel="noopener noreferrer" class="w-fit inline-flex items-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-strawberry transition-all active:scale-95">
-            <span>💬</span> <span id="footer-fb-label">Facebook đặt hàng</span>
-          </a>
-
+          <a id="footer-fb-link" href="https://www.facebook.com/hope.flower.800803" target="_blank" rel="noopener noreferrer" class="w-fit inline-flex items-center gap-2 bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-strawberry transition-all active:scale-95"><span>💬</span> <span id="footer-fb-label">Facebook đặt hàng</span></a>
           <div class="inline-flex items-center flex-wrap gap-2 bg-white rounded-2xl px-4 py-2.5 border border-strawberry-soft w-fit">
             <span class="text-sm font-semibold text-cocoa-light">Zalo:</span>
             <a id="footer-zalo-link" href="https://zalo.me/0352029682" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cocoa tracking-wide hover:text-watermelon transition-colors">0352029682</a>
-            <button id="footer-copy-zalo-btn" type="button" class="bg-watermelon-soft hover:bg-watermelon text-watermelon hover:text-white text-xs font-bold px-3 py-1 rounded-full transition-colors cursor-pointer">
-              Copy số
-            </button>
+            <button id="footer-copy-zalo-btn" type="button" class="bg-watermelon-soft hover:bg-watermelon text-watermelon hover:text-white text-xs font-bold px-3 py-1 rounded-full transition-colors cursor-pointer">Copy số</button>
           </div>
         </div>
       </div>
-
-      <div id="footer-copy" class="border-t border-cocoa/10 mt-8 pt-6 text-center text-xs sm:text-sm text-cocoa-light font-semibold">
-        © 2026 Tiệm Len Dưa Hấu (Hope Flower) • Mỗi sản phẩm đều là một đứa con tinh thần
-      </div>
+      <div id="footer-copy" class="border-t border-cocoa/10 mt-8 pt-6 text-center text-xs sm:text-sm text-cocoa-light font-semibold">© 2026 Tiệm Len Dưa Hấu (Hope Flower) • Mỗi sản phẩm đều là một đứa con tinh thần</div>
     </div>
   </footer>
 
-  <!-- ================= MODAL CÂU CHUYỆN ================= -->
+  <!-- ================= MODALS ================= -->
   <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-2xl w-full max-h-[82dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between shrink-0">
@@ -276,47 +236,35 @@
         </div>
         <button id="close-story-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
-
       <div id="story-modal-body" class="p-5 sm:p-7 overflow-y-auto overscroll-contain space-y-4 text-sm sm:text-base text-cocoa leading-relaxed"></div>
     </div>
   </div>
 
-  <!-- ================= MODAL CHI TIẾT SẢN PHẨM ================= -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[86dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
       <div class="relative bg-cream flex items-center justify-center overflow-hidden shrink-0 border-b border-strawberry-soft">
         <img id="modal-product-img" alt="Product" class="w-full max-h-[46vh] object-contain hidden cursor-zoom-in" title="Chạm để xem full & phóng to" />
         <span id="modal-product-placeholder" class="text-7xl py-10 select-none">🐰</span>
-        <button id="modal-zoom-open-btn" type="button" class="absolute bottom-3 left-3 bg-[#d9535c] hover:bg-[#c2414a] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md transition-colors cursor-pointer">
-          🔍 Xem full / Zoom
-        </button>
+        <button id="modal-zoom-open-btn" type="button" class="absolute bottom-3 left-3 bg-[#d9535c] hover:bg-[#c2414a] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md transition-colors cursor-pointer">🔍 Xem full / Zoom</button>
         <button id="close-product-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#d9535c] hover:bg-[#c2414a] text-white font-bold shadow-md transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
-
       <div class="p-5 overflow-y-auto overscroll-contain space-y-4">
         <div id="modal-thumbs" class="flex gap-2 overflow-x-auto no-scrollbar hidden"></div>
-
         <div class="flex items-start justify-between gap-2">
           <div>
             <span id="modal-product-category" class="inline-block text-[11px] font-bold text-watermelon bg-watermelon-soft px-2.5 py-1 rounded-full mb-2"></span>
             <h3 id="modal-product-name" class="text-xl font-bold text-cocoa"></h3>
             <p id="modal-product-price" class="text-xl font-bold text-strawberry mt-1"></p>
           </div>
-          <button id="modal-share-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-white hover:bg-watermelon-soft text-cocoa border border-strawberry-soft text-xs font-bold px-3 py-2 rounded-full transition-colors cursor-pointer">
-            <span>🔗</span> <span id="modal-share-label">Chia sẻ</span>
-          </button>
+          <button id="modal-share-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-white hover:bg-watermelon-soft text-cocoa border border-strawberry-soft text-xs font-bold px-3 py-2 rounded-full transition-colors cursor-pointer"><span>🔗</span> <span id="modal-share-label">Chia sẻ</span></button>
         </div>
-
         <p id="modal-product-desc" class="text-sm text-cocoa-light leading-relaxed"></p>
-
-        <!-- GÓI QUÀ: KHÔNG BẮT BUỘC | SL=1 CHỈ 1 TRONG 2 | SL>=2 CÓ NÚT CHIA SỐ LƯỢNG TỪNG LOẠI -->
         <div class="bg-white rounded-2xl p-4 border border-strawberry-soft space-y-3">
           <div class="flex items-center justify-between gap-2">
             <p id="wrap-box-title" class="text-sm font-bold text-cocoa"></p>
             <button id="wrap-clear-btn" type="button" class="text-[11px] font-bold text-cocoa-light hover:text-strawberry underline cursor-pointer"></button>
           </div>
           <p id="wrap-rule-note" class="text-xs text-cocoa-light leading-relaxed"></p>
-
           <div class="flex items-center justify-between gap-2 py-1">
             <label class="flex items-center gap-2 text-sm text-cocoa cursor-pointer min-w-0">
               <input id="addon-normal" type="checkbox" class="w-4 h-4 accent-strawberry rounded shrink-0" />
@@ -331,7 +279,6 @@
               </div>
             </div>
           </div>
-
           <div class="flex items-center justify-between gap-2 py-1">
             <label class="flex items-center gap-2 text-sm text-cocoa cursor-pointer min-w-0">
               <input id="addon-birthday" type="checkbox" class="w-4 h-4 accent-strawberry rounded shrink-0" />
@@ -346,10 +293,8 @@
               </div>
             </div>
           </div>
-
           <p id="wrap-summary-line" class="text-xs font-semibold text-watermelon"></p>
         </div>
-
         <div class="flex items-center gap-2.5 pt-1">
           <div class="flex items-center gap-2 bg-white border border-strawberry-soft rounded-full px-2.5 py-2 shrink-0">
             <button id="modal-qty-minus" type="button" class="w-7 h-7 rounded-full bg-cream hover:bg-strawberry-soft font-bold text-base cursor-pointer">−</button>
@@ -362,7 +307,6 @@
     </div>
   </div>
 
-  <!-- ================= LIGHTBOX XEM ẢNH FULL / LƯỚT / ZOOM ================= -->
   <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-[#24191c]/95 backdrop-blur-md select-none">
     <div class="flex items-center justify-between px-4 py-3 bg-[#fffaf7] border-b-2 border-[#e56b74] text-[#3f332d] shrink-0 shadow-md">
       <div class="min-w-0 pr-2">
@@ -374,17 +318,14 @@
         <button id="close-lightbox-btn" type="button" class="w-9 h-9 rounded-full bg-[#3f332d] hover:bg-[#b83b45] text-white font-bold shadow-sm cursor-pointer" aria-label="Close">✕</button>
       </div>
     </div>
-
     <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden touch-none px-4">
       <img id="lightbox-img" alt="" class="max-w-full max-h-full object-contain transition-transform duration-150 will-change-transform cursor-grab active:cursor-grabbing" />
       <button id="lightbox-prev-btn" type="button" class="hidden sm:flex absolute left-4 w-11 h-11 rounded-full bg-[#fffaf7]/95 hover:bg-[#d9535c] text-[#c83e4d] hover:text-white border border-[#e56b74] items-center justify-center text-2xl font-bold shadow-lg cursor-pointer" aria-label="Previous">‹</button>
       <button id="lightbox-next-btn" type="button" class="hidden sm:flex absolute right-4 w-11 h-11 rounded-full bg-[#fffaf7]/95 hover:bg-[#d9535c] text-[#c83e4d] hover:text-white border border-[#e56b74] items-center justify-center text-2xl font-bold shadow-lg cursor-pointer" aria-label="Next">›</button>
     </div>
-
     <div id="lightbox-dots" class="flex items-center justify-center gap-2 py-3 px-4 bg-[#fffaf7]/95 border-t border-[#e56b74]/40 shrink-0"></div>
   </div>
 
-  <!-- ================= MODAL ĐẶT LÀM THEO YÊU CẦU ================= -->
   <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[84dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between shrink-0">
@@ -394,48 +335,35 @@
         </div>
         <button id="close-custom-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
-
       <div class="p-5 overflow-y-auto overscroll-contain space-y-4 text-sm">
         <div class="bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3.5 text-xs text-cocoa leading-relaxed space-y-1">
           <p id="custom-note-price">• <strong>Giá:</strong> Tùy mẫu (kích thước, độ chi tiết, loại len).</p>
           <p id="custom-note-time">• <strong>Thời gian làm:</strong> Tùy mẫu (tiệm báo lịch cụ thể khi trao đổi).</p>
         </div>
-
         <div>
           <label id="custom-idea-label" for="custom-idea-input" class="block font-bold text-cocoa mb-1.5">Mô tả mẫu / ý tưởng của bạn</label>
           <textarea id="custom-idea-input" rows="3" class="w-full rounded-2xl border border-strawberry-soft bg-white p-3 text-cocoa focus:outline-none focus:border-strawberry" placeholder="VD: Móc khóa mèo đen đội nón len, size ~8cm, tặng sinh nhật..."></textarea>
         </div>
-
         <div>
           <label id="custom-color-label" for="custom-color-input" class="block font-bold text-cocoa mb-1.5">Màu sắc / chất liệu mong muốn</label>
           <input id="custom-color-input" type="text" class="w-full rounded-2xl border border-strawberry-soft bg-white px-3.5 py-2.5 text-cocoa focus:outline-none focus:border-strawberry" placeholder="VD: Milk cotton / len nhung, tông pastel..." />
         </div>
-
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button id="custom-add-cart-btn" type="button" class="flex-1 bg-white hover:bg-strawberry-soft text-strawberry border border-strawberry font-bold py-3 rounded-full transition-colors cursor-pointer">
-            Thêm vào giỏ (báo giá sau)
-          </button>
-          <a id="custom-fb-btn" href="https://m.me/hope.flower.800803" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-strawberry hover:bg-[#ea716f] text-white font-bold py-3 rounded-full shadow-strawberry transition-all">
-            Nhắn Messenger
-          </a>
+          <button id="custom-add-cart-btn" type="button" class="flex-1 bg-white hover:bg-strawberry-soft text-strawberry border border-strawberry font-bold py-3 rounded-full transition-colors cursor-pointer">Thêm vào giỏ (báo giá sau)</button>
+          <a id="custom-fb-btn" href="https://m.me/hope.flower.800803" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-strawberry hover:bg-[#ea716f] text-white font-bold py-3 rounded-full shadow-strawberry transition-all">Nhắn Messenger</a>
         </div>
-        <button id="custom-copy-zalo-btn" type="button" class="w-full bg-watermelon hover:bg-[#5b8a67] text-white font-bold py-3 rounded-full transition-colors cursor-pointer">
-          Copy nội dung &amp; mở Zalo (0352029682)
-        </button>
+        <button id="custom-copy-zalo-btn" type="button" class="w-full bg-watermelon hover:bg-[#5b8a67] text-white font-bold py-3 rounded-full transition-colors cursor-pointer">Copy nội dung &amp; mở Zalo (0352029682)</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL GIỎ HÀNG ================= -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-lg w-full max-h-[84dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-strawberry-soft flex items-center justify-between shrink-0">
         <h3 id="cart-modal-title" class="font-bold text-lg text-cocoa flex items-center gap-2"><span>🛍️</span> Giỏ hàng &amp; Chốt đơn</h3>
         <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full bg-strawberry-soft hover:bg-strawberry hover:text-white text-cocoa font-bold transition-colors cursor-pointer" aria-label="Close">✕</button>
       </div>
-
       <div id="cart-items-list" class="p-4 overflow-y-auto overscroll-contain flex-1 space-y-3"></div>
-
       <div class="p-4 bg-white border-t border-strawberry-soft space-y-3">
         <div id="cart-ship-note" class="text-xs text-cocoa bg-watermelon-soft border border-watermelon/20 rounded-2xl p-3 leading-relaxed"></div>
         <div class="flex items-center justify-between text-base">
@@ -452,36 +380,16 @@
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-cocoa text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
 
+  <script src="products.js"></script>
   <script>
     const FB_USER = "hope.flower.800803";
     const ZALO_PHONE = "0352029682";
     const CATEGORIES = ["all", "keychain", "doll", "plush", "set", "custom"];
-    const FEATURED_IDS = ["set-special-7days-cuc-bong-dang-iu", "tho-vay-dau-den", "sailor-moon-small-doll", "night-fury"];
+    const FEATURED_IDS = ["set-special-7days-cuc-bong-dang-iu", "tho-bong-tai-dai-khan-hong", "chu-tieu-toa-dai-sen", "sailor-moon-small-doll"];
 
     const ADDONS = [
       { id: "normal", label: { vi: "Gói quà dịp thường", en: "Everyday gift wrap" }, price: 20000 },
       { id: "birthday", label: { vi: "Gói quà dịp sinh nhật", en: "Birthday gift wrap" }, price: 20000 },
-    ];
-
-    const PRODUCTS = [
-      { id: "light-fury", category: "plush", price: 540000, freeWrap: false, emoji: "🐉", name: { vi: "Light Fury", en: "Light Fury" }, desc: { vi: "Móc bằng len nhung gấu, có khớp xoay và cánh uốn nắn tự do. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "Crocheted with velvet plush yarn, rotatable joints, and bendable wings. Color/yarn options and turnaround time discussed via chat." }, images: ["light-fury-1.jpeg", "light-fury-2.jpeg", "light-fury-3.jpeg", "light-fury-4.jpeg", "light-fury-5.jpeg"] },
-      { id: "night-fury", category: "plush", price: 550000, freeWrap: false, emoji: "🖤", name: { vi: "Night Fury", en: "Night Fury" }, desc: { vi: "Móc bằng len nhung gấu, có khớp xoay và cánh uốn nắn tự do. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "Crocheted with velvet plush yarn, rotatable joints, and bendable wings. Color/yarn options and turnaround time discussed via chat." }, images: ["night-fury-1.jpeg", "night-fury-2.jpeg", "night-fury-3.jpeg", "night-fury-4.jpeg"] },
-      { id: "cao-chin-duoi-trang-do", category: "keychain", price: 185000, freeWrap: false, emoji: "🦊", name: { vi: "Móc khóa cáo chín đuôi trắng đỏ", en: "White & Red Nine-Tailed Fox Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cao-chin-duoi-trang-do-1.JPG", "cao-chin-duoi-trang-do-2.JPG", "cao-chin-duoi-trang-do-3.JPG"] },
-      { id: "truong-trang-sao-canh-thien-than", category: "keychain", price: 135000, freeWrap: false, emoji: "✨", name: { vi: "Móc khóa trượng trăng sao cánh thiên thần", en: "Angel-Wing Star Moon Wand Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["truong-trang-sao-1.JPG", "truong-trang-sao-2.JPG", "truong-trang-sao-3.JPG"] },
-      { id: "sailor-moon-small-doll", category: "doll", price: 170000, freeWrap: false, emoji: "🌙", name: { vi: "Sailor Moon small doll", en: "Sailor Moon Small Doll" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["sailor-moon-small-doll-1.jpeg", "sailor-moon-small-doll-2.jpeg", "sailor-moon-small-doll-3.jpeg", "sailor-moon-small-doll-4.jpeg", "sailor-moon-small-doll-5.jpeg"] },
-      { id: "cuu-shaun-hoa-la", category: "keychain", price: 135000, freeWrap: false, emoji: "🐑", name: { vi: "Cừu Shaun hoa lá", en: "Floral Shaun the Sheep" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cuu-shaun-hoa-la-1.jpeg", "cuu-shaun-hoa-la-2.jpeg", "cuu-shaun-hoa-la-3.jpeg", "cuu-shaun-hoa-la-4.jpeg", "cuu-shaun-hoa-la-5.jpeg", "cuu-shaun-hoa-la-6.jpeg"] },
-      { id: "nhim-hoa-la", category: "keychain", price: 130000, freeWrap: false, emoji: "🦔", name: { vi: "Móc khóa nhím hoa lá", en: "Floral Hedgehog Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["nhim-hoa-la-1.jpeg", "nhim-hoa-la-2.jpeg", "nhim-hoa-la-3.jpeg", "nhim-hoa-la-4.jpeg", "nhim-hoa-la-5.jpeg"] },
-      { id: "cuu-hong-dau-tay", category: "keychain", price: 75000, freeWrap: false, emoji: "🍓", name: { vi: "Móc khóa cừu hồng dâu tây", en: "Pink Strawberry Lamb Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cuu-hong-dau-tay-1.jpeg", "cuu-hong-dau-tay-2.jpeg", "cuu-hong-dau-tay-3.jpeg", "cuu-hong-dau-tay-4.jpeg", "cuu-hong-dau-tay-5.jpeg", "cuu-hong-dau-tay-6.jpeg", "cuu-hong-dau-tay-7.jpeg"] },
-      { id: "cuu-than-rung", category: "keychain", price: 155000, freeWrap: false, emoji: "🌿", name: { vi: "Cừu thần rừng", en: "Forest Spirit Sheep" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cuu-than-rung-1.jpeg", "cuu-than-rung-2.jpeg", "cuu-than-rung-3.jpeg", "cuu-than-rung-4.jpeg", "cuu-than-rung-5.jpeg", "cuu-than-rung-6.jpeg", "cuu-than-rung-7.jpeg", "cuu-than-rung-8.jpeg", "cuu-than-rung-9.jpeg", "cuu-than-rung-10.jpeg"] },
-      { id: "cuu-hong-donut-dau", category: "keychain", price: 145000, freeWrap: false, emoji: "🍩", name: { vi: "Cừu hồng donut dâu", en: "Pink Strawberry Donut Lamb" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cuu-hong-donut-1.jpg.jpeg", "cuu-hong-donut-2.jpeg", "cuu-hong-donut-3.jpeg", "cuu-hong-donut-4.jpeg", "cuu-hong-donut-5.jpeg"] },
-      { id: "cuu-nau-dau-tay", category: "keychain", price: 135000, freeWrap: false, emoji: "🤎", name: { vi: "Móc khóa cừu nâu dâu tây", en: "Brown Strawberry Lamb Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cuu-nau-dau-tay-1.jpeg", "cuu-nau-dau-tay-2.jpeg", "cuu-nau-dau-tay-3.jpeg", "cuu-nau-dau-tay-4.jpeg", "cuu-nau-dau-tay-5.jpeg"] },
-      { id: "tho-phu-thuy-hac-huong", category: "keychain", price: 125000, freeWrap: false, emoji: "🪄", name: { vi: "Thỏ phù thủy hắc hường", en: "Black & Pink Witch Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-phu-thuy-hac-huong-1.jpeg", "tho-phu-thuy-hac-huong-2.jpeg", "tho-phu-thuy-hac-huong-3.jpeg"] },
-      { id: "cuu-banh-cuon-kem-dau", category: "keychain", price: 195000, freeWrap: false, emoji: "🍰", name: { vi: "Cừu bánh cuộn kem dâu", en: "Strawberry Cream Roll Lamb" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["cuu-banh-cuon-kem-dau-1.jpeg", "cuu-banh-cuon-kem-dau-2.jpeg", "cuu-banh-cuon-kem-dau-3.jpeg", "cuu-banh-cuon-kem-dau-4.jpeg"] },
-      { id: "tho-doi-dau-no-xanh", category: "keychain", price: 140000, freeWrap: false, emoji: "🎀", name: { vi: "Móc khóa thỏ đội dâu nơ xanh", en: "Strawberry Hood Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-doi-dau-no-xanh-1.jpeg", "tho-doi-dau-no-xanh-2.jpeg", "tho-doi-dau-no-xanh-3.jpeg"] },
-      { id: "tho-non-vay-xanh", category: "keychain", price: 125000, freeWrap: false, emoji: "👒", name: { vi: "Móc khóa thỏ đội nón váy xanh", en: "Blue Dress Straw-Hat Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-non-vay-xanh-1.jpeg", "tho-non-vay-xanh-2.jpeg", "tho-non-vay-xanh-3.jpeg", "tho-non-vay-xanh-4.jpeg"] },
-      { id: "tho-mu-beo-xanh", category: "keychain", price: 150000, freeWrap: false, emoji: "🐰", name: { vi: "Móc khóa thỏ mũ bèo xanh ôm dâu", en: "Blue Bonnet Strawberry Bunny Keychain" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-mu-beo-xanh-1.jpeg", "tho-mu-beo-xanh-2.jpeg", "tho-mu-beo-xanh-3.jpeg", "tho-mu-beo-xanh-4.jpeg", "tho-mu-beo-xanh-5.jpeg", "tho-mu-beo-xanh-6.jpeg"] },
-      { id: "tho-vay-dau-den", category: "doll", price: 220000, freeWrap: false, emoji: "🐰", name: { vi: "Thỏ váy dâu đen", en: "Black Strawberry Dress Bunny" }, desc: { vi: "Len Milk Cotton 50g. Tư vấn đổi màu/len và thời gian làm qua tin nhắn.", en: "50g Milk Cotton yarn. Color/yarn options and turnaround time discussed via chat." }, images: ["tho-vay-dau-den-1.JPG", "tho-vay-dau-den-2.JPG", "tho-vay-dau-den-3.JPG", "tho-vay-dau-den-4.JPG", "tho-vay-dau-den-5.JPG", "tho-vay-dau-den-6.JPG", "tho-vay-dau-den-7.JPG", "tho-vay-dau-den-8.JPG", "tho-vay-dau-den-9.JPG"] },
-      { id: "set-special-7days-cuc-bong-dang-iu", category: "set", price: 970000, freeWrap: true, emoji: "🎁", name: { vi: "Set Special 7 Days: Cục bông đáng iu", en: "7-Day Special Set: Cutie Fluffies" }, desc: { vi: "Hộp quà 7 ngày: 6 cừu (Thứ 2 – Thứ 7) và 1 nhím nâu (Chủ nhật), len Milk Cotton 50g. Miễn phí gói quà.", en: "7-day gift set: 6 lambs (Mon–Sat) & 1 brown hedgehog (Sun), 50g Milk Cotton yarn. Free gift wrapping." }, images: ["set-special-7days-cuc-bong-dang-iu-1.jpg"] },
     ];
 
     const UI = {
@@ -660,128 +568,66 @@
       toast.classList.remove("opacity-0", "pointer-events-none");
       toast.classList.add("opacity-100");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("opacity-0", "pointer-events-none");
-        toast.classList.remove("opacity-100");
-      }, 3600);
+      toastTimer = setTimeout(() => { toast.classList.add("opacity-0", "pointer-events-none"); toast.classList.remove("opacity-100"); }, 3600);
     }
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
       const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
+      textarea.value = text; textarea.style.position = "fixed"; textarea.style.opacity = "0";
+      document.body.appendChild(textarea); textarea.select();
       try { document.execCommand("copy"); } catch (_) {}
       document.body.removeChild(textarea);
     }
 
-    function getProductShareUrl(id) {
-      return `${location.origin}${location.pathname}#product=${encodeURIComponent(id)}`;
-    }
+    function getProductShareUrl(id) { return `${location.origin}${location.pathname}#product=${encodeURIComponent(id)}`; }
 
     async function shareProduct(id) {
       const p = PRODUCTS.find((x) => x.id === id);
       const url = getProductShareUrl(id);
-      if (navigator.share && p) {
-        try { await navigator.share({ title: p.name[currentLang], url }); return; } catch (_) {}
-      }
-      copyText(url);
-      showToast(UI[currentLang].toastShared);
+      if (navigator.share && p) { try { await navigator.share({ title: p.name[currentLang], url }); return; } catch (_) {} }
+      copyText(url); showToast(UI[currentLang].toastShared);
     }
 
     function syncWrapUI() {
       const t = UI[currentLang];
       modalQty = Math.max(1, Math.min(99, Number(document.getElementById("modal-qty-input").value) || 1));
       document.getElementById("modal-qty-input").value = String(modalQty);
-
       if (modalQty === 1) {
-        if (wrapNormalQty > 0 && wrapBirthdayQty > 0) {
-          wrapBirthdayQty = 0;
-          wrapNormalQty = 1;
-        } else {
-          if (wrapNormalQty > 1) wrapNormalQty = 1;
-          if (wrapBirthdayQty > 1) wrapBirthdayQty = 1;
-        }
+        if (wrapNormalQty > 0 && wrapBirthdayQty > 0) { wrapBirthdayQty = 0; wrapNormalQty = 1; }
+        else { if (wrapNormalQty > 1) wrapNormalQty = 1; if (wrapBirthdayQty > 1) wrapBirthdayQty = 1; }
       } else {
         while (wrapNormalQty + wrapBirthdayQty > modalQty) {
-          if (wrapBirthdayQty > 0) wrapBirthdayQty -= 1;
-          else if (wrapNormalQty > 0) wrapNormalQty -= 1;
-          else break;
+          if (wrapBirthdayQty > 0) wrapBirthdayQty -= 1; else if (wrapNormalQty > 0) wrapNormalQty -= 1; else break;
         }
       }
-
-      const chkN = document.getElementById("addon-normal");
-      const chkB = document.getElementById("addon-birthday");
-      chkN.checked = wrapNormalQty > 0;
-      chkB.checked = wrapBirthdayQty > 0;
-
-      const showStep = modalQty >= 2;
-      const stepN = document.getElementById("wrap-normal-stepper");
-      const stepB = document.getElementById("wrap-birthday-stepper");
-      stepN.classList.toggle("hidden", !(showStep && wrapNormalQty > 0));
-      stepN.classList.toggle("flex", showStep && wrapNormalQty > 0);
-      stepB.classList.toggle("hidden", !(showStep && wrapBirthdayQty > 0));
-      stepB.classList.toggle("flex", showStep && wrapBirthdayQty > 0);
-
+      const chkN = document.getElementById("addon-normal"), chkB = document.getElementById("addon-birthday");
+      chkN.checked = wrapNormalQty > 0; chkB.checked = wrapBirthdayQty > 0;
+      const showStep = modalQty >= 2, stepN = document.getElementById("wrap-normal-stepper"), stepB = document.getElementById("wrap-birthday-stepper");
+      stepN.classList.toggle("hidden", !(showStep && wrapNormalQty > 0)); stepN.classList.toggle("flex", showStep && wrapNormalQty > 0);
+      stepB.classList.toggle("hidden", !(showStep && wrapBirthdayQty > 0)); stepB.classList.toggle("flex", showStep && wrapBirthdayQty > 0);
       document.getElementById("wrap-normal-qty").textContent = String(wrapNormalQty);
       document.getElementById("wrap-birthday-qty").textContent = String(wrapBirthdayQty);
       document.getElementById("wrap-rule-note").textContent = showStep ? t.wrapRuleMulti : t.wrapRuleSingle;
-
-      const totalWrap = wrapNormalQty + wrapBirthdayQty;
-      const parts = [];
+      const totalWrap = wrapNormalQty + wrapBirthdayQty, parts = [];
       if (wrapNormalQty > 0) parts.push(`${ADDONS[0].label[currentLang]} x${wrapNormalQty}`);
       if (wrapBirthdayQty > 0) parts.push(`${ADDONS[1].label[currentLang]} x${wrapBirthdayQty}`);
       const wrapCost = currentProduct?.freeWrap ? 0 : totalWrap * 20000;
-      document.getElementById("wrap-summary-line").textContent = totalWrap > 0
-        ? `${parts.join(" + ")} (${currentProduct?.freeWrap ? t.freeLabel : formatVND(wrapCost)})`
-        : t.wrapNoneSummary;
+      document.getElementById("wrap-summary-line").textContent = totalWrap > 0 ? `${parts.join(" + ")} (${currentProduct?.freeWrap ? t.freeLabel : formatVND(wrapCost)})` : t.wrapNoneSummary;
     }
 
-    function applyLightboxTransform() {
-      document.getElementById("lightbox-img").style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbZoom})`;
-      document.getElementById("lightbox-zoom-btn").textContent = `${lbZoom}x`;
-    }
-
+    function applyLightboxTransform() { document.getElementById("lightbox-img").style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbZoom})`; document.getElementById("lightbox-zoom-btn").textContent = `${lbZoom}x`; }
     function renderLightboxDots() {
       const dots = document.getElementById("lightbox-dots");
       if (lbImages.length <= 1) { dots.innerHTML = ""; return; }
       dots.innerHTML = lbImages.map((_, i) => `<button type="button" data-lb-dot="${i}" class="h-2.5 rounded-full transition-all cursor-pointer ${i === lbIndex ? "w-7 bg-[#d9535c]" : "w-2.5 bg-[#e56b74]/35"}" aria-label="Image ${i + 1}"></button>`).join("");
-      dots.querySelectorAll("[data-lb-dot]").forEach((btn) => btn.addEventListener("click", () => {
-        lbIndex = Number(btn.dataset.lbDot); lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
-      }));
+      dots.querySelectorAll("[data-lb-dot]").forEach((btn) => btn.addEventListener("click", () => { lbIndex = Number(btn.dataset.lbDot); lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView(); }));
     }
-
-    function updateLightboxView() {
-      const img = document.getElementById("lightbox-img");
-      img.src = lbImages[lbIndex] || ""; img.alt = lbTitle;
-      document.getElementById("lightbox-title").textContent = lbTitle;
-      document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbImages.length}`;
-      applyLightboxTransform(); renderLightboxDots();
-    }
-
-    function openLightbox(images, startIndex = 0, title = "") {
-      if (!Array.isArray(images) || !images.length) return;
-      lbImages = images; lbIndex = Math.max(0, Math.min(images.length - 1, startIndex)); lbTitle = title;
-      lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
-      const m = document.getElementById("lightbox-modal"); m.classList.remove("hidden"); m.classList.add("flex");
-    }
-
-    function closeLightbox() {
-      const m = document.getElementById("lightbox-modal"); m.classList.add("hidden"); m.classList.remove("flex");
-      lbZoom = 1; lbPanX = 0; lbPanY = 0;
-    }
-
-    function stepLightbox(delta) {
-      if (!lbImages.length) return;
-      lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length; lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView();
-    }
-
-    function toggleLightboxZoom() {
-      lbZoom = lbZoom > 1 ? 1 : 2.2; lbPanX = 0; lbPanY = 0; applyLightboxTransform();
-    }
+    function updateLightboxView() { const img = document.getElementById("lightbox-img"); img.src = lbImages[lbIndex] || ""; img.alt = lbTitle; document.getElementById("lightbox-title").textContent = lbTitle; document.getElementById("lightbox-counter").textContent = `${lbIndex + 1} / ${lbImages.length}`; applyLightboxTransform(); renderLightboxDots(); }
+    function openLightbox(images, startIndex = 0, title = "") { if (!Array.isArray(images) || !images.length) return; lbImages = images; lbIndex = Math.max(0, Math.min(images.length - 1, startIndex)); lbTitle = title; lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView(); const m = document.getElementById("lightbox-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeLightbox() { const m = document.getElementById("lightbox-modal"); m.classList.add("hidden"); m.classList.remove("flex"); lbZoom = 1; lbPanX = 0; lbPanY = 0; }
+    function stepLightbox(delta) { if (!lbImages.length) return; lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length; lbZoom = 1; lbPanX = 0; lbPanY = 0; updateLightboxView(); }
+    function toggleLightboxZoom() { lbZoom = lbZoom > 1 ? 1 : 2.2; lbPanX = 0; lbPanY = 0; applyLightboxTransform(); }
 
     function renderFeatured() {
       const wrap = document.getElementById("featured-grid");
@@ -803,228 +649,88 @@
     function renderStaticUI() {
       const t = UI[currentLang];
       document.documentElement.lang = currentLang;
-      document.getElementById("shop-name").textContent = t.shopName;
-      document.getElementById("shop-tagline").textContent = t.shopTagline;
-      document.getElementById("cart-btn-label").textContent = t.cartBtn;
-      document.getElementById("hero-pill").textContent = t.heroPill;
-      document.getElementById("hero-headline").textContent = t.heroHeadline;
-      document.getElementById("hero-sub").innerHTML = t.heroSub;
-      document.getElementById("chip-ready").textContent = t.chipReady;
-      document.getElementById("chip-custom").textContent = t.chipCustom;
-      document.getElementById("chip-ship").textContent = t.chipShip;
-      document.getElementById("featured-scroll-btn").textContent = t.featuredLabel;
-      document.getElementById("quick-rules-link").textContent = t.quickRulesLink;
-      document.getElementById("open-story-label").textContent = t.openStory;
-      document.getElementById("hero-cta-label").textContent = t.heroCta;
-      document.getElementById("rules-title").textContent = t.rulesTitle;
-      document.getElementById("rules-sub").textContent = t.rulesSub;
-      document.getElementById("rules-list").innerHTML = t.rules.map((html, idx) => `
-        <li class="bg-white rounded-2xl p-4 border border-watermelon/15 flex gap-3 items-start ${idx >= 2 ? "md:col-span-2" : ""}">
-          <span class="text-strawberry font-bold text-lg leading-none mt-0.5">${idx === 3 ? "🚚" : "•"}</span>
-          <div>${html}</div>
-        </li>`).join("");
-      document.getElementById("catalog-title").textContent = t.catalogTitle;
-      document.getElementById("catalog-sub").textContent = t.catalogSub;
-      document.getElementById("custom-badge").textContent = t.customBadge;
-      document.getElementById("custom-heading").textContent = t.customHeading;
-      document.getElementById("custom-desc").textContent = t.customDesc;
-      document.getElementById("open-custom-label").textContent = t.openCustom;
-      document.getElementById("custom-modal-title").textContent = t.customModalTitle;
-      document.getElementById("custom-modal-sub").textContent = t.customModalSub;
-      document.getElementById("custom-note-price").innerHTML = t.customNotePrice;
-      document.getElementById("custom-note-time").innerHTML = t.customNoteTime;
-      document.getElementById("custom-idea-label").textContent = t.customIdeaLabel;
-      document.getElementById("custom-color-label").textContent = t.customColorLabel;
-      document.getElementById("custom-add-cart-btn").textContent = t.customAddCart;
-      document.getElementById("custom-fb-btn").textContent = t.customFb;
-      document.getElementById("custom-copy-zalo-btn").textContent = t.customZalo;
-      document.getElementById("modal-share-label").textContent = t.shareLabel;
-      document.getElementById("footer-title").textContent = t.footerTitle;
-      document.getElementById("footer-tag").textContent = t.footerTag;
-      document.getElementById("footer-desc").textContent = t.footerDesc;
-      document.getElementById("footer-contact-label").textContent = t.footerContact;
-      document.getElementById("footer-fb-label").textContent = t.footerFb;
-      document.getElementById("footer-copy-zalo-btn").textContent = t.copyPhone;
-      document.getElementById("footer-copy").textContent = t.footerCopy;
-      document.getElementById("story-modal-title").textContent = t.storyTitle;
-      document.getElementById("story-modal-sub").textContent = t.storySub;
-      document.getElementById("story-modal-body").innerHTML = `
-        ${t.storyParas.map((p) => `<p>${p}</p>`).join("")}
-        <p class="font-bold text-strawberry bg-strawberry-soft/60 p-4 rounded-2xl border border-strawberry/20">${t.storyQuote}</p>
-        <div class="mt-4 pt-4 border-t border-strawberry-soft/80 text-center bg-cream rounded-2xl p-4">
-          <svg viewBox="0 0 120 72" class="w-24 h-14 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="28" cy="18" r="4" fill="#f28482" opacity="0.6" />
-            <circle cx="94" cy="14" r="3.5" fill="#f28482" opacity="0.6" />
-            <path d="M22 30 A38 38 0 0 0 98 30 Z" fill="#6b9e78" />
-            <path d="M28 30 A32 32 0 0 0 92 30 Z" fill="#fffaf7" />
-            <path d="M33 30 A27 27 0 0 0 87 30 Z" fill="#f28482" />
-            <circle cx="50" cy="40" r="2.6" fill="#3f332d" />
-            <circle cx="70" cy="40" r="2.6" fill="#3f332d" />
-            <path d="M54 45 Q60 51 66 45" fill="none" stroke="#3f332d" stroke-width="2.4" stroke-linecap="round" />
-          </svg>
-          <p class="text-sm sm:text-base font-bold text-strawberry">${t.storyThanks}</p>
-        </div>`;
-      document.getElementById("wrap-box-title").textContent = t.wrapBoxTitle;
-      document.getElementById("wrap-clear-btn").textContent = t.wrapClear;
-      document.getElementById("addon-normal-label").textContent = ADDONS[0].label[currentLang];
-      document.getElementById("addon-birthday-label").textContent = ADDONS[1].label[currentLang];
-      document.getElementById("modal-add-cart-btn").textContent = t.addToCart;
-      document.getElementById("cart-modal-title").innerHTML = t.cartTitle;
-      document.getElementById("cart-ship-note").innerHTML = t.cartShipNote;
-      document.getElementById("cart-total-label").textContent = t.cartTotalLabel;
-      document.getElementById("checkout-fb-btn").textContent = t.checkoutFb;
-      document.getElementById("checkout-zalo-btn").textContent = t.checkoutZalo;
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        const active = btn.dataset.lang === currentLang;
-        btn.classList.toggle("bg-strawberry", active); btn.classList.toggle("text-white", active); btn.classList.toggle("text-cocoa-light", !active);
-      });
+      document.getElementById("shop-name").textContent = t.shopName; document.getElementById("shop-tagline").textContent = t.shopTagline; document.getElementById("cart-btn-label").textContent = t.cartBtn;
+      document.getElementById("hero-pill").textContent = t.heroPill; document.getElementById("hero-headline").textContent = t.heroHeadline; document.getElementById("hero-sub").innerHTML = t.heroSub;
+      document.getElementById("chip-ready").textContent = t.chipReady; document.getElementById("chip-custom").textContent = t.chipCustom; document.getElementById("chip-ship").textContent = t.chipShip;
+      document.getElementById("featured-scroll-btn").textContent = t.featuredLabel; document.getElementById("quick-rules-link").textContent = t.quickRulesLink;
+      document.getElementById("open-story-label").textContent = t.openStory; document.getElementById("hero-cta-label").textContent = t.heroCta;
+      document.getElementById("rules-title").textContent = t.rulesTitle; document.getElementById("rules-sub").textContent = t.rulesSub;
+      document.getElementById("rules-list").innerHTML = t.rules.map((html, idx) => `<li class="bg-white rounded-2xl p-4 border border-watermelon/15 flex gap-3 items-start ${idx >= 2 ? "md:col-span-2" : ""}"><span class="text-strawberry font-bold text-lg leading-none mt-0.5">${idx === 3 ? "🚚" : "•"}</span><div>${html}</div></li>`).join("");
+      document.getElementById("catalog-title").textContent = t.catalogTitle; document.getElementById("catalog-sub").textContent = t.catalogSub;
+      document.getElementById("custom-badge").textContent = t.customBadge; document.getElementById("custom-heading").textContent = t.customHeading; document.getElementById("custom-desc").textContent = t.customDesc;
+      document.getElementById("open-custom-label").textContent = t.openCustom; document.getElementById("custom-modal-title").textContent = t.customModalTitle; document.getElementById("custom-modal-sub").textContent = t.customModalSub;
+      document.getElementById("custom-note-price").innerHTML = t.customNotePrice; document.getElementById("custom-note-time").innerHTML = t.customNoteTime;
+      document.getElementById("custom-idea-label").textContent = t.customIdeaLabel; document.getElementById("custom-color-label").textContent = t.customColorLabel;
+      document.getElementById("custom-add-cart-btn").textContent = t.customAddCart; document.getElementById("custom-fb-btn").textContent = t.customFb; document.getElementById("custom-copy-zalo-btn").textContent = t.customZalo;
+      document.getElementById("modal-share-label").textContent = t.shareLabel; document.getElementById("footer-title").textContent = t.footerTitle; document.getElementById("footer-tag").textContent = t.footerTag;
+      document.getElementById("footer-desc").textContent = t.footerDesc; document.getElementById("footer-contact-label").textContent = t.footerContact; document.getElementById("footer-fb-label").textContent = t.footerFb;
+      document.getElementById("footer-copy-zalo-btn").textContent = t.copyPhone; document.getElementById("footer-copy").textContent = t.footerCopy;
+      document.getElementById("story-modal-title").textContent = t.storyTitle; document.getElementById("story-modal-sub").textContent = t.storySub;
+      document.getElementById("story-modal-body").innerHTML = `${t.storyParas.map((p) => `<p>${p}</p>`).join("")}<p class="font-bold text-strawberry bg-strawberry-soft/60 p-4 rounded-2xl border border-strawberry/20">${t.storyQuote}</p><div class="mt-4 pt-4 border-t border-strawberry-soft/80 text-center bg-cream rounded-2xl p-4"><svg viewBox="0 0 120 72" class="w-24 h-14 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="28" cy="18" r="4" fill="#f28482" opacity="0.6" /><circle cx="94" cy="14" r="3.5" fill="#f28482" opacity="0.6" /><path d="M22 30 A38 38 0 0 0 98 30 Z" fill="#6b9e78" /><path d="M28 30 A32 32 0 0 0 92 30 Z" fill="#fffaf7" /><path d="M33 30 A27 27 0 0 0 87 30 Z" fill="#f28482" /><circle cx="50" cy="40" r="2.6" fill="#3f332d" /><circle cx="70" cy="40" r="2.6" fill="#3f332d" /><path d="M54 45 Q60 51 66 45" fill="none" stroke="#3f332d" stroke-width="2.4" stroke-linecap="round" /></svg><p class="text-sm sm:text-base font-bold text-strawberry">${t.storyThanks}</p></div>`;
+      document.getElementById("wrap-box-title").textContent = t.wrapBoxTitle; document.getElementById("wrap-clear-btn").textContent = t.wrapClear;
+      document.getElementById("addon-normal-label").textContent = ADDONS[0].label[currentLang]; document.getElementById("addon-birthday-label").textContent = ADDONS[1].label[currentLang];
+      document.getElementById("modal-add-cart-btn").textContent = t.addToCart; document.getElementById("cart-modal-title").innerHTML = t.cartTitle; document.getElementById("cart-ship-note").innerHTML = t.cartShipNote;
+      document.getElementById("cart-total-label").textContent = t.cartTotalLabel; document.getElementById("checkout-fb-btn").textContent = t.checkoutFb; document.getElementById("checkout-zalo-btn").textContent = t.checkoutZalo;
+      document.querySelectorAll(".lang-btn").forEach((btn) => { const active = btn.dataset.lang === currentLang; btn.classList.toggle("bg-strawberry", active); btn.classList.toggle("text-white", active); btn.classList.toggle("text-cocoa-light", !active); });
     }
 
     function renderCategoryTabs() {
-      const t = UI[currentLang];
-      const wrap = document.getElementById("category-tabs");
+      const t = UI[currentLang], wrap = document.getElementById("category-tabs");
       wrap.innerHTML = CATEGORIES.map((cat) => `<button type="button" data-cat="${cat}" class="shrink-0 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border transition-all cursor-pointer ${cat === activeCategory ? "bg-strawberry text-white border-strawberry shadow-sm" : "bg-white text-cocoa-light border-strawberry-soft hover:border-strawberry"}">${t.cats[cat]}</button>`).join("");
-      wrap.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat; renderCategoryTabs(); renderProducts();
-        if (activeCategory === "custom") openCustomModal();
-      }));
+      wrap.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { activeCategory = btn.dataset.cat; renderCategoryTabs(); renderProducts(); if (activeCategory === "custom") openCustomModal(); }));
     }
 
     function renderProducts() {
-      const t = UI[currentLang];
-      const grid = document.getElementById("product-grid");
+      const t = UI[currentLang], grid = document.getElementById("product-grid");
       const items = activeCategory === "all" ? PRODUCTS : activeCategory === "custom" ? [] : PRODUCTS.filter((p) => p.category === activeCategory);
       if (activeCategory === "custom") {
         grid.innerHTML = `<article class="col-span-2 lg:col-span-4 bg-white rounded-3xl border border-strawberry-soft p-6 text-center space-y-3 shadow-soft"><div class="text-4xl">🎨</div><h4 class="font-bold text-lg text-cocoa">${t.customHeading}</h4><p class="text-sm text-cocoa-light max-w-xl mx-auto">${t.customDesc}</p><button type="button" id="grid-open-custom" class="bg-strawberry hover:bg-[#ea716f] text-white font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer">${t.openCustom}</button></article>`;
-        document.getElementById("grid-open-custom")?.addEventListener("click", openCustomModal);
-        return;
+        document.getElementById("grid-open-custom")?.addEventListener("click", openCustomModal); return;
       }
       grid.innerHTML = items.map((p, idx) => {
         const gallery = p.images || [];
-        return `
-          <article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col">
-            <div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">
-              ${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}
-              <img src="${gallery[0] || ""}" alt="${p.name[currentLang]}" loading="${idx < 4 ? "eager" : "lazy"}" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-              <span class="hidden text-5xl select-none">${p.emoji}</span>
-              <button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-[#d9535c] hover:bg-[#b83b45] text-white text-[11px] font-bold px-2 py-1 rounded-full shadow-md cursor-pointer" title="Xem full">🔍</button>
-            </div>
-            <div class="p-3.5 flex-1 flex flex-col gap-1.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-bold text-watermelon">${t.cats[p.category]}</span>
-                <button type="button" data-share-product="${p.id}" class="text-[11px] font-bold text-cocoa-light hover:text-strawberry cursor-pointer">🔗 ${t.shareLabel}</button>
-              </div>
-              <h4 class="font-bold text-sm text-cocoa leading-snug cursor-pointer" data-open-product="${p.id}">${p.name[currentLang]}</h4>
-              <p class="text-sm font-bold text-strawberry mt-auto pt-1">${formatVND(p.price)}</p>
-            </div>
-          </article>`;
+        return `<article class="bg-white rounded-3xl border border-strawberry-soft overflow-hidden shadow-soft flex flex-col"><div class="relative aspect-square bg-cream flex items-center justify-center cursor-pointer overflow-hidden" data-open-product="${p.id}">${p.freeWrap ? `<span class="absolute top-2.5 left-2.5 z-10 bg-watermelon text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${t.freeWrapTag}</span>` : ""}<img src="${gallery[0] || ""}" alt="${p.name[currentLang]}" loading="${idx < 4 ? "eager" : "lazy"}" class="w-full h-full object-contain p-1.5" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" /><span class="hidden text-5xl select-none">${p.emoji}</span><button type="button" data-zoom-product="${p.id}" class="absolute bottom-2.5 right-2.5 z-10 bg-[#d9535c] hover:bg-[#b83b45] text-white text-[11px] font-bold px-2 py-1 rounded-full shadow-md cursor-pointer" title="Xem full">🔍</button></div><div class="p-3.5 flex-1 flex flex-col gap-1.5"><div class="flex items-center justify-between gap-1"><span class="text-[11px] font-bold text-watermelon">${t.cats[p.category]}</span><button type="button" data-share-product="${p.id}" class="text-[11px] font-bold text-cocoa-light hover:text-strawberry cursor-pointer">🔗 ${t.shareLabel}</button></div><h4 class="font-bold text-sm text-cocoa leading-snug cursor-pointer" data-open-product="${p.id}">${p.name[currentLang]}</h4><p class="text-sm font-bold text-strawberry mt-auto pt-1">${formatVND(p.price)}</p></div></article>`;
       }).join("");
       grid.querySelectorAll("[data-open-product]").forEach((el) => el.addEventListener("click", () => openProductModal(el.dataset.openProduct)));
-      grid.querySelectorAll("[data-zoom-product]").forEach((btn) => btn.addEventListener("click", (e) => {
-        e.stopPropagation(); const p = PRODUCTS.find((x) => x.id === btn.dataset.zoomProduct);
-        if (p) openLightbox(p.images || [], 0, p.name[currentLang]);
-      }));
+      grid.querySelectorAll("[data-zoom-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); const p = PRODUCTS.find((x) => x.id === btn.dataset.zoomProduct); if (p) openLightbox(p.images || [], 0, p.name[currentLang]); }));
       grid.querySelectorAll("[data-share-product]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); shareProduct(btn.dataset.shareProduct); }));
     }
 
     function openProductModal(id) {
-      const p = PRODUCTS.find((x) => x.id === id);
-      if (!p) return;
-      const t = UI[currentLang];
-      currentProduct = p;
-      modalQty = 1;
-      wrapNormalQty = 0;
-      wrapBirthdayQty = 0;
-      document.getElementById("modal-qty-input").value = "1";
+      const p = PRODUCTS.find((x) => x.id === id); if (!p) return; const t = UI[currentLang];
+      currentProduct = p; modalQty = 1; wrapNormalQty = 0; wrapBirthdayQty = 0; document.getElementById("modal-qty-input").value = "1";
       history.replaceState(null, "", `#product=${encodeURIComponent(p.id)}`);
-      document.getElementById("modal-product-category").textContent = t.cats[p.category];
-      document.getElementById("modal-product-name").textContent = p.name[currentLang];
-      document.getElementById("modal-product-price").textContent = formatVND(p.price);
-      document.getElementById("modal-product-desc").textContent = p.desc[currentLang];
-      const wrapPriceTxt = p.freeWrap ? t.freeLabel : "+20.000đ";
-      document.getElementById("addon-normal-price").textContent = wrapPriceTxt;
-      document.getElementById("addon-birthday-price").textContent = wrapPriceTxt;
+      document.getElementById("modal-product-category").textContent = t.cats[p.category]; document.getElementById("modal-product-name").textContent = p.name[currentLang];
+      document.getElementById("modal-product-price").textContent = formatVND(p.price); document.getElementById("modal-product-desc").textContent = p.desc[currentLang];
+      const wrapPriceTxt = p.freeWrap ? t.freeLabel : "+20.000đ"; document.getElementById("addon-normal-price").textContent = wrapPriceTxt; document.getElementById("addon-birthday-price").textContent = wrapPriceTxt;
       syncWrapUI();
-
-      const mainImg = document.getElementById("modal-product-img");
-      const ph = document.getElementById("modal-product-placeholder");
-      const thumbs = document.getElementById("modal-thumbs");
-      const gallery = p.images || [];
+      const mainImg = document.getElementById("modal-product-img"), ph = document.getElementById("modal-product-placeholder"), thumbs = document.getElementById("modal-thumbs"), gallery = p.images || [];
       if (gallery.length) {
-        let activeIdx = 0;
-        mainImg.src = gallery[0]; mainImg.classList.remove("hidden"); ph.classList.add("hidden");
-        thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb-idx="${i}" alt="" />`).join("");
-        thumbs.classList.remove("hidden");
-        thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => {
-          activeIdx = Number(img.dataset.thumbIdx); mainImg.src = gallery[activeIdx];
-          thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("border-strawberry", "opacity-100"));
-          img.classList.add("border-strawberry", "opacity-100");
-        }));
-        mainImg.onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
-        document.getElementById("modal-zoom-open-btn").onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
-      } else {
-        mainImg.classList.add("hidden"); ph.textContent = p.emoji; ph.classList.remove("hidden"); thumbs.classList.add("hidden");
-      }
+        let activeIdx = 0; mainImg.src = gallery[0]; mainImg.classList.remove("hidden"); ph.classList.add("hidden");
+        thumbs.innerHTML = gallery.map((src, i) => `<img src="${src}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer border-2 ${i === 0 ? "border-strawberry" : "border-transparent opacity-70"}" data-thumb-idx="${i}" alt="" />`).join(""); thumbs.classList.remove("hidden");
+        thumbs.querySelectorAll("img").forEach((img) => img.addEventListener("click", () => { activeIdx = Number(img.dataset.thumbIdx); mainImg.src = gallery[activeIdx]; thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("border-strawberry", "opacity-100")); img.classList.add("border-strawberry", "opacity-100"); }));
+        mainImg.onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]); document.getElementById("modal-zoom-open-btn").onclick = () => openLightbox(gallery, activeIdx, p.name[currentLang]);
+      } else { mainImg.classList.add("hidden"); ph.textContent = p.emoji; ph.classList.remove("hidden"); thumbs.classList.add("hidden"); }
       const modal = document.getElementById("product-modal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
-    function closeProductModal() {
-      const modal = document.getElementById("product-modal"); modal.classList.add("hidden"); modal.classList.remove("flex");
-      if (location.hash.startsWith("#product=")) history.replaceState(null, "", location.pathname + location.search);
-    }
-
+    function closeProductModal() { const modal = document.getElementById("product-modal"); modal.classList.add("hidden"); modal.classList.remove("flex"); if (location.hash.startsWith("#product=")) history.replaceState(null, "", location.pathname + location.search); }
     function openCustomModal() { const m = document.getElementById("custom-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeCustomModal() { const m = document.getElementById("custom-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-
-    function buildCustomText() {
-      const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)";
-      const color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)";
-      return `Yêu cầu đặt làm theo yêu cầu (Hope Flower):\n- Ý tưởng: ${idea}\n- Màu/len: ${color}\n- Giá & thời gian: Tùy mẫu (nhờ tiệm báo thêm)`;
-    }
-
-    function itemWrapCost(item) {
-      if (item.freeWrap) return 0;
-      return ((item.wrapNormalQty || 0) + (item.wrapBirthdayQty || 0)) * 20000;
-    }
-
-    function formatItemWrap(item) {
-      const t = UI[currentLang];
-      const parts = [];
-      if (item.wrapNormalQty > 0) parts.push(`${ADDONS[0].label[currentLang]} x${item.wrapNormalQty}`);
-      if (item.wrapBirthdayQty > 0) parts.push(`${ADDONS[1].label[currentLang]} x${item.wrapBirthdayQty}`);
-      return parts.length ? `${parts.join(" + ")}${item.freeWrap ? ` (${t.freeLabel})` : ""}` : "";
-    }
-
-    function calcCartTotal() {
-      return cart.reduce((sum, item) => item.isCustom ? sum : sum + item.price * item.qty + itemWrapCost(item), 0);
-    }
-
-    function buildOrderSummary() {
-      const t = UI[currentLang];
-      if (!cart.length) return t.cartEmpty;
-      const lines = cart.map((item, i) => {
-        if (item.isCustom) return `${i + 1}. [Custom] ${item.customSummary} — ${t.customPriceQuote}`;
-        const w = formatItemWrap(item);
-        return `${i + 1}. ${item.name[currentLang]} x${item.qty}${w ? ` [${w}]` : ""} — ${formatVND(item.price * item.qty + itemWrapCost(item))}`;
-      });
-      return `${t.orderGreeting}\n${lines.join("\n")}\n${t.orderTotal} ${formatVND(calcCartTotal())}`;
-    }
+    function buildCustomText() { const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)", color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)"; return `Yêu cầu đặt làm theo yêu cầu (Hope Flower):\n- Ý tưởng: ${idea}\n- Màu/len: ${color}\n- Giá & thời gian: Tùy mẫu (nhờ tiệm báo thêm)`; }
+    function itemWrapCost(item) { return item.freeWrap ? 0 : ((item.wrapNormalQty || 0) + (item.wrapBirthdayQty || 0)) * 20000; }
+    function formatItemWrap(item) { const t = UI[currentLang], parts = []; if (item.wrapNormalQty > 0) parts.push(`${ADDONS[0].label[currentLang]} x${item.wrapNormalQty}`); if (item.wrapBirthdayQty > 0) parts.push(`${ADDONS[1].label[currentLang]} x${item.wrapBirthdayQty}`); return parts.length ? `${parts.join(" + ")}${item.freeWrap ? ` (${t.freeLabel})` : ""}` : ""; }
+    function calcCartTotal() { return cart.reduce((sum, item) => item.isCustom ? sum : sum + item.price * item.qty + itemWrapCost(item), 0); }
+    function buildOrderSummary() { const t = UI[currentLang]; if (!cart.length) return t.cartEmpty; const lines = cart.map((item, i) => item.isCustom ? `${i + 1}. [Custom] ${item.customSummary} — ${t.customPriceQuote}` : `${i + 1}. ${item.name[currentLang]} x${item.qty}${formatItemWrap(item) ? ` [${formatItemWrap(item)}]` : ""} — ${formatVND(item.price * item.qty + itemWrapCost(item))}`); return `${t.orderGreeting}\n${lines.join("\n")}\n${t.orderTotal} ${formatVND(calcCartTotal())}`; }
 
     function renderCart() {
-      const t = UI[currentLang];
-      document.getElementById("cart-badge").textContent = String(cart.reduce((s, x) => s + x.qty, 0));
-      const list = document.getElementById("cart-items-list");
-      if (!cart.length) {
-        list.innerHTML = `<div class="text-center text-sm text-cocoa-light py-10">${t.cartEmpty}</div>`;
-      } else {
-        list.innerHTML = cart.map((item, idx) => {
-          if (item.isCustom) {
-            return `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">✨ ${t.cats.custom}</p><p class="text-xs text-cocoa-light whitespace-pre-line">${item.customSummary}</p><p class="text-xs font-bold text-watermelon">${t.customPriceQuote}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`;
-          }
-          const w = formatItemWrap(item);
-          return `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">${item.name[currentLang]} <span class="text-strawberry">x${item.qty}</span></p>${w ? `<p class="text-xs text-watermelon font-semibold">+ ${w}</p>` : ""}<p class="text-xs font-bold text-cocoa-light">${formatVND(item.price * item.qty + itemWrapCost(item))}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`;
-        }).join("");
+      const t = UI[currentLang]; document.getElementById("cart-badge").textContent = String(cart.reduce((s, x) => s + x.qty, 0)); const list = document.getElementById("cart-items-list");
+      if (!cart.length) { list.innerHTML = `<div class="text-center text-sm text-cocoa-light py-10">${t.cartEmpty}</div>`; }
+      else {
+        list.innerHTML = cart.map((item, idx) => item.isCustom
+          ? `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">✨ ${t.cats.custom}</p><p class="text-xs text-cocoa-light whitespace-pre-line">${item.customSummary}</p><p class="text-xs font-bold text-watermelon">${t.customPriceQuote}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`
+          : `<div class="bg-white rounded-2xl p-3.5 border border-strawberry-soft flex items-start justify-between gap-3"><div class="text-sm space-y-1"><p class="font-bold text-cocoa">${item.name[currentLang]} <span class="text-strawberry">x${item.qty}</span></p>${formatItemWrap(item) ? `<p class="text-xs text-watermelon font-semibold">+ ${formatItemWrap(item)}</p>` : ""}<p class="text-xs font-bold text-cocoa-light">${formatVND(item.price * item.qty + itemWrapCost(item))}</p></div><button type="button" data-remove-cart="${idx}" class="text-cocoa-light hover:text-strawberry font-bold text-base px-1 cursor-pointer" aria-label="Remove">✕</button></div>`
+        ).join("");
         list.querySelectorAll("[data-remove-cart]").forEach((btn) => btn.addEventListener("click", () => { cart.splice(Number(btn.dataset.removeCart), 1); renderCart(); }));
       }
       document.getElementById("cart-total-price").textContent = formatVND(calcCartTotal());
@@ -1033,102 +739,40 @@
       document.getElementById("checkout-zalo-btn").href = `https://zalo.me/${ZALO_PHONE}`;
     }
 
-    document.getElementById("featured-scroll-btn").addEventListener("click", () => {
-      const grid = document.getElementById("featured-grid");
-      if (!grid) return;
-      const headerHeight = document.querySelector("header")?.offsetHeight || 72;
-      const rect = grid.getBoundingClientRect();
-      const targetY = window.scrollY + rect.top - headerHeight - 18;
-      window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => {
-      currentLang = btn.dataset.lang; renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart();
-      if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id);
-    }));
-
+    document.getElementById("featured-scroll-btn").addEventListener("click", () => { const grid = document.getElementById("featured-grid"); if (!grid) return; const h = document.querySelector("header")?.offsetHeight || 72; window.scrollTo({ top: Math.max(0, window.scrollY + grid.getBoundingClientRect().top - h - 18), behavior: "smooth" }); });
+    document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => { currentLang = btn.dataset.lang; renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart(); if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id); }));
     document.getElementById("wrap-clear-btn").addEventListener("click", () => { wrapNormalQty = 0; wrapBirthdayQty = 0; syncWrapUI(); });
-    document.getElementById("addon-normal").addEventListener("change", (e) => {
-      if (e.target.checked) {
-        if (modalQty === 1) { wrapNormalQty = 1; wrapBirthdayQty = 0; }
-        else { wrapNormalQty = Math.max(1, modalQty - wrapBirthdayQty); }
-      } else { wrapNormalQty = 0; }
-      syncWrapUI();
-    });
-    document.getElementById("addon-birthday").addEventListener("change", (e) => {
-      if (e.target.checked) {
-        if (modalQty === 1) { wrapBirthdayQty = 1; wrapNormalQty = 0; }
-        else { wrapBirthdayQty = Math.max(1, modalQty - wrapNormalQty); }
-      } else { wrapBirthdayQty = 0; }
-      syncWrapUI();
-    });
-
+    document.getElementById("addon-normal").addEventListener("change", (e) => { if (e.target.checked) { if (modalQty === 1) { wrapNormalQty = 1; wrapBirthdayQty = 0; } else { wrapNormalQty = Math.max(1, modalQty - wrapBirthdayQty); } } else { wrapNormalQty = 0; } syncWrapUI(); });
+    document.getElementById("addon-birthday").addEventListener("change", (e) => { if (e.target.checked) { if (modalQty === 1) { wrapBirthdayQty = 1; wrapNormalQty = 0; } else { wrapBirthdayQty = Math.max(1, modalQty - wrapNormalQty); } } else { wrapBirthdayQty = 0; } syncWrapUI(); });
     document.getElementById("wrap-normal-minus").addEventListener("click", () => { wrapNormalQty = Math.max(0, wrapNormalQty - 1); syncWrapUI(); });
-    document.getElementById("wrap-normal-plus").addEventListener("click", () => {
-      if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg);
-      wrapNormalQty += 1; syncWrapUI();
-    });
+    document.getElementById("wrap-normal-plus").addEventListener("click", () => { if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg); wrapNormalQty += 1; syncWrapUI(); });
     document.getElementById("wrap-birthday-minus").addEventListener("click", () => { wrapBirthdayQty = Math.max(0, wrapBirthdayQty - 1); syncWrapUI(); });
-    document.getElementById("wrap-birthday-plus").addEventListener("click", () => {
-      if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg);
-      wrapBirthdayQty += 1; syncWrapUI();
-    });
-
+    document.getElementById("wrap-birthday-plus").addEventListener("click", () => { if (wrapNormalQty + wrapBirthdayQty >= modalQty) return showToast(UI[currentLang].wrapLimitMsg); wrapBirthdayQty += 1; syncWrapUI(); });
     document.getElementById("modal-qty-minus").addEventListener("click", () => { const inp = document.getElementById("modal-qty-input"); inp.value = String(Math.max(1, (Number(inp.value) || 1) - 1)); syncWrapUI(); });
     document.getElementById("modal-qty-plus").addEventListener("click", () => { const inp = document.getElementById("modal-qty-input"); inp.value = String(Math.min(99, (Number(inp.value) || 1) + 1)); syncWrapUI(); });
     document.getElementById("modal-qty-input").addEventListener("change", syncWrapUI);
-
     document.getElementById("open-story-btn").addEventListener("click", () => { const m = document.getElementById("story-modal"); m.classList.remove("hidden"); m.classList.add("flex"); });
     document.getElementById("close-story-btn").addEventListener("click", () => { const m = document.getElementById("story-modal"); m.classList.add("hidden"); m.classList.remove("flex"); });
     document.getElementById("story-modal").addEventListener("click", (e) => { if (e.target.id === "story-modal") e.currentTarget.classList.add("hidden"), e.currentTarget.classList.remove("flex"); });
-
     document.getElementById("close-product-btn").addEventListener("click", closeProductModal);
     document.getElementById("product-modal").addEventListener("click", (e) => { if (e.target.id === "product-modal") closeProductModal(); });
     document.getElementById("modal-share-btn").addEventListener("click", () => { if (currentProduct) shareProduct(currentProduct.id); });
-
     document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
     document.getElementById("lightbox-zoom-btn").addEventListener("click", toggleLightboxZoom);
     document.getElementById("lightbox-prev-btn").addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(-1); });
     document.getElementById("lightbox-next-btn").addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
 
     const lbStage = document.getElementById("lightbox-stage");
-    lbStage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button")) return;
-      const now = Date.now();
-      if (now - lbLastTap < 280) { toggleLightboxZoom(); lbLastTap = 0; return; }
-      lbLastTap = now;
-      lbDragStart = { x: e.clientX, y: e.clientY, panX: lbPanX, panY: lbPanY };
-      lbStage.setPointerCapture(e.pointerId);
-    });
-    lbStage.addEventListener("pointermove", (e) => {
-      if (!lbDragStart || lbZoom <= 1) return;
-      lbPanX = lbDragStart.panX + (e.clientX - lbDragStart.x); lbPanY = lbDragStart.panY + (e.clientY - lbDragStart.y); applyLightboxTransform();
-    });
-    lbStage.addEventListener("pointerup", (e) => {
-      if (!lbDragStart) return;
-      const dx = e.clientX - lbDragStart.x, dy = e.clientY - lbDragStart.y; lbDragStart = null;
-      if (lbZoom === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (document.getElementById("lightbox-modal").classList.contains("hidden")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
-    });
+    lbStage.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; const now = Date.now(); if (now - lbLastTap < 280) { toggleLightboxZoom(); lbLastTap = 0; return; } lbLastTap = now; lbDragStart = { x: e.clientX, y: e.clientY, panX: lbPanX, panY: lbPanY }; lbStage.setPointerCapture(e.pointerId); });
+    lbStage.addEventListener("pointermove", (e) => { if (!lbDragStart || lbZoom <= 1) return; lbPanX = lbDragStart.panX + (e.clientX - lbDragStart.x); lbPanY = lbDragStart.panY + (e.clientY - lbDragStart.y); applyLightboxTransform(); });
+    lbStage.addEventListener("pointerup", (e) => { if (!lbDragStart) return; const dx = e.clientX - lbDragStart.x, dy = e.clientY - lbDragStart.y; lbDragStart = null; if (lbZoom === 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1); });
+    document.addEventListener("keydown", (e) => { if (document.getElementById("lightbox-modal").classList.contains("hidden")) return; if (e.key === "Escape") closeLightbox(); if (e.key === "ArrowLeft") stepLightbox(-1); if (e.key === "ArrowRight") stepLightbox(1); });
 
     document.getElementById("modal-add-cart-btn").addEventListener("click", () => {
-      if (!currentProduct) return;
-      syncWrapUI();
-      if (wrapNormalQty > 0 && wrapBirthdayQty > 0 && modalQty < 2) {
-        return showToast(UI[currentLang].wrapNeedTwoMsg);
-      }
-      cart.push({
-        id: currentProduct.id, name: currentProduct.name, price: currentProduct.price, freeWrap: currentProduct.freeWrap,
-        qty: modalQty, wrapNormalQty, wrapBirthdayQty,
-      });
-      renderCart(); closeProductModal();
-      const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex");
-      showToast(UI[currentLang].toastAdded);
+      if (!currentProduct) return; syncWrapUI();
+      if (wrapNormalQty > 0 && wrapBirthdayQty > 0 && modalQty < 2) return showToast(UI[currentLang].wrapNeedTwoMsg);
+      cart.push({ id: currentProduct.id, name: currentProduct.name, price: currentProduct.price, freeWrap: currentProduct.freeWrap, qty: modalQty, wrapNormalQty, wrapBirthdayQty });
+      renderCart(); closeProductModal(); const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex"); showToast(UI[currentLang].toastAdded);
     });
 
     document.getElementById("open-custom-btn").addEventListener("click", openCustomModal);
@@ -1137,12 +781,8 @@
     document.getElementById("custom-fb-btn").addEventListener("click", (e) => { e.currentTarget.href = `https://m.me/${FB_USER}?text=${encodeURIComponent(buildCustomText())}`; });
     document.getElementById("custom-copy-zalo-btn").addEventListener("click", () => { copyText(buildCustomText()); showToast(UI[currentLang].toastZalo); window.open(`https://zalo.me/${ZALO_PHONE}`, "_blank", "noopener"); });
     document.getElementById("custom-add-cart-btn").addEventListener("click", () => {
-      const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)";
-      const color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)";
-      cart.push({ isCustom: true, qty: 1, customSummary: `${idea} — ${color}` });
-      renderCart(); closeCustomModal();
-      const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex");
-      showToast(UI[currentLang].toastAdded);
+      const idea = document.getElementById("custom-idea-input").value.trim() || "(chưa nhập mô tả)", color = document.getElementById("custom-color-input").value.trim() || "(chưa chọn màu/len)";
+      cart.push({ isCustom: true, qty: 1, customSummary: `${idea} — ${color}` }); renderCart(); closeCustomModal(); const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex"); showToast(UI[currentLang].toastAdded);
     });
 
     document.getElementById("open-cart-btn").addEventListener("click", () => { renderCart(); const cm = document.getElementById("cart-modal"); cm.classList.remove("hidden"); cm.classList.add("flex"); });
@@ -1153,10 +793,7 @@
 
     renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart();
     const hashMatch = location.hash.match(/^#product=(.+)$/);
-    if (hashMatch) {
-      const targetId = decodeURIComponent(hashMatch[1]);
-      if (PRODUCTS.some((x) => x.id === targetId)) { document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" }); openProductModal(targetId); }
-    }
+    if (hashMatch) { const targetId = decodeURIComponent(hashMatch[1]); if (PRODUCTS.some((x) => x.id === targetId)) { document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" }); openProductModal(targetId); } }
   </script>
 </body>
 </html>
