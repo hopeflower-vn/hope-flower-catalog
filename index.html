@@ -236,6 +236,12 @@
     </div>
   </footer>
 
+  <!-- ================= NÚT CUỘN LÊN / XUỐNG NHANH ================= -->
+  <div id="scroll-nav-btns" class="fixed right-3.5 bottom-5 z-40 flex flex-col gap-2">
+    <button id="scroll-top-btn" type="button" title="Về đầu trang" aria-label="Scroll to top" class="w-10 h-10 rounded-full bg-white/95 hover:bg-strawberry text-cocoa hover:text-white border border-strawberry-soft shadow-soft font-bold text-base flex items-center justify-center transition-all active:scale-95 cursor-pointer">↑</button>
+    <button id="scroll-bottom-btn" type="button" title="Xuống cuối trang" aria-label="Scroll to bottom" class="w-10 h-10 rounded-full bg-white/95 hover:bg-watermelon text-cocoa hover:text-white border border-strawberry-soft shadow-soft font-bold text-base flex items-center justify-center transition-all active:scale-95 cursor-pointer">↓</button>
+  </div>
+
   <!-- ================= MODALS ================= -->
   <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cocoa/45 backdrop-blur-sm">
     <div class="modal-pop bg-cream rounded-3xl max-w-2xl w-full max-h-[82dvh] flex flex-col shadow-2xl border border-strawberry-soft overflow-hidden">
@@ -452,6 +458,8 @@
         footerFb: "Facebook đặt hàng",
         copyPhone: "Copy số",
         footerCopy: "© 2026 Tiệm Len Dưa Hấu (Hope Flower) • Mỗi sản phẩm đều là một đứa con tinh thần",
+        scrollTopTitle: "Về đầu trang",
+        scrollBottomTitle: "Xuống cuối trang",
         storyTitle: "Câu chuyện & Phương châm của tiệm",
         storySub: "Lá thư nhỏ gửi những tâm hồn yêu điều dịu dàng",
         storyParas: [
@@ -534,6 +542,8 @@
         footerFb: "Order on Facebook",
         copyPhone: "Copy #",
         footerCopy: "© 2026 Tiệm Len Dưa Hấu (Hope Flower) • Every piece is crafted with heart",
+        scrollTopTitle: "Back to top",
+        scrollBottomTitle: "Jump to bottom",
         storyTitle: "Our Story & Philosophy",
         storySub: "A little note for gentle souls",
         storyParas: [
@@ -688,6 +698,7 @@
       document.getElementById("modal-share-label").textContent = t.shareLabel; document.getElementById("footer-title").textContent = t.footerTitle; document.getElementById("footer-tag").textContent = t.footerTag;
       document.getElementById("footer-desc").textContent = t.footerDesc; document.getElementById("footer-contact-label").textContent = t.footerContact; document.getElementById("footer-fb-label").textContent = t.footerFb;
       document.getElementById("footer-copy-zalo-btn").textContent = t.copyPhone; document.getElementById("footer-copy").textContent = t.footerCopy;
+      document.getElementById("scroll-top-btn").title = t.scrollTopTitle; document.getElementById("scroll-bottom-btn").title = t.scrollBottomTitle;
       document.getElementById("story-modal-title").textContent = t.storyTitle; document.getElementById("story-modal-sub").textContent = t.storySub;
       document.getElementById("story-modal-body").innerHTML = `${t.storyParas.map((p) => `<p>${p}</p>`).join("")}<p class="font-bold text-strawberry bg-strawberry-soft/60 p-4 rounded-2xl border border-strawberry/20">${t.storyQuote}</p><div class="mt-4 pt-4 border-t border-strawberry-soft/80 text-center bg-cream rounded-2xl p-4"><svg viewBox="0 0 120 72" class="w-24 h-14 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="28" cy="18" r="4" fill="#f28482" opacity="0.6" /><circle cx="94" cy="14" r="3.5" fill="#f28482" opacity="0.6" /><path d="M22 30 A38 38 0 0 0 98 30 Z" fill="#6b9e78" /><path d="M28 30 A32 32 0 0 0 92 30 Z" fill="#fffaf7" /><path d="M33 30 A27 27 0 0 0 87 30 Z" fill="#f28482" /><circle cx="50" cy="40" r="2.6" fill="#3f332d" /><circle cx="70" cy="40" r="2.6" fill="#3f332d" /><path d="M54 45 Q60 51 66 45" fill="none" stroke="#3f332d" stroke-width="2.4" stroke-linecap="round" /></svg><p class="text-sm sm:text-base font-bold text-strawberry">${t.storyThanks}</p></div>`;
       document.getElementById("wrap-box-title").textContent = t.wrapBoxTitle; document.getElementById("wrap-clear-btn").textContent = t.wrapClear;
@@ -765,6 +776,22 @@
       document.getElementById("checkout-zalo-btn").href = `https://zalo.me/${ZALO_PHONE}`;
     }
 
+    function syncScrollNavVisibility() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const topBtn = document.getElementById("scroll-top-btn");
+      const bottomBtn = document.getElementById("scroll-bottom-btn");
+      if (topBtn) topBtn.classList.toggle("opacity-0", y < 220);
+      if (topBtn) topBtn.classList.toggle("pointer-events-none", y < 220);
+      if (bottomBtn) bottomBtn.classList.toggle("opacity-0", maxY - y < 160);
+      if (bottomBtn) bottomBtn.classList.toggle("pointer-events-none", maxY - y < 160);
+    }
+
+    document.getElementById("scroll-top-btn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("scroll-bottom-btn").addEventListener("click", () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
+    window.addEventListener("scroll", syncScrollNavVisibility, { passive: true });
+    window.addEventListener("resize", syncScrollNavVisibility, { passive: true });
+
     document.getElementById("sort-select").addEventListener("change", (e) => { sortOrder = e.target.value; renderProducts(); });
     document.getElementById("featured-scroll-btn").addEventListener("click", () => { const grid = document.getElementById("featured-grid"); if (!grid) return; const h = document.querySelector("header")?.offsetHeight || 72; window.scrollTo({ top: Math.max(0, window.scrollY + grid.getBoundingClientRect().top - h - 18), behavior: "smooth" }); });
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => { currentLang = btn.dataset.lang; renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart(); if (currentProduct && !document.getElementById("product-modal").classList.contains("hidden")) openProductModal(currentProduct.id); }));
@@ -818,7 +845,7 @@
     document.getElementById("checkout-zalo-btn").addEventListener("click", () => { copyText(buildOrderSummary()); showToast(UI[currentLang].toastZalo); });
     document.getElementById("footer-copy-zalo-btn").addEventListener("click", () => { copyText(ZALO_PHONE); showToast(UI[currentLang].toastPhone); });
 
-    renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart();
+    renderStaticUI(); renderFeatured(); renderCategoryTabs(); renderProducts(); renderCart(); syncScrollNavVisibility();
     const hashMatch = location.hash.match(/^#product=(.+)$/);
     if (hashMatch) { const targetId = decodeURIComponent(hashMatch[1]); if (PRODUCTS.some((x) => x.id === targetId)) { document.getElementById("san-pham")?.scrollIntoView({ behavior: "smooth" }); openProductModal(targetId); } }
   </script>
